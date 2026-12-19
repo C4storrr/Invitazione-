@@ -1,255 +1,341 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="oscuro">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Mis XV Años</title>
   <meta name="description" content="Invitación digital a mis XV años" />
-  <meta name="theme-color" id="theme-color" content="#000000" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0e0b0c" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    // Tema guardado antes de pintar (evita parpadeo)
-    try { const t = localStorage.getItem("xv-tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
-    document.documentElement.classList.add("js-anim");
-  </script>
 </head>
-<body class="bloqueado">
+<body class="cerrado">
 
-  <!-- Fondo decorativo: retícula, brillos y grano -->
-  <div class="fondo-deco" aria-hidden="true">
-    <span class="fondo-reticula"></span>
-    <span class="fondo-brillo fondo-brillo-1"></span>
-    <span class="fondo-brillo fondo-brillo-2"></span>
-    <span class="fondo-brillo fondo-brillo-3"></span>
-    <span class="fondo-grano"></span>
-  </div>
+  <!-- Nieve -->
+  <canvas id="nieve" aria-hidden="true"></canvas>
 
-  <!-- ============ PORTADA ============ -->
-  <section class="intro" id="intro">
-    <svg class="hero-lineas" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <line x1="720.854" y1="-536" x2="720.854" y2="1127.17" />
-      <line x1="-0.845764" y1="710.497" x2="1439.5" y2="-121.088" />
-      <line x1="1439.49" y1="712.252" x2="721.495" y2="291.863" />
-    </svg>
-    <div class="petalos" aria-hidden="true"></div>
-    <div class="intro-contenido">
-      <span class="etq">[ Invitación ]</span>
-      <p class="intro-titulo">
-        <span class="hero-linea"><span>Mis XV</span></span>
-        <span class="hero-linea"><span>años</span></span>
-      </p>
-      <div class="sello">
-        <span class="sello-num mono">[ 01 ]</span>
-        <span class="sello-glifo">XV</span>
-        <span class="sello-chip" data-bind="nombreCorto"></span>
+  <!-- =====================================================
+       SOBRE
+       ===================================================== -->
+  <section class="escena" id="escena" aria-label="Invitación cerrada">
+    <div class="escena-luz" aria-hidden="true"></div>
+    <svg class="rama rama-izq" aria-hidden="true"><use href="#rama"/></svg>
+    <svg class="rama rama-der" aria-hidden="true"><use href="#rama"/></svg>
+
+    <p class="escena-pre">Tienes una invitación</p>
+
+    <div class="sobre" id="sobre">
+      <div class="sobre-sombra" aria-hidden="true"></div>
+      <div class="sobre-cuerpo">
+        <div class="sobre-trasera"><div class="forro"></div></div>
+
+        <div class="carta" id="carta">
+          <div class="carta-borde">
+            <svg class="carta-manzana" aria-hidden="true"><use href="#manzana"/></svg>
+            <p class="carta-pre">Mis XV años</p>
+            <p class="carta-nombre" data-bind="nombreCorto"></p>
+            <p class="carta-fecha" data-bind="fechaPunto"></p>
+          </div>
+        </div>
+
+        <svg class="sobre-frente" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fIzq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe7da"/><stop offset="1" stop-color="#f8f3ea"/></linearGradient>
+            <linearGradient id="fDer" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ece3d5"/><stop offset="1" stop-color="#f6f0e6"/></linearGradient>
+            <linearGradient id="fAba" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3ece1"/><stop offset="1" stop-color="#fbf8f2"/></linearGradient>
+          </defs>
+          <path d="M0 0 L150 112 L0 200 Z" fill="url(#fIzq)"/>
+          <path d="M300 0 L150 112 L300 200 Z" fill="url(#fDer)"/>
+          <path d="M0 200 L150 96 L300 200 Z" fill="url(#fAba)"/>
+          <path d="M0 200 L150 96 L300 200" fill="none" stroke="#d8c9b2" stroke-width=".8"/>
+          <path d="M0 0 L150 112 M300 0 L150 112" fill="none" stroke="#e2d5c1" stroke-width=".6"/>
+        </svg>
+
+        <div class="solapa" id="solapa">
+          <div class="solapa-cara solapa-fuera"></div>
+          <div class="solapa-cara solapa-dentro"></div>
+        </div>
       </div>
-      <button class="btn" id="btnAbrir">Abrir invitación <span aria-hidden="true">→</span></button>
-      <span class="mono pista-sonido">[ con sonido ]</span>
+
+      <button class="sello" id="sello" aria-label="Romper el sello y abrir la invitación">
+        <span class="sello-mitad izq"><svg><use href="#cera"/></svg></span>
+        <span class="sello-mitad der"><svg><use href="#cera"/></svg></span>
+      </button>
     </div>
+
+    <p class="escena-pista"><span>Toca el sello para abrir</span></p>
   </section>
 
-  <!-- ============ NAVBAR ============ -->
-  <header class="site-header" id="site-header">
-    <div class="header-top">
-      <div class="nav-izq">
-        <a href="#inicio" class="marca">xv · <span data-bind="nombreCorto"></span></a>
-        <nav class="nav-links" aria-label="Secciones">
-          <a href="#fecha">Fecha</a>
-          <a href="#eventos">Eventos</a>
-          <a href="#confirmar">Confirmar</a>
-        </nav>
-      </div>
-      <div class="header-acciones">
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">
-          <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-        <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-overlay">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="menu-overlay" id="menu-overlay">
-    <div class="menu-fondo"></div>
-    <div class="menu-contenido">
-      <nav class="menu-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#mensaje">Mensaje</a>
-        <a href="#fecha">Fecha</a>
-        <a href="#eventos">Eventos</a>
-        <a href="#detalles">Detalles</a>
-        <a href="#confirmar">Confirmar</a>
-      </nav>
-      <div class="menu-sociales">
-        <a id="menuWa" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="#calendario">Calendario</a>
-        <a href="#musica">Música</a>
-      </div>
-    </div>
-  </div>
-
+  <!-- =====================================================
+       INVITACIÓN
+       ===================================================== -->
   <main id="invitacion" aria-hidden="true">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio">
-      <svg class="hero-lineas" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <line x1="720.854" y1="-536" x2="720.854" y2="1127.17" />
-        <line x1="-0.845764" y1="710.497" x2="1439.5" y2="-121.088" />
-        <line x1="1439.49" y1="712.252" x2="721.495" y2="291.863" />
-      </svg>
-      <div class="hero-planta" aria-hidden="true">
-        <svg viewBox="0 0 400 448" preserveAspectRatio="xMaxYMax meet" focusable="false"><g transform="translate(300 250)"><g class="ox-hoja atras" style="--i:0"><g transform="rotate(24) scale(0.95 0.76)"><path transform="rotate(1.0)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(242.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(200 300)"><g class="ox-hoja" style="--i:1"><g transform="rotate(-8) scale(1.25 1.19)"><path transform="rotate(3.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(318 370)"><g class="ox-hoja" style="--i:2"><g transform="rotate(18) scale(0.85 0.68)"><path transform="rotate(-3.8)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(119.7)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g></svg>
+    <!-- Portada: el espejo -->
+    <header class="portada">
+      <div class="portada-luz" aria-hidden="true"></div>
+      <svg class="rama rama-izq" data-parallax="0.25" aria-hidden="true"><use href="#rama"/></svg>
+      <svg class="rama rama-der" data-parallax="0.18" aria-hidden="true"><use href="#rama"/></svg>
+
+      <p class="kicker entra" style="--d:.2s">Mis XV años</p>
+
+      <div class="espejo entra" style="--d:.35s">
+        <div class="espejo-cristal">
+          <img data-src="fotoPrincipal" alt="Foto de la quinceañera" />
+          <span class="espejo-brillo" aria-hidden="true"></span>
+        </div>
+        <svg class="espejo-marco" viewBox="0 0 300 390" aria-hidden="true"><use href="#marco"/></svg>
       </div>
-      <div class="petalos" aria-hidden="true"></div>
-      <div class="hero-contenido">
-        <p class="hero-nombre" id="heroNombre"></p>
-        <p class="hero-rol"><span>[ Mis XV años ]</span></p>
+
+      <h1 class="nombre entra" style="--d:.6s" data-bind="nombre"></h1>
+      <p class="lema entra" style="--d:.8s" data-bind="lema"></p>
+      <p class="portada-fecha entra" style="--d:.95s" data-bind="fechaPunto"></p>
+
+      <!-- Música -->
+      <div class="musica entra" style="--d:1.1s" id="player">
+        <button class="musica-btn" id="btnPlay" aria-label="Reproducir o pausar la música">
+          <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg viewBox="0 0 24 24" class="i-pausa"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="musica-info">
+          <span class="musica-titulo" data-bind="tituloCancion"></span>
+          <span class="musica-barra" id="barra"><i id="barraFill"></i></span>
+        </div>
+        <span class="musica-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <audio id="audio" preload="metadata" loop></audio>
       </div>
-      <div class="hero-carrusel" aria-label="Fotos">
-        <div class="hero-pista" id="heroPista"></div>
+
+      <a href="#cuento" class="desliza entra" style="--d:1.3s" aria-label="Bajar"><span>Desliza</span><i></i></a>
+    </header>
+
+    <div class="papel">
+
+      <!-- Érase una vez -->
+      <section class="seccion" id="cuento">
+        <div class="adorno r" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#divisor"/></svg></div>
+        <h2 class="titulo r">Érase una vez…</h2>
+        <p class="cuento r" data-bind="frase"></p>
+      </section>
+
+      <!-- Padres y padrinos -->
+      <section class="seccion familia">
+        <div class="familia-col r">
+          <p class="etiqueta">Con la bendición de mis padres</p>
+          <p class="nombres" data-bind="padres"></p>
+          <p class="nota" data-bind="mensajePadres"></p>
+        </div>
+        <span class="familia-sep r" aria-hidden="true"><svg><use href="#manzana"/></svg></span>
+        <div class="familia-col r">
+          <p class="etiqueta">Y de mis padrinos</p>
+          <p class="nombres" data-bind="padrinos"></p>
+          <p class="nota" data-bind="mensajePadrinos"></p>
+        </div>
+      </section>
+
+      <!-- Fecha -->
+      <section class="seccion fecha" id="fecha">
+        <div class="adorno r" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#divisor"/></svg></div>
+        <p class="etiqueta r">Guarda la fecha</p>
+        <div class="fecha-fila r">
+          <span class="fecha-lado" data-bind="diaSemana"></span>
+          <span class="fecha-dia" data-bind="dia"></span>
+          <span class="fecha-lado" data-bind="mesAnio"></span>
+        </div>
+        <p class="fecha-hora r" data-bind="horaTxt"></p>
+
+        <div class="cuenta r" id="cuenta" aria-label="Cuenta regresiva">
+          <div><span class="dig" id="cdD">00</span><small>días</small></div>
+          <div><span class="dig" id="cdH">00</span><small>horas</small></div>
+          <div><span class="dig" id="cdM">00</span><small>minutos</small></div>
+          <div><span class="dig" id="cdS">00</span><small>segundos</small></div>
+        </div>
+
+        <div class="calendario r" id="calendario"></div>
+      </section>
+
+      <!-- Itinerario -->
+      <section class="seccion itinerario" id="itinerario">
+        <div class="adorno r" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#divisor"/></svg></div>
+        <h2 class="titulo r">El gran día</h2>
+        <div class="linea-wrap" id="lineaWrap">
+          <span class="linea-fondo" aria-hidden="true"></span>
+          <span class="linea-progreso" id="lineaProgreso" aria-hidden="true"></span>
+          <ol class="linea" id="linea"></ol>
+        </div>
+      </section>
+
+      <!-- Galería -->
+      <section class="seccion galeria-sec">
+        <h2 class="titulo r">Recuerdos</h2>
+        <p class="nota r">Desliza para ver más</p>
+        <div class="galeria r" id="galeria"></div>
+        <div class="galeria-ctrl r">
+          <button id="gPrev" aria-label="Anterior">←</button>
+          <span class="galeria-cuenta" id="gCuenta">1 / 1</span>
+          <button id="gNext" aria-label="Siguiente">→</button>
+        </div>
+      </section>
+
+      <!-- Detalles -->
+      <section class="seccion detalles">
+        <div class="adorno r" aria-hidden="true"><svg viewBox="0 0 240 24"><use href="#divisor"/></svg></div>
+        <div class="detalle r">
+          <svg class="detalle-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8h16l4 8-6 4 2 36H24l2-36-6-4z M26 8c2 4 10 4 12 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <p class="etiqueta">Código de vestimenta</p>
+          <h3 class="detalle-titulo" data-bind="vestimenta"></h3>
+          <p class="nota" data-bind="vestimentaNota"></p>
+          <div class="paleta" aria-hidden="true">
+            <span style="--c:#f6efe6"></span><span style="--c:#d9c7b8"></span><span style="--c:#9aa6b2"></span><span style="--c:#2b2427"></span><span class="reservado" style="--c:#b3122a"></span>
+          </div>
+        </div>
+        <div class="detalle r">
+          <svg class="detalle-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="18" width="48" height="32" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 18l24 18 24-18" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="36" r="5" fill="#b3122a"/></svg>
+          <p class="etiqueta">Regalos</p>
+          <h3 class="detalle-titulo">Lluvia de sobres</h3>
+          <p class="nota" data-bind="regaloNota"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Confirmación -->
+    <section class="rsvp" id="confirmar">
+      <div class="rsvp-tarjeta r">
+        <p class="etiqueta">Confirma tu asistencia</p>
+        <h2 class="titulo">¿Nos acompañas?</h2>
+        <p class="nota">Por favor confírmanos antes del <span data-bind="fechaLimite"></span>.</p>
+        <a class="btn-sello" id="btnConfirm" target="_blank" rel="noopener">
+          <span class="btn-sello-cera" aria-hidden="true"><svg><use href="#cera"/></svg></span>
+          <span class="btn-sello-texto">Confirmar por WhatsApp</span>
+        </a>
       </div>
     </section>
 
-    <div class="wrap">
-
-      <!-- ============ MÚSICA ============ -->
-      <section class="bloque" id="musica">
-        <span class="etq" data-reveal>[ Dale play ]</span>
-        <div class="reproductor" id="player" data-reveal>
-          <button class="rep-play" id="btnPlay" aria-label="Reproducir / pausar">
-            <svg viewBox="0 0 24 24" class="ico-play"><path d="M8 5l11 7-11 7z"/></svg>
-            <svg viewBox="0 0 24 24" class="ico-pausa"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          </button>
-          <div class="rep-info">
-            <span class="rep-titulo">Nuestra canción</span>
-            <div class="rep-barra" id="progress"><span id="progressFill"></span></div>
-            <div class="rep-tiempos mono"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
-          </div>
-          <button class="rep-loop mono" id="btnLoop" aria-label="Repetir">[ ∞ ]</button>
-          <audio id="audio" preload="metadata"></audio>
-        </div>
-      </section>
-
-      <!-- ============ MENSAJE ============ -->
-      <section class="bloque" id="mensaje">
-        <div class="cabecera-caja" data-reveal>
-          <span class="etq">[ XV ]</span>
-          <h2 data-bind="frase"></h2>
-        </div>
-        <ol class="grid-tarjetas">
-          <li class="tarjeta" data-reveal>
-            <h3>Mis padres</h3>
-            <p class="tarjeta-nombres" data-bind="padres"></p>
-            <p class="tarjeta-desc" data-bind="mensajePadres"></p>
-          </li>
-          <li class="tarjeta" data-reveal>
-            <h3>Mis padrinos</h3>
-            <p class="tarjeta-nombres" data-bind="padrinos"></p>
-            <p class="tarjeta-desc" data-bind="mensajePadrinos"></p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============ FECHA ============ -->
-      <section class="bloque fecha" id="fecha">
-        <span class="etq" data-reveal>[ <span data-bind="diaSemana"></span> ]</span>
-        <h1 class="fecha-grande" data-reveal>
-          <span class="seleccion">
-            <span class="seleccion-asa seleccion-asa-izq"></span>
-            <span data-bind="fechaNum"></span>
-            <span class="seleccion-asa seleccion-asa-der"></span>
-          </span>
-        </h1>
-        <p class="sub" data-reveal><span data-bind="fechaLarga"></span></p>
-
-        <div class="cuenta" data-reveal>
-          <div><span id="cdD">00</span><small>[ días ]</small></div>
-          <div><span id="cdH">00</span><small>[ horas ]</small></div>
-          <div><span id="cdM">00</span><small>[ min ]</small></div>
-          <div><span id="cdS">00</span><small>[ seg ]</small></div>
-        </div>
-      </section>
-
-      <!-- ============ EVENTOS (línea de tiempo) ============ -->
-      <section class="timeline" id="eventos">
-        <div class="timeline-lineas" aria-hidden="true"></div>
-        <div class="timeline-cabecera">
-          <span class="etq">[ Itinerario ]</span>
-          <h2>Una noche para celebrar: así será el gran día, paso a paso.</h2>
-        </div>
-        <ol class="timeline-grid" id="timelineGrid"></ol>
-      </section>
-
-      <!-- ============ DETALLES ============ -->
-      <section class="bloque" id="detalles">
-        <div class="encabezado" data-reveal>
-          <div>
-            <p class="ruta">Detalles</p>
-            <h2 class="h-seccion">Lo que debes saber</h2>
-          </div>
-        </div>
-        <ol class="grid-tarjetas tres">
-          <li class="tarjeta" data-reveal>
-            <h3>Vestimenta · <span data-bind="vestimenta"></span></h3>
-            <p class="tarjeta-desc" data-bind="vestimentaNota"></p>
-          </li>
-          <li class="tarjeta" data-reveal>
-            <h3>Lluvia de sobres</h3>
-            <p class="tarjeta-desc">Tu presencia es mi mejor regalo. <span data-bind="regaloNota"></span></p>
-          </li>
-          <li class="tarjeta" data-reveal>
-            <h3>Regalo físico</h3>
-            <p class="tarjeta-desc">Si prefieres, un detalle de tu preferencia también será bienvenido.</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============ CALENDARIO ============ -->
-      <section class="bloque" id="calendario">
-        <div class="calendario-caja" data-reveal>
-          <div class="cal-cabecera">
-            <span class="etq">[ El gran día ]</span>
-            <h2 class="h-seccion" data-bind="mesAnio"></h2>
-          </div>
-          <div class="calendario" id="calendar"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============ CONFIRMAR / PIE ============ -->
-    <footer class="site-footer" id="confirmar">
-      <div class="pie-tarjeta-wrap">
-        <div class="pie-tarjeta" data-reveal>
-          <div class="pie-tarjeta-fondo" aria-hidden="true"></div>
-          <div class="pie-tarjeta-contenido">
-            <span class="etq">[ Asistencia ]</span>
-            <h2 class="pie-titulo">¡Te esperamos!</h2>
-            <p class="pie-sub mono">Confirma tu asistencia por WhatsApp</p>
-            <div class="pildora-vidrio">
-              <a id="btnConfirm" target="_blank" rel="noopener">Confirmar asistencia</a>
-              <a id="pildoraMapa" target="_blank" rel="noopener">Ubicación</a>
-              <a class="pildora-icono" href="#inicio" aria-label="Volver arriba">
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
+    <!-- Cierre -->
+    <footer class="cierre">
+      <div class="portada-luz" aria-hidden="true"></div>
+      <div class="cierre-foto r">
+        <img data-src="fotoCierre" alt="Foto de cierre" />
       </div>
-      <div class="pie-final">
-        <span class="mono">© <span data-bind="anio"></span> · <span data-bind="nombre"></span></span>
-        <span class="mono">[ Hecho con cariño ]</span>
-      </div>
+      <p class="cierre-pre r">…y vivieron felices para siempre</p>
+      <p class="cierre-titulo r">¡Te esperamos!</p>
+      <div class="manzana-flota r" aria-hidden="true"><svg><use href="#manzana"/></svg></div>
+      <p class="cierre-firma r" data-bind="nombre"></p>
+      <p class="creditos"><span data-bind="anio"></span> · Con cariño</p>
     </footer>
   </main>
 
   <!-- Botón flotante de música -->
-  <button class="music-fab" id="musicFab" aria-label="Música">
-    <span></span><span></span><span></span><span></span>
+  <button class="fab" id="fab" aria-label="Música">
+    <svg aria-hidden="true"><use href="#manzana"/></svg>
+    <span class="fab-anillo" aria-hidden="true"></span>
   </button>
+
+  <!-- =====================================================
+       SÍMBOLOS
+       ===================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="gManzana" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#e2364a"/>
+        <stop offset=".45" stop-color="#b3122a"/>
+        <stop offset="1" stop-color="#5e0710"/>
+      </radialGradient>
+      <linearGradient id="gHoja" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7c9a5c"/><stop offset="1" stop-color="#3d5a2c"/>
+      </linearGradient>
+      <linearGradient id="gOro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f3e2b3"/>
+        <stop offset=".35" stop-color="#c9a35b"/>
+        <stop offset=".7" stop-color="#e9d39c"/>
+        <stop offset="1" stop-color="#a5803c"/>
+      </linearGradient>
+      <radialGradient id="gCera" cx=".38" cy=".32" r=".75">
+        <stop offset="0" stop-color="#c8243a"/>
+        <stop offset=".6" stop-color="#8f0f1d"/>
+        <stop offset="1" stop-color="#5a0711"/>
+      </radialGradient>
+
+      <!-- Manzana -->
+      <symbol id="manzana" viewBox="-40 -50 80 80" overflow="visible">
+        <path d="M0 -20c-5-5-14-7-22-2-11 7-11 24-5 36 6 10 14 16 21 15 3-1 4-2 6-2s3 1 6 2c7 1 15-5 21-15 6-12 6-29-5-36-8-5-17-3-22 2z" fill="url(#gManzana)"/>
+        <path d="M-17 -12c-6 4-7 12-5 18" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M0 -21c0-7 2-12 5-16" stroke="#3b2a1e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M3 -29c7-8 17-8 22-3-7 5-15 7-22 3z" fill="url(#gHoja)"/>
+      </symbol>
+
+      <!-- Sello de cera con manzana en relieve -->
+      <symbol id="cera" viewBox="-50 -50 100 100">
+        <path d="M45.8 -5.2Q46.4 0.0 43.9 4.7Q41.3 9.4 41.1 14.6Q40.9 19.7 36.8 22.9Q32.8 26.1 30.3 30.6Q27.9 35.0 24.1 38.5Q20.3 42.1 14.8 41.4Q9.3 40.8 4.7 42.7Q0.0 44.5 -4.6 42.6Q-9.3 40.7 -14.2 40.2Q-19.1 39.7 -23.6 37.4Q-28.0 35.1 -30.4 30.7Q-32.9 26.2 -36.3 22.7Q-39.7 19.1 -42.5 14.7Q-45.3 10.3 -43.8 5.2Q-42.2 0.0 -43.5 -5.1Q-44.7 -10.2 -42.7 -14.9Q-40.8 -19.6 -38.8 -24.5Q-36.9 -29.4 -32.5 -32.3Q-28.0 -35.2 -23.5 -37.3Q-19.0 -39.5 -15.1 -44.3Q-11.2 -49.1 -5.6 -45.4Q-0.0 -41.8 5.2 -43.6Q10.4 -45.5 14.6 -42.2Q18.8 -39.0 22.6 -36.0Q26.4 -33.1 30.9 -30.7Q35.3 -28.2 37.2 -23.5Q39.1 -18.8 42.1 -14.6Q45.2 -10.3 45.8 -5.2Z" fill="url(#gCera)"/>
+        <circle r="31" fill="none" stroke="#5a0711" stroke-width="2.2" opacity=".7"/>
+        <circle r="31" fill="none" stroke="#e05264" stroke-width=".8" opacity=".5" transform="translate(-.8 -.8)"/>
+        <g transform="translate(0 4) scale(.55)">
+          <path d="M0 -20c-5-5-14-7-22-2-11 7-11 24-5 36 6 10 14 16 21 15 3-1 4-2 6-2s3 1 6 2c7 1 15-5 21-15 6-12 6-29-5-36-8-5-17-3-22 2z" fill="#7a0b17" stroke="#d94456" stroke-opacity=".55" stroke-width="1.6"/>
+          <path d="M0 -21c0-7 2-12 5-16" stroke="#7a0b17" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M3 -29c7-8 17-8 22-3-7 5-15 7-22 3z" fill="#7a0b17" stroke="#d94456" stroke-opacity=".5" stroke-width="1.2"/>
+        </g>
+        <ellipse cx="-16" cy="-22" rx="12" ry="5" fill="#fff" opacity=".18" transform="rotate(-35 -16 -22)"/>
+      </symbol>
+
+      <!-- Marco del espejo mágico -->
+      <symbol id="marco" viewBox="0 0 300 390">
+        <g fill="none" stroke="url(#gOro)">
+          <ellipse cx="150" cy="200" rx="126" ry="162" stroke-width="3.2"/>
+          <ellipse cx="150" cy="200" rx="119" ry="155" stroke-width=".9"/>
+          <ellipse cx="150" cy="200" rx="114" ry="150" stroke-width="1.6"/>
+          <!-- cresta -->
+          <path d="M150 40c-10-14-30-16-38-6-6 8 2 18 10 14-6-1-8-8-3-11 8-5 20 0 31 12" stroke-width="1.6"/>
+          <path d="M150 40c10-14 30-16 38-6 6 8-2 18-10 14 6-1 8-8 3-11-8-5-20 0-31 12" stroke-width="1.6"/>
+          <path d="M108 46c-18-2-34 8-40 22M192 46c18-2 34 8 40 22" stroke-width="1.2"/>
+          <!-- base -->
+          <path d="M150 362c-12 10-30 12-38 4-5-6 1-13 7-10M150 362c12 10 30 12 38 4 5-6-1-13-7-10" stroke-width="1.4"/>
+          <path d="M150 362v14" stroke-width="1.2"/>
+        </g>
+        <g fill="url(#gOro)">
+          <path d="M150 14l7 12-7 12-7-12z"/>
+          <circle cx="150" cy="380" r="3.5"/>
+          <circle cx="22" cy="200" r="3"/><circle cx="278" cy="200" r="3"/>
+          <circle cx="150" cy="44" r="2.2"/>
+        </g>
+      </symbol>
+
+      <!-- Rama invernal con nieve -->
+      <symbol id="rama" viewBox="0 0 320 240" overflow="visible">
+        <g fill="none" stroke-linecap="round" stroke="#2c2326">
+          <path d="M-20 28C60 38 120 50 200 95S275 160 300 230" stroke-width="7"/>
+          <path d="M70 44C90 22 112 10 142 4" stroke-width="3.2"/>
+          <path d="M128 62C150 42 176 36 204 38" stroke-width="3"/>
+          <path d="M202 96C216 76 236 70 258 72" stroke-width="2.6"/>
+          <path d="M164 78C170 100 166 118 160 136" stroke-width="2.4"/>
+          <path d="M244 140C258 128 272 130 290 122" stroke-width="2"/>
+          <path d="M100 48C104 64 100 76 92 88" stroke-width="2"/>
+          <path d="M142 4C150 0 160 0 168 4" stroke-width="1.6"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke="#f4f1ec" opacity=".92">
+          <path d="M-10 22C50 29 110 40 172 68" stroke-width="3"/>
+          <path d="M76 38C94 20 114 9 138 3" stroke-width="1.8"/>
+          <path d="M134 56C154 39 176 33 200 34" stroke-width="1.8"/>
+          <path d="M206 90C220 72 238 67 256 68" stroke-width="1.6"/>
+          <path d="M236 112C252 128 264 150 276 176" stroke-width="2"/>
+        </g>
+        <!-- manzana colgando -->
+        <g class="manzana-colgante">
+          <path d="M160 136v18" stroke="#3b2a1e" stroke-width="1.4"/>
+          <use href="#manzana" x="140" y="150" width="40" height="40"/>
+        </g>
+      </symbol>
+
+      <!-- Divisor ornamental -->
+      <symbol id="divisor" viewBox="0 0 240 24">
+        <g fill="none" stroke="#b08d57" stroke-width="1" stroke-linecap="round" class="trazo-dibuja">
+          <path d="M8 12H92"/>
+          <path d="M148 12H232"/>
+          <path d="M92 12c6-8 14-8 18-2M148 12c-6-8-14-8-18-2"/>
+          <path d="M92 12c6 8 14 8 18 2M148 12c-6 8-14 8-18 2"/>
+        </g>
+        <use href="#manzana" x="110" y="1" width="20" height="20"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
