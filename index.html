@@ -1,263 +1,255 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Mis XV Años</title>
   <meta name="description" content="Invitación digital a mis XV años" />
-  <meta name="theme-color" content="#0b1433" />
+  <meta name="theme-color" id="theme-color" content="#000000" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Tema guardado antes de pintar (evita parpadeo)
+    try { const t = localStorage.getItem("xv-tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+    document.documentElement.classList.add("js-anim");
+  </script>
 </head>
-<body class="locked">
+<body class="bloqueado">
 
-  <!-- Partículas doradas -->
-  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <!-- Fondo decorativo: retícula, brillos y grano -->
+  <div class="fondo-deco" aria-hidden="true">
+    <span class="fondo-reticula"></span>
+    <span class="fondo-brillo fondo-brillo-1"></span>
+    <span class="fondo-brillo fondo-brillo-2"></span>
+    <span class="fondo-brillo fondo-brillo-3"></span>
+    <span class="fondo-grano"></span>
+  </div>
 
-  <!-- ============ PORTADA / SOBRE ============ -->
-  <section id="intro" class="intro">
-    <div class="vines" aria-hidden="true"></div>
-    <div class="intro-inner">
-      <h1 class="intro-title">
-        <span class="script gold-text small">Mis</span>
-        <span class="script gold-text big">Quince Años</span>
-      </h1>
-
-      <div class="envelope" id="envelope">
-        <div class="env-back"></div>
-        <div class="env-letter">
-          <span class="script gold-text" data-bind="nombreCorto"></span>
-        </div>
-        <div class="env-front"></div>
-        <div class="env-flap"></div>
-        <div class="env-seal"><span data-bind="inicial"></span></div>
+  <!-- ============ PORTADA ============ -->
+  <section class="intro" id="intro">
+    <svg class="hero-lineas" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="720.854" y1="-536" x2="720.854" y2="1127.17" />
+      <line x1="-0.845764" y1="710.497" x2="1439.5" y2="-121.088" />
+      <line x1="1439.49" y1="712.252" x2="721.495" y2="291.863" />
+    </svg>
+    <div class="petalos" aria-hidden="true"></div>
+    <div class="intro-contenido">
+      <span class="etq">[ Invitación ]</span>
+      <p class="intro-titulo">
+        <span class="hero-linea"><span>Mis XV</span></span>
+        <span class="hero-linea"><span>años</span></span>
+      </p>
+      <div class="sello">
+        <span class="sello-num mono">[ 01 ]</span>
+        <span class="sello-glifo">XV</span>
+        <span class="sello-chip" data-bind="nombreCorto"></span>
       </div>
-
-      <button class="btn-open" id="btnOpen">
-        <span class="script">Abrir invitación</span>
-      </button>
+      <button class="btn" id="btnAbrir">Abrir invitación <span aria-hidden="true">→</span></button>
+      <span class="mono pista-sonido">[ con sonido ]</span>
     </div>
   </section>
 
-  <!-- ============ INVITACIÓN ============ -->
-  <main id="invitacion" class="page" aria-hidden="true">
-    <div class="vines" aria-hidden="true"></div>
-
-    <!-- Portada con foto -->
-    <section class="section hero">
-      <div class="oval-frame reveal">
-        <img data-src="fotoPrincipal" alt="Foto de la quinceañera" />
-        <svg class="oval-ornament" viewBox="0 0 300 380" aria-hidden="true">
-          <use href="#oval" />
-        </svg>
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header" id="site-header">
+    <div class="header-top">
+      <div class="nav-izq">
+        <a href="#inicio" class="marca">xv · <span data-bind="nombreCorto"></span></a>
+        <nav class="nav-links" aria-label="Secciones">
+          <a href="#fecha">Fecha</a>
+          <a href="#eventos">Eventos</a>
+          <a href="#confirmar">Confirmar</a>
+        </nav>
       </div>
-      <h2 class="name script gold-text reveal" data-bind="nombre"></h2>
+      <div class="header-acciones">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="ico-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="ico-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="btn-menu" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-overlay">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <!-- Reproductor -->
-      <div class="player reveal" id="player">
-        <div class="player-rose" aria-hidden="true"></div>
-        <div class="player-bar">
-          <span class="time" id="tCur">0:00</span>
-          <div class="progress" id="progress"><div class="progress-fill" id="progressFill"></div><div class="progress-dot" id="progressDot"></div></div>
-          <span class="time" id="tDur">0:00</span>
-        </div>
-        <div class="player-controls">
-          <button class="pc" id="btnShuffle" aria-label="Aleatorio"><svg viewBox="0 0 24 24"><path d="M4 7h3c3 0 4 3 5 5s2 5 5 5h3M4 17h3c1.5 0 2.5-.8 3.3-1.8M20 7h-3c-1.5 0-2.5.8-3.3 1.8M17 4l3 3-3 3M17 14l3 3-3 3"/></svg></button>
-          <button class="pc" id="btnPrev" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" class="fill"/></svg></button>
-          <button class="pc play" id="btnPlay" aria-label="Reproducir">
-            <svg viewBox="0 0 24 24" class="ico-play"><path d="M8 5l11 7-11 7z" class="fill"/></svg>
-            <svg viewBox="0 0 24 24" class="ico-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" class="fill"/></svg>
+  <div class="menu-overlay" id="menu-overlay">
+    <div class="menu-fondo"></div>
+    <div class="menu-contenido">
+      <nav class="menu-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#mensaje">Mensaje</a>
+        <a href="#fecha">Fecha</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#detalles">Detalles</a>
+        <a href="#confirmar">Confirmar</a>
+      </nav>
+      <div class="menu-sociales">
+        <a id="menuWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#calendario">Calendario</a>
+        <a href="#musica">Música</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="invitacion" aria-hidden="true">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <svg class="hero-lineas" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line x1="720.854" y1="-536" x2="720.854" y2="1127.17" />
+        <line x1="-0.845764" y1="710.497" x2="1439.5" y2="-121.088" />
+        <line x1="1439.49" y1="712.252" x2="721.495" y2="291.863" />
+      </svg>
+      <div class="hero-planta" aria-hidden="true">
+        <svg viewBox="0 0 400 448" preserveAspectRatio="xMaxYMax meet" focusable="false"><g transform="translate(300 250)"><g class="ox-hoja atras" style="--i:0"><g transform="rotate(24) scale(0.95 0.76)"><path transform="rotate(1.0)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(242.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(200 300)"><g class="ox-hoja" style="--i:1"><g transform="rotate(-8) scale(1.25 1.19)"><path transform="rotate(3.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(121.9)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.4)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g><g transform="translate(318 370)"><g class="ox-hoja" style="--i:2"><g transform="rotate(18) scale(0.85 0.68)"><path transform="rotate(-3.8)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(119.7)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/><path transform="rotate(243.5)" d="M0 0L-34 -50Q-38 -60 -27 -61Q-13 -62 0 -54Q13 -62 27 -61Q38 -60 34 -50Z"/></g></g></g></svg>
+      </div>
+      <div class="petalos" aria-hidden="true"></div>
+      <div class="hero-contenido">
+        <p class="hero-nombre" id="heroNombre"></p>
+        <p class="hero-rol"><span>[ Mis XV años ]</span></p>
+      </div>
+      <div class="hero-carrusel" aria-label="Fotos">
+        <div class="hero-pista" id="heroPista"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <!-- ============ MÚSICA ============ -->
+      <section class="bloque" id="musica">
+        <span class="etq" data-reveal>[ Dale play ]</span>
+        <div class="reproductor" id="player" data-reveal>
+          <button class="rep-play" id="btnPlay" aria-label="Reproducir / pausar">
+            <svg viewBox="0 0 24 24" class="ico-play"><path d="M8 5l11 7-11 7z"/></svg>
+            <svg viewBox="0 0 24 24" class="ico-pausa"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
           </button>
-          <button class="pc" id="btnNext" aria-label="Adelantar"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" class="fill"/></svg></button>
-          <button class="pc" id="btnLoop" aria-label="Repetir"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h11M15 3l3 3-3 3M20 13v2a3 3 0 01-3 3H6M9 21l-3-3 3-3"/></svg></button>
+          <div class="rep-info">
+            <span class="rep-titulo">Nuestra canción</span>
+            <div class="rep-barra" id="progress"><span id="progressFill"></span></div>
+            <div class="rep-tiempos mono"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+          </div>
+          <button class="rep-loop mono" id="btnLoop" aria-label="Repetir">[ ∞ ]</button>
+          <audio id="audio" preload="metadata"></audio>
         </div>
-        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <!-- ============ MENSAJE ============ -->
+      <section class="bloque" id="mensaje">
+        <div class="cabecera-caja" data-reveal>
+          <span class="etq">[ XV ]</span>
+          <h2 data-bind="frase"></h2>
+        </div>
+        <ol class="grid-tarjetas">
+          <li class="tarjeta" data-reveal>
+            <h3>Mis padres</h3>
+            <p class="tarjeta-nombres" data-bind="padres"></p>
+            <p class="tarjeta-desc" data-bind="mensajePadres"></p>
+          </li>
+          <li class="tarjeta" data-reveal>
+            <h3>Mis padrinos</h3>
+            <p class="tarjeta-nombres" data-bind="padrinos"></p>
+            <p class="tarjeta-desc" data-bind="mensajePadrinos"></p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ FECHA ============ -->
+      <section class="bloque fecha" id="fecha">
+        <span class="etq" data-reveal>[ <span data-bind="diaSemana"></span> ]</span>
+        <h1 class="fecha-grande" data-reveal>
+          <span class="seleccion">
+            <span class="seleccion-asa seleccion-asa-izq"></span>
+            <span data-bind="fechaNum"></span>
+            <span class="seleccion-asa seleccion-asa-der"></span>
+          </span>
+        </h1>
+        <p class="sub" data-reveal><span data-bind="fechaLarga"></span></p>
+
+        <div class="cuenta" data-reveal>
+          <div><span id="cdD">00</span><small>[ días ]</small></div>
+          <div><span id="cdH">00</span><small>[ horas ]</small></div>
+          <div><span id="cdM">00</span><small>[ min ]</small></div>
+          <div><span id="cdS">00</span><small>[ seg ]</small></div>
+        </div>
+      </section>
+
+      <!-- ============ EVENTOS (línea de tiempo) ============ -->
+      <section class="timeline" id="eventos">
+        <div class="timeline-lineas" aria-hidden="true"></div>
+        <div class="timeline-cabecera">
+          <span class="etq">[ Itinerario ]</span>
+          <h2>Una noche para celebrar: así será el gran día, paso a paso.</h2>
+        </div>
+        <ol class="timeline-grid" id="timelineGrid"></ol>
+      </section>
+
+      <!-- ============ DETALLES ============ -->
+      <section class="bloque" id="detalles">
+        <div class="encabezado" data-reveal>
+          <div>
+            <p class="ruta">Detalles</p>
+            <h2 class="h-seccion">Lo que debes saber</h2>
+          </div>
+        </div>
+        <ol class="grid-tarjetas tres">
+          <li class="tarjeta" data-reveal>
+            <h3>Vestimenta · <span data-bind="vestimenta"></span></h3>
+            <p class="tarjeta-desc" data-bind="vestimentaNota"></p>
+          </li>
+          <li class="tarjeta" data-reveal>
+            <h3>Lluvia de sobres</h3>
+            <p class="tarjeta-desc">Tu presencia es mi mejor regalo. <span data-bind="regaloNota"></span></p>
+          </li>
+          <li class="tarjeta" data-reveal>
+            <h3>Regalo físico</h3>
+            <p class="tarjeta-desc">Si prefieres, un detalle de tu preferencia también será bienvenido.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ CALENDARIO ============ -->
+      <section class="bloque" id="calendario">
+        <div class="calendario-caja" data-reveal>
+          <div class="cal-cabecera">
+            <span class="etq">[ El gran día ]</span>
+            <h2 class="h-seccion" data-bind="mesAnio"></h2>
+          </div>
+          <div class="calendario" id="calendar"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CONFIRMAR / PIE ============ -->
+    <footer class="site-footer" id="confirmar">
+      <div class="pie-tarjeta-wrap">
+        <div class="pie-tarjeta" data-reveal>
+          <div class="pie-tarjeta-fondo" aria-hidden="true"></div>
+          <div class="pie-tarjeta-contenido">
+            <span class="etq">[ Asistencia ]</span>
+            <h2 class="pie-titulo">¡Te esperamos!</h2>
+            <p class="pie-sub mono">Confirma tu asistencia por WhatsApp</p>
+            <div class="pildora-vidrio">
+              <a id="btnConfirm" target="_blank" rel="noopener">Confirmar asistencia</a>
+              <a id="pildoraMapa" target="_blank" rel="noopener">Ubicación</a>
+              <a class="pildora-icono" href="#inicio" aria-label="Volver arriba">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="script dale-play gold-text reveal">Dale play</p>
-      <div class="sparkle-line reveal" aria-hidden="true"></div>
-    </section>
-
-    <!-- XV + frase -->
-    <section class="section">
-      <div class="xv gold-text reveal">XV</div>
-      <div class="parchment reveal">
-        <p class="script" data-bind="frase"></p>
+      <div class="pie-final">
+        <span class="mono">© <span data-bind="anio"></span> · <span data-bind="nombre"></span></span>
+        <span class="mono">[ Hecho con cariño ]</span>
       </div>
-    </section>
-
-    <!-- Agradecimientos -->
-    <section class="section thanks">
-      <h3 class="caps-title reveal">Agradezco a mis padres</h3>
-      <p class="names reveal" data-bind="padres"></p>
-      <p class="note reveal" data-bind="mensajePadres"></p>
-      <div class="sparkle-line reveal" aria-hidden="true"></div>
-      <h3 class="caps-title reveal">&amp; a mis padrinos</h3>
-      <p class="names reveal" data-bind="padrinos"></p>
-      <p class="note reveal" data-bind="mensajePadrinos"></p>
-    </section>
-
-    <!-- Fecha -->
-    <section class="band date-band reveal">
-      <div class="band-rule" aria-hidden="true"></div>
-      <div class="date-month gold-text" data-bind="mesTexto"></div>
-      <div class="date-day gold-text" data-bind="fechaCorta"></div>
-      <div class="band-rule" aria-hidden="true"></div>
-    </section>
-
-    <!-- Eventos -->
-    <section class="section events" id="eventos"></section>
-
-    <!-- Cuenta regresiva -->
-    <section class="band countdown-band reveal">
-      <div class="band-rule" aria-hidden="true"></div>
-      <p class="script gold-text countdown-title">Tan solo faltan...</p>
-      <div class="countdown" id="countdown">
-        <div><span id="cdD">00</span><small>Días</small></div>
-        <b>:</b>
-        <div><span id="cdH">00</span><small>Horas</small></div>
-        <b>:</b>
-        <div><span id="cdM">00</span><small>Minutos</small></div>
-        <b>:</b>
-        <div><span id="cdS">00</span><small>Segundos</small></div>
-      </div>
-      <div class="band-rule" aria-hidden="true"></div>
-    </section>
-
-    <!-- Código de vestimenta -->
-    <section class="section dress">
-      <h3 class="script section-title gold-text reveal">Código de vestimenta</h3>
-      <div class="dress-art reveal" aria-hidden="true">
-        <svg viewBox="0 0 240 180"><use href="#dressIcons"/></svg>
-      </div>
-      <h4 class="caps-title reveal" data-bind="vestimenta"></h4>
-      <p class="note reveal" data-bind="vestimentaNota"></p>
-    </section>
-
-    <!-- Galería -->
-    <section class="gallery reveal" id="gallery">
-      <div class="gallery-track" id="galleryTrack"></div>
-      <button class="g-arrow left" id="gPrev" aria-label="Foto anterior">‹</button>
-      <button class="g-arrow right" id="gNext" aria-label="Foto siguiente">›</button>
-      <div class="g-dots" id="gDots"></div>
-    </section>
-
-    <!-- Calendario -->
-    <section class="section calendar-sec">
-      <h3 class="script section-title gold-text reveal">El gran día...</h3>
-      <div class="cal-month script gold-text reveal" data-bind="mesNombre"></div>
-      <div class="calendar reveal" id="calendar"></div>
-      <div class="sparkle-line reveal" aria-hidden="true"></div>
-    </section>
-
-    <!-- Regalos -->
-    <section class="section gifts">
-      <h3 class="caps-title big reveal">Tu presencia es mi mejor regalo.</h3>
-      <p class="note reveal" data-bind="regaloNota"></p>
-      <div class="gift-row reveal">
-        <div class="gift-env"><span data-bind="inicial"></span></div>
-        <p class="gift-text">Puede ser<br>lluvia de sobres<br><em>o</em></p>
-      </div>
-      <div class="gift-row reverse reveal">
-        <svg class="gift-box" viewBox="0 0 120 120" aria-hidden="true"><use href="#giftBox"/></svg>
-        <p class="gift-text">Un regalo físico de<br>tu preferencia</p>
-      </div>
-    </section>
-
-    <!-- Asistencia -->
-    <section class="section rsvp-title">
-      <h3 class="script section-title gold-text reveal">Asistencia</h3>
-    </section>
-    <section class="band rsvp-band reveal">
-      <p class="caps-title light">Por favor confirma tu asistencia<br>a través del siguiente WhatsApp.</p>
-      <svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 01-2.6-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 000-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .8 2.8.9 3.8.7a3.2 3.2 0 002.1-1.5 2.6 2.6 0 00.2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
-      <a class="btn-confirm" id="btnConfirm" target="_blank" rel="noopener"><span class="script">Confirmar aquí</span></a>
-    </section>
-
-    <!-- Cierre -->
-    <section class="section closing">
-      <p class="script te-esperamos gold-text reveal">¡Te esperamos!</p>
-      <div class="closing-photo reveal">
-        <img data-src="fotoCierre" alt="Foto de cierre" />
-      </div>
-      <p class="firma script gold-text reveal" data-bind="nombre"></p>
-      <p class="credits">Hecho con cariño · <span data-bind="anio"></span></p>
-    </section>
+    </footer>
   </main>
 
   <!-- Botón flotante de música -->
   <button class="music-fab" id="musicFab" aria-label="Música">
-    <svg viewBox="0 0 24 24"><path class="fill" d="M9 18.5a2.5 2.5 0 11-2-2.45V5l11-2v12.5a2.5 2.5 0 11-2-2.45V7.3l-7 1.3z"/></svg>
+    <span></span><span></span><span></span><span></span>
   </button>
-
-  <!-- ============ SÍMBOLOS SVG ============ -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff3b0"/>
-        <stop offset=".25" stop-color="#e8c05a"/>
-        <stop offset=".5" stop-color="#b8862b"/>
-        <stop offset=".75" stop-color="#f2d27a"/>
-        <stop offset="1" stop-color="#9c6b1c"/>
-      </linearGradient>
-      <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#9b1b2a"/>
-        <stop offset="1" stop-color="#5a0b16"/>
-      </linearGradient>
-
-      <!-- Marco ovalado -->
-      <symbol id="oval" viewBox="0 0 300 380">
-        <ellipse cx="150" cy="190" rx="118" ry="150" fill="none" stroke="url(#gold)" stroke-width="14"/>
-        <ellipse cx="150" cy="190" rx="104" ry="136" fill="none" stroke="url(#gold)" stroke-width="2"/>
-        <ellipse cx="150" cy="190" rx="131" ry="163" fill="none" stroke="url(#gold)" stroke-width="2"/>
-        <g fill="url(#gold)">
-          <!-- volutas superiores -->
-          <path d="M150 18c-14 0-24 10-24 20 0 7 6 12 12 10-5-4-4-12 4-14 6-1 8 4 8 4s2-5 8-4c8 2 9 10 4 14 6 2 12-3 12-10 0-10-10-20-24-20z"/>
-          <path d="M120 34c-20-6-40 6-44 22 10-10 26-14 40-10zM180 34c20-6 40 6 44 22-10-10-26-14-40-10z"/>
-          <circle cx="150" cy="12" r="6"/>
-          <!-- volutas laterales -->
-          <path d="M22 190c0-20 8-34 16-40-4 12-4 28 0 40-4 12-4 28 0 40-8-6-16-20-16-40z"/>
-          <path d="M278 190c0-20-8-34-16-40 4 12 4 28 0 40 4 12 4 28 0 40 8-6 16-20 16-40z"/>
-          <circle cx="16" cy="190" r="5"/><circle cx="284" cy="190" r="5"/>
-          <!-- base -->
-          <path d="M150 362c-14 0-24-8-24-16 8 6 16 6 24 0 8 6 16 6 24 0 0 8-10 16-24 16z"/>
-        </g>
-        <!-- moño -->
-        <g transform="translate(150 344)">
-          <path d="M0 0c-10-14-38-20-42-6-3 10 16 16 42 6zM0 0c10-14 38-20 42-6 3 10-16 16-42 6z" fill="url(#wine)" stroke="url(#gold)" stroke-width="1.5"/>
-          <path d="M-4 2l-14 30 10-4 6 8 2-34zM4 2l14 30-10-4-6 8-2-34z" fill="url(#wine)" stroke="url(#gold)" stroke-width="1.2"/>
-          <circle r="7" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/>
-        </g>
-      </symbol>
-
-      <!-- Íconos de vestimenta (vestido y traje, originales) -->
-      <symbol id="dressIcons" viewBox="0 0 240 180">
-        <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <!-- traje -->
-          <path d="M40 30l20-8 20 8 12 30-6 100H34l-6-100z"/>
-          <path d="M60 22l-10 40 10 20 10-20-10-40"/>
-          <path d="M55 32h10l-5 8z" fill="url(#gold)"/>
-          <path d="M60 82v60"/>
-          <circle cx="60" cy="100" r="2" fill="url(#gold)"/><circle cx="60" cy="118" r="2" fill="url(#gold)"/>
-          <!-- vestido -->
-          <path d="M168 22c-6 0-10 4-10 10l4 22-6 12c-24 30-34 60-38 94h100c-4-34-14-64-38-94l-6-12 4-22c0-6-4-10-10-10z"/>
-          <path d="M156 66c8 4 16 4 24 0" />
-          <path d="M140 120c10 6 46 6 56 0M128 146c20 8 60 8 80 0"/>
-        </g>
-        <g fill="url(#gold)" opacity=".85">
-          <circle cx="120" cy="40" r="3"/><circle cx="110" cy="70" r="2"/><circle cx="128" cy="96" r="2.5"/>
-          <path d="M120 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
-        </g>
-      </symbol>
-
-      <!-- Caja de regalo -->
-      <symbol id="giftBox" viewBox="0 0 120 120">
-        <rect x="18" y="52" width="84" height="58" rx="3" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/>
-        <rect x="12" y="40" width="96" height="16" rx="3" fill="url(#wine)" stroke="url(#gold)" stroke-width="2"/>
-        <rect x="54" y="40" width="12" height="70" fill="url(#gold)"/>
-        <path d="M60 40c-6-16-28-24-32-12-3 9 14 14 32 12zM60 40c6-16 28-24 32-12 3 9-14 14-32 12z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
-      </symbol>
-    </defs>
-  </svg>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

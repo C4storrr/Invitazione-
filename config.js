@@ -46,7 +46,7 @@ const CONFIG = {
   // Código de vestimenta
   vestimenta: "Formal",
   vestimentaNota:
-    "Evita usar colores demasiado vibrantes. ¡Los tonos dorado y vino están reservados para la quinceañera!",
+    "Evita usar colores demasiado vibrantes. ¡El morado está reservado para la quinceañera!",
 
   // Regalos
   regaloNota: "Pero si deseas tener un detalle conmigo te lo agradecería de corazón.",
