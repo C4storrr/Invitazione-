@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#c8962f"/><stop offset="1" stop-color="#f0cf72"/></linearGradient></defs>
-  <circle cx="32" cy="32" r="30" fill="#7a1020" stroke="url(#g)" stroke-width="4"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="url(#g)">XV</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#000"/><rect x="0" y="0" width="64" height="5" fill="#7c3aed"/><text x="32" y="44" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="28" letter-spacing="-2" fill="#fff">XV</text></svg>

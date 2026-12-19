@@ -1,69 +1,94 @@
-/* =========================================================
-   Lógica de la invitación (no necesitas editar este archivo;
-   cambia los datos en config.js)
-   ========================================================= */
+/* Lógica de la invitación. Los datos se cambian en config.js. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const pad = (n) => String(n).padStart(2, "0");
 
   // ---------- Fecha ----------
   const [d, t = "00:00"] = CONFIG.fecha.split("T");
   const [Y, M, D] = d.split("-").map(Number);
   const [h, mi] = t.split(":").map(Number);
   const fecha = new Date(Y, M - 1, D, h, mi);
-
   const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  const DIAS = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+  const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const horaTxt = fecha.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit", hour12: true });
 
   const datos = {
     ...CONFIG,
     inicial: CONFIG.nombre.trim().charAt(0).toUpperCase(),
-    mesTexto: MESES[fecha.getMonth()].toUpperCase(),
-    mesNombre: cap(MESES[fecha.getMonth()]),
-    fechaCorta: `${DIAS[fecha.getDay()]} | ${String(D).padStart(2, "0")} | ${Y}`,
+    diaSemana: cap(DIAS[fecha.getDay()]),
+    fechaNum: `${pad(D)}.${pad(M)}.${Y}`,
+    fechaLarga: `${cap(DIAS[fecha.getDay()])} ${D} de ${MESES[M - 1]} de ${Y} · ${horaTxt}`,
+    mesAnio: `${cap(MESES[M - 1])} ${Y}`,
     anio: Y,
   };
-
   $$("[data-bind]").forEach((el) => {
     const v = datos[el.dataset.bind];
     if (v !== undefined) el.textContent = v;
   });
-  $$("img[data-src]").forEach((img) => (img.src = CONFIG[img.dataset.src]));
   document.title = `Mis XV Años · ${CONFIG.nombre}`;
 
-  // ---------- Eventos ----------
-  const evWrap = $("#eventos");
-  CONFIG.eventos.forEach((ev) => {
-    const div = document.createElement("div");
-    div.className = "event reveal";
-    div.innerHTML = `
-      <h4></h4>
-      <p class="hora"></p>
-      ${ev.lugar ? '<p class="lugar"></p>' : ""}
-      ${ev.mapa ? '<a class="btn-map" target="_blank" rel="noopener">Ver ubicación</a>' : ""}`;
-    $("h4", div).textContent = ev.titulo;
-    $(".hora", div).textContent = ev.hora;
-    if (ev.lugar) $(".lugar", div).textContent = ev.lugar;
-    if (ev.mapa) $(".btn-map", div).href = ev.mapa;
-    evWrap.appendChild(div);
+  // Nombre del hero en líneas que suben
+  const hn = $("#heroNombre");
+  CONFIG.nombre.trim().split(/\s+/).forEach((palabra) => {
+    const l = document.createElement("span");
+    l.className = "hero-linea";
+    const s = document.createElement("span");
+    s.textContent = palabra;
+    l.appendChild(s);
+    hn.appendChild(l);
   });
 
-  // ---------- WhatsApp ----------
-  $("#btnConfirm").href =
-    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensajeWhatsapp)}`;
+  // ---------- Carrusel infinito de fotos ----------
+  const fotos = [CONFIG.fotoPrincipal, ...CONFIG.galeria, CONFIG.fotoCierre].filter(Boolean);
+  const pista = $("#heroPista");
+  const item = (src, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "hero-item";
+    fig.style.margin = "0";
+    fig.innerHTML = `<img alt="" loading="lazy"><span class="hero-item-num">[ ${pad(i + 1)} ]</span>`;
+    $("img", fig).src = src;
+    return fig;
+  };
+  // Se repite la lista para que el desplazamiento al -50 % sea continuo
+  const vueltas = fotos.length < 4 ? 4 : 2;
+  for (let v = 0; v < vueltas; v++) fotos.forEach((src, i) => pista.appendChild(item(src, i)));
+  pista.style.setProperty("--duracion", `${fotos.length * (vueltas / 2) * 7}s`);
+
+  // ---------- Eventos: línea de tiempo en escalera ----------
+  const grid = $("#timelineGrid");
+  const n = CONFIG.eventos.length;
+  grid.style.setProperty("--cols", Math.min(n, 4));
+  CONFIG.eventos.forEach((ev, i) => {
+    const li = document.createElement("li");
+    li.className = "timeline-col";
+    li.innerHTML = `
+      <div class="timeline-paso" style="--k:${i}">
+        <span class="timeline-num">[ ${pad(i + 1)} ]</span>
+        <div class="timeline-panel" style="--alto:${17.5 + i * (n > 1 ? 8.75 / (n - 1) : 0)}rem">
+          <h3></h3>
+          <span class="timeline-hora"></span>
+          <p class="lugar"></p>
+          ${ev.mapa ? '<a class="link-btn" target="_blank" rel="noopener">Ver ubicación</a>' : ""}
+        </div>
+      </div>`;
+    $("h3", li).textContent = ev.titulo;
+    $(".timeline-hora", li).textContent = ev.hora;
+    $(".lugar", li).textContent = ev.lugar || "";
+    if (ev.mapa) $(".link-btn", li).href = ev.mapa;
+    grid.appendChild(li);
+  });
 
   // ---------- Cuenta regresiva ----------
-  const pad = (n) => String(n).padStart(2, "0");
   function tick() {
     let s = Math.max(0, Math.floor((fecha - new Date()) / 1000));
     const dd = Math.floor(s / 86400); s %= 86400;
     const hh = Math.floor(s / 3600); s %= 3600;
-    const mm = Math.floor(s / 60); const ss = s % 60;
     $("#cdD").textContent = pad(dd);
     $("#cdH").textContent = pad(hh);
-    $("#cdM").textContent = pad(mm);
-    $("#cdS").textContent = pad(ss);
+    $("#cdM").textContent = pad(Math.floor(s / 60));
+    $("#cdS").textContent = pad(s % 60);
   }
   tick();
   setInterval(tick, 1000);
@@ -76,148 +101,107 @@
   });
   const primero = new Date(Y, M - 1, 1).getDay();
   const diasMes = new Date(Y, M, 0).getDate();
-  for (let i = 0; i < primero; i++) cal.appendChild(document.createElement("div"));
-  for (let n = 1; n <= diasMes; n++) {
+  const celdas = Math.ceil((primero + diasMes) / 7) * 7;
+  for (let k = 0; k < celdas; k++) {
+    const num = k - primero + 1;
     const c = document.createElement("div");
-    c.className = "day" + (n === D ? " big" : "");
-    c.textContent = n;
+    if (num < 1 || num > diasMes) { c.className = "vacio"; c.textContent = "·"; }
+    else { c.textContent = num; if (num === D) c.className = "grande"; }
     cal.appendChild(c);
   }
 
-  // ---------- Galería ----------
-  const track = $("#galleryTrack");
-  const dots = $("#gDots");
-  let idx = 0, timer;
-  CONFIG.galeria.forEach((src, i) => {
-    const img = document.createElement("img");
-    img.src = src; img.alt = `Foto ${i + 1}`; img.loading = "lazy";
-    track.appendChild(img);
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", `Ver foto ${i + 1}`);
-    b.onclick = () => go(i);
-    dots.appendChild(b);
-  });
-  function go(i) {
-    const n = CONFIG.galeria.length;
-    idx = (i + n) % n;
-    track.style.transform = `translateX(${-idx * 100}%)`;
-    $$("button", dots).forEach((b, k) => b.classList.toggle("on", k === idx));
-    clearInterval(timer);
-    timer = setInterval(() => go(idx + 1), 4500);
-  }
-  $("#gPrev").onclick = () => go(idx - 1);
-  $("#gNext").onclick = () => go(idx + 1);
-  let x0 = null;
-  track.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-  track.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-    x0 = null;
-  });
-  if (CONFIG.galeria.length < 2) $$(".g-arrow, .g-dots").forEach((e) => (e.style.display = "none"));
-  go(0);
+  // ---------- WhatsApp y ubicación ----------
+  const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensajeWhatsapp)}`;
+  $("#btnConfirm").href = wa;
+  $("#menuWa").href = wa;
+  const conMapa = CONFIG.eventos.find((e) => e.mapa);
+  if (conMapa) $("#pildoraMapa").href = conMapa.mapa;
+  else $("#pildoraMapa").remove();
 
-  // ---------- Reproductor ----------
+  // ---------- Música ----------
   const audio = $("#audio");
   const player = $("#player");
   const fab = $("#musicFab");
   audio.src = CONFIG.musica;
   audio.loop = true;
-  $("#btnLoop").classList.add("active");
+  $("#btnLoop").classList.add("activo");
   const fmt = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}` : "0:00");
-
-  function setPlaying(on) {
-    player.classList.toggle("playing", on);
-    fab.classList.toggle("spin", on);
-  }
-  function toggle() { audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
-
-  audio.addEventListener("play", () => setPlaying(true));
-  audio.addEventListener("pause", () => setPlaying(false));
+  const sonando = (on) => { player.classList.toggle("sonando", on); fab.classList.toggle("sonando", on); };
+  const alternar = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
+  audio.addEventListener("play", () => sonando(true));
+  audio.addEventListener("pause", () => sonando(false));
   audio.addEventListener("loadedmetadata", () => ($("#tDur").textContent = fmt(audio.duration)));
   audio.addEventListener("timeupdate", () => {
-    const p = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-    $("#progressFill").style.width = p + "%";
-    $("#progressDot").style.left = p + "%";
+    $("#progressFill").style.width = (audio.duration ? (audio.currentTime / audio.duration) * 100 : 0) + "%";
     $("#tCur").textContent = fmt(audio.currentTime);
   });
-  audio.addEventListener("error", () => { player.style.opacity = ".6"; });
-
-  $("#btnPlay").onclick = toggle;
-  fab.onclick = toggle;
-  $("#btnPrev").onclick = () => (audio.currentTime = 0);
-  $("#btnNext").onclick = () => (audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10));
-  $("#btnLoop").onclick = (e) => { audio.loop = !audio.loop; e.currentTarget.classList.toggle("active", audio.loop); };
-  $("#btnShuffle").onclick = (e) => e.currentTarget.classList.toggle("active");
+  $("#btnPlay").onclick = alternar;
+  fab.onclick = alternar;
+  $("#btnLoop").onclick = (e) => { audio.loop = !audio.loop; e.currentTarget.classList.toggle("activo", audio.loop); };
   $("#progress").onclick = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     if (audio.duration) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
   };
 
-  // ---------- Abrir sobre ----------
+  // ---------- Hojas flotantes ----------
+  function sembrar(cont, cantidad) {
+    for (let k = 0; k < cantidad; k++) {
+      const p = document.createElement("span");
+      p.className = "petalo " + (Math.random() < 0.35 ? "p-hoja" : "p-foliolo");
+      const r = (a, b) => a + Math.random() * (b - a);
+      Object.entries({
+        "--x": r(0, 100) + "%", "--y": r(0, 100) + "%", "--t": r(10, 26) + "px",
+        "--o": r(0.12, 0.4).toFixed(2), "--r": r(0, 360) + "deg", "--dr": r(-40, 40) + "deg",
+        "--dx": r(-30, 30) + "px", "--dy": r(-40, 40) + "px",
+        "--d": r(7, 14) + "s", "--retraso": r(-10, 0) + "s",
+      }).forEach(([k2, v]) => p.style.setProperty(k2, v));
+      cont.appendChild(p);
+    }
+  }
+  $$(".petalos").forEach((c) => sembrar(c, innerWidth < 600 ? 10 : 18));
+
+  // ---------- Portada ----------
   const intro = $("#intro");
-  $("#btnOpen").onclick = () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("listo")));
+  $("#btnAbrir").onclick = () => {
     audio.play().catch(() => {});
-    $("#envelope").classList.add("open");
-    burst();
-    setTimeout(() => {
-      intro.classList.add("hidden");
-      document.body.classList.remove("locked");
-      $("#invitacion").removeAttribute("aria-hidden");
-      fab.classList.add("show");
-      window.scrollTo(0, 0);
-    }, 1700);
+    intro.classList.add("fuera");
+    document.body.classList.remove("bloqueado");
+    $("#invitacion").removeAttribute("aria-hidden");
+    fab.classList.add("visible");
+    setTimeout(() => $(".hero").classList.add("listo"), 350);
+    setTimeout(() => (intro.hidden = true), 1200);
   };
 
-  // ---------- Aparición al hacer scroll ----------
+  // ---------- Navbar, menú y tema ----------
+  const header = $("#site-header");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 20), { passive: true });
+  const btnMenu = $("#btn-menu");
+  const overlay = $("#menu-overlay");
+  const menu = (abrir) => {
+    overlay.classList.toggle("abierto", abrir);
+    header.classList.toggle("menu-abierto", abrir);
+    btnMenu.setAttribute("aria-expanded", abrir);
+  };
+  btnMenu.onclick = () => menu(!overlay.classList.contains("abierto"));
+  $$("a", overlay).forEach((a) => a.addEventListener("click", () => menu(false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
+
+  const raiz = document.documentElement;
+  const pintarMeta = () => ($("#theme-color").content = raiz.dataset.tema === "claro" ? "#f2f2f0" : "#000000");
+  pintarMeta();
+  $("#theme-toggle").onclick = () => {
+    raiz.dataset.tema = raiz.dataset.tema === "claro" ? "oscuro" : "claro";
+    try { localStorage.setItem("xv-tema", raiz.dataset.tema); } catch (e) {}
+    pintarMeta();
+  };
+
+  // ---------- Revelado al hacer scroll ----------
   const io = new IntersectionObserver(
-    (entries) => entries.forEach((en) => {
+    (entradas) => entradas.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
     }),
     { threshold: 0.15 }
   );
-  $$(".reveal").forEach((el) => io.observe(el));
-
-  // ---------- Partículas doradas ----------
-  const cv = $("#sparkles");
-  const ctx = cv.getContext("2d");
-  let W, H, parts = [];
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  function resize() {
-    W = cv.width = innerWidth * DPR;
-    H = cv.height = innerHeight * DPR;
-  }
-  resize();
-  addEventListener("resize", resize);
-  const mk = (x, y, burstMode) => ({
-    x: x ?? Math.random() * W,
-    y: y ?? Math.random() * H,
-    r: (Math.random() * 1.6 + 0.4) * DPR,
-    vx: burstMode ? (Math.random() - 0.5) * 6 * DPR : (Math.random() - 0.5) * 0.2 * DPR,
-    vy: burstMode ? (Math.random() - 0.8) * 6 * DPR : -(Math.random() * 0.35 + 0.05) * DPR,
-    a: Math.random() * Math.PI * 2,
-    life: burstMode ? 90 : Infinity,
-  });
-  for (let i = 0; i < 45; i++) parts.push(mk());
-  function burst() {
-    const r = $("#envelope").getBoundingClientRect();
-    for (let i = 0; i < 90; i++) parts.push(mk((r.left + r.width / 2) * DPR, (r.top + r.height / 2) * DPR, true));
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    parts = parts.filter((p) => p.life > 0);
-    for (const p of parts) {
-      p.x += p.vx; p.y += p.vy; p.a += 0.05;
-      if (p.life !== Infinity) { p.life--; p.vy += 0.08 * DPR; p.vx *= 0.98; }
-      else if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      const alpha = (0.45 + 0.55 * Math.abs(Math.sin(p.a))) * (p.life === Infinity ? 0.8 : p.life / 90);
-      ctx.fillStyle = `rgba(246,226,160,${alpha})`;
-      ctx.shadowColor = "rgba(217,173,79,.9)";
-      ctx.shadowBlur = 6 * DPR;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
+  $$("[data-reveal], .timeline").forEach((el) => io.observe(el));
 })();
