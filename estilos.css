@@ -1,0 +1,168 @@
+/* =========================================================
+   ESTILOS DE INVITACIÓN
+   Cada bloque define la paleta de un estilo. Para crear uno nuevo,
+   copia un bloque, cambia el nombre y los colores, y agrégalo
+   también en estilos.js.
+
+   --fondo / --fondo-2      fondo de la página (degradado)
+   --patron                 color del dibujo tenue del fondo
+   --metal-1/2/3            el «metal» (oro, plata, oro rosa…): claro, medio, oscuro
+   --banda / --banda-2      franjas de color (fecha, cuenta regresiva, galería…)
+   --texto / --texto-suave  texto sobre el fondo
+   --papel…                 pergamino del mensaje
+   --sobre…, --forro, --carta, --cera…   el sobre de la portada
+   --motivo-1/2/3, --hoja…  colores del motivo (manzana, rosa, mariposa…)
+   --lazo-1/2/3             moño bajo el marco
+   --vivo                   acento (corazón del calendario, gemas)
+   --particula-1/2          colores de las partículas animadas
+   ========================================================= */
+
+/* 1 · Cuento Encantado — azul noche, oro y vino */
+[data-estilo="cuento"] {
+  --esquema: dark;
+  --fondo: #0d1838; --fondo-2: #060b1f;
+  --fondo-luz: rgba(80, 110, 200, .28); --fondo-luz-2: rgba(120, 20, 40, .18);
+  --patron: rgba(130, 160, 240, .08);
+  --metal-1: #fcefbd; --metal-2: #d5a84c; --metal-3: #8c6322;
+  --banda: #74101f; --banda-2: #4a0712; --banda-texto: #f7e8c8;
+  --texto: #f3ead8; --texto-suave: rgba(243, 234, 216, .74);
+  --papel: #f5e6c6; --papel-2: #d7b985; --papel-tinta: #4a3320;
+  --sobre-1: #93182a; --sobre-2: #5c0a17; --forro: #10204a; --forro-2: #070d22;
+  --carta: #fbf5e8; --carta-tinta: #7a1222;
+  --cera-1: #d8354a; --cera-2: #9a1426; --cera-3: #570812;
+  --motivo-1: #f2485d; --motivo-2: #b3122a; --motivo-3: #5e0710;
+  --hoja-1: #93b56b; --hoja-2: #3d5a2c;
+  --lazo-1: #e2394f; --lazo-2: #a3142a; --lazo-3: #5c0710;
+  --vivo: #c8182f;
+  --cristal-1: #c21a32; --cristal-2: #5c0a17;
+  --silueta: #0a1029;
+  --particula-1: #ffffff; --particula-2: #f6d77e;
+  --bokeh: rgba(255, 228, 160, .75);
+  --luz-portada: rgba(255, 215, 130, .14);
+}
+
+/* 2 · Rosa Eterna — vino profundo y oro rosa */
+[data-estilo="rosa"] {
+  --esquema: dark;
+  --fondo: #22080f; --fondo-2: #0e0306;
+  --fondo-luz: rgba(190, 60, 90, .22); --fondo-luz-2: rgba(120, 20, 50, .2);
+  --patron: rgba(255, 170, 190, .06);
+  --metal-1: #ffe4d6; --metal-2: #dc9a83; --metal-3: #8e4f40;
+  --banda: #4c0c1d; --banda-2: #2a040f; --banda-texto: #fbe8e3;
+  --texto: #f8e7e4; --texto-suave: rgba(248, 231, 228, .72);
+  --papel: #f8e8e0; --papel-2: #ddb5a5; --papel-tinta: #4a2128;
+  --sobre-1: #3a0b18; --sobre-2: #1c040b; --forro: #6a1428; --forro-2: #3a0816;
+  --carta: #fdf3ef; --carta-tinta: #8e1f37;
+  --cera-1: #c9506a; --cera-2: #8e1f37; --cera-3: #4b0a19;
+  --motivo-1: #ff6f8c; --motivo-2: #c81e48; --motivo-3: #5c0a20;
+  --hoja-1: #86a86f; --hoja-2: #2f4f2a;
+  --lazo-1: #e85a7d; --lazo-2: #ab1d44; --lazo-3: #5c0a20;
+  --vivo: #d72b55;
+  --cristal-1: #8e1f37; --cristal-2: #2a040f;
+  --silueta: #170308;
+  --particula-1: #c81e48; --particula-2: #ff8fa8;
+  --bokeh: rgba(255, 190, 200, .7);
+  --luz-portada: rgba(255, 150, 170, .14);
+}
+
+/* 3 · Jardín de Mariposas — lavanda y plata, fondo claro */
+[data-estilo="mariposa"] {
+  --esquema: light;
+  --fondo: #f7f2fc; --fondo-2: #e6dcf4;
+  --fondo-luz: rgba(255, 255, 255, .9); --fondo-luz-2: rgba(200, 170, 240, .35);
+  --patron: rgba(110, 80, 170, .08);
+  --metal-1: #c9b8f0; --metal-2: #8a72c4; --metal-3: #4b3681;
+  --banda: #6a4b9c; --banda-2: #42296e; --banda-texto: #f6f0ff;
+  --texto: #3a2b57; --texto-suave: rgba(58, 43, 87, .76);
+  --papel: #ffffff; --papel-2: #e4d8f4; --papel-tinta: #3a2b57;
+  --sobre-1: #c6b3ea; --sobre-2: #8f76c6; --forro: #f7f2fc; --forro-2: #e0d2f3;
+  --carta: #ffffff; --carta-tinta: #5b3f8c;
+  --cera-1: #a985e2; --cera-2: #6f4db6; --cera-3: #3d2570; --cera-letra: #f6f0ff;
+  --motivo-1: #e2c9ff; --motivo-2: #9d6be6; --motivo-3: #4b2c8a;
+  --hoja-1: #b2cfa2; --hoja-2: #5b7a4c;
+  --lazo-1: #c3a6f5; --lazo-2: #8358cf; --lazo-3: #45287d;
+  --vivo: #a25ee8;
+  --cristal-1: #8a6ac9; --cristal-2: #42296e;
+  --silueta: #42296e;
+  --particula-1: #9d6be6; --particula-2: #f2a6d6;
+  --sombra-texto: rgba(60, 30, 110, .18);
+  --bokeh: rgba(220, 200, 255, .8);
+  --luz-escena: rgba(255, 255, 255, .5);
+  --luz-portada: rgba(255, 255, 255, .6);
+}
+
+/* 4 · Perla del Mar — turquesa profundo, perla y coral */
+[data-estilo="oceano"] {
+  --esquema: dark;
+  --fondo: #06333c; --fondo-2: #021519;
+  --fondo-luz: rgba(80, 200, 210, .22); --fondo-luz-2: rgba(240, 140, 120, .1);
+  --patron: rgba(150, 230, 235, .07);
+  --metal-1: #fbffff; --metal-2: #bcdde0; --metal-3: #5d8a91;
+  --banda: #0d5260; --banda-2: #063139; --banda-texto: #eafafa;
+  --texto: #e7f6f5; --texto-suave: rgba(231, 246, 245, .74);
+  --papel: #f6f1e6; --papel-2: #d6c8a8; --papel-tinta: #21454c;
+  --sobre-1: #12697a; --sobre-2: #083d47; --forro: #e9f4f3; --forro-2: #b8d8db;
+  --carta: #fbfaf5; --carta-tinta: #0d5260;
+  --cera-1: #f3a294; --cera-2: #d06d60; --cera-3: #7d3a32;
+  --motivo-1: #fff8f2; --motivo-2: #f3c3b8; --motivo-3: #b87c72;
+  --hoja-1: #7cc6b9; --hoja-2: #2d7c70;
+  --lazo-1: #f6a99c; --lazo-2: #d56f62; --lazo-3: #7d3a32;
+  --vivo: #f08a7c;
+  --cristal-1: #2a8f9c; --cristal-2: #063139;
+  --silueta: #032228;
+  --particula-1: #dff7f8; --particula-2: #ffffff;
+  --bokeh: rgba(200, 245, 248, .7);
+  --luz-portada: rgba(160, 240, 245, .12);
+  --f-titulo: var(--f-serif); --titulo-estilo: italic; --titulo-escala: .95;
+}
+
+/* 5 · Noche Celestial — medianoche y champaña */
+[data-estilo="celestial"] {
+  --esquema: dark;
+  --fondo: #10113a; --fondo-2: #04040f;
+  --fondo-luz: rgba(110, 110, 230, .25); --fondo-luz-2: rgba(230, 200, 120, .08);
+  --patron: rgba(210, 210, 255, .07);
+  --metal-1: #fff6de; --metal-2: #dcc79a; --metal-3: #8a7750;
+  --banda: #1f2156; --banda-2: #0f1035; --banda-texto: #f3edde;
+  --texto: #edeaf7; --texto-suave: rgba(237, 234, 247, .72);
+  --papel: #f6f0e2; --papel-2: #d6c8a4; --papel-tinta: #26224c;
+  --sobre-1: #23265f; --sobre-2: #0e0f33; --forro: #0a0b25; --forro-2: #04040f;
+  --carta: #fbf8f0; --carta-tinta: #1f2156;
+  --cera-1: #e9d59f; --cera-2: #b39a5e; --cera-3: #63512a;
+  --motivo-1: #fff4c6; --motivo-2: #e7c76b; --motivo-3: #94742a;
+  --hoja-1: #c9c4e8; --hoja-2: #6a64a8;
+  --lazo-1: #4a4da8; --lazo-2: #2a2c78; --lazo-3: #12133f;
+  --vivo: #e7c76b;
+  --cristal-1: #2c2f7a; --cristal-2: #0b0b2a;
+  --silueta: #070820;
+  --particula-1: #ffffff; --particula-2: #ffe8a6;
+  --bokeh: rgba(255, 244, 210, .7);
+  --luz-portada: rgba(200, 200, 255, .12);
+  --f-nombre: var(--f-caps); --nombre-trans: uppercase; --nombre-esp: .12em; --nombre-escala: .62;
+}
+
+/* 6 · Rosa Palo — marfil, rosa palo y oro rosa, fondo claro */
+[data-estilo="blush"] {
+  --esquema: light;
+  --fondo: #fdf5f1; --fondo-2: #f1ddd6;
+  --fondo-luz: rgba(255, 255, 255, .9); --fondo-luz-2: rgba(230, 170, 170, .3);
+  --patron: rgba(183, 110, 121, .08);
+  --metal-1: #f1c7b5; --metal-2: #c4846f; --metal-3: #8a4f42;
+  --banda: #bd7482; --banda-2: #8f4c5c; --banda-texto: #fff7f4;
+  --texto: #5a3138; --texto-suave: rgba(90, 49, 56, .76);
+  --papel: #fffbf9; --papel-2: #f0d9d1; --papel-tinta: #5a3138;
+  --sobre-1: #f4d8d2; --sobre-2: #dcaba4; --forro: #c47a88; --forro-2: #8f4c5c;
+  --carta: #fffdfb; --carta-tinta: #94485a;
+  --cera-1: #e2a1ad; --cera-2: #b8687a; --cera-3: #6e3440; --cera-letra: #fff6f3;
+  --motivo-1: #fbe3cf; --motivo-2: #d8a27a; --motivo-3: #8a5a3a;
+  --hoja-1: #b5c4a0; --hoja-2: #6b7d55;
+  --lazo-1: #f2bcc4; --lazo-2: #d27f8f; --lazo-3: #94485a;
+  --vivo: #d27f8f;
+  --cristal-1: #e2a7b0; --cristal-2: #a95e6f;
+  --silueta: #8f4c5c;
+  --particula-1: #d8a27a; --particula-2: #f0a9b6;
+  --sombra-texto: rgba(120, 50, 60, .16);
+  --bokeh: rgba(255, 220, 215, .8);
+  --luz-escena: rgba(255, 255, 255, .55);
+  --luz-portada: rgba(255, 255, 255, .6);
+}
