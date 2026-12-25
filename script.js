@@ -5,11 +5,15 @@ function iniciarInvitacion(CONFIG) {
   const pad = (n) => String(n).padStart(2, "0");
   const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const params = new URLSearchParams(location.search);
+  const enMarco = window.parent !== window;
 
   const C = Object.assign({
     titulo: "Mis XV Años", nombreCorto: "", inicial: "", lema: "",
     eventos: [], regalos: [], galeria: [], regaloTitulo: "Tu presencia es mi mejor regalo", regaloNota: "",
     fotoPrincipal: "", fotoCierre: "", formulario: true, maxPersonas: 6, duracionHoras: 6,
+    padrinosLista: [], coloresReservados: [], vestimentaEllas: "", vestimentaEllos: "",
+    hashtag: "", albumLink: "", hospedaje: [], hospedajeNota: "", preguntas: [],
+    compartir: true, textos: {},
   }, CONFIG);
   C.nombreCorto = C.nombreCorto || C.nombre.split(" ")[0];
 
@@ -20,10 +24,52 @@ function iniciarInvitacion(CONFIG) {
   raiz.dataset.estilo = idEstilo;
   const css = (v) => getComputedStyle(raiz).getPropertyValue(v).trim();
   $$("use[data-motivo]").forEach((u) => u.setAttribute("href", `#m-${E.motivo}`));
+  $$("use[data-adorno]").forEach((u) => u.setAttribute("href", `#m-${E.adorno || E.motivo}`));
   $("#patronRect").setAttribute("fill", `url(#p-${E.patron})`);
   $("#espejo").dataset.marco = E.marco;
   $("#marcoUse").setAttribute("href", `#marco-${E.marco}`);
+  // (en elementos <svg> la propiedad .hidden no existe: se usa el atributo)
+  if (E.lazo === false) $$(".escena-lazo, .espejo-lazo").forEach((el) => el.setAttribute("hidden", ""));
   $('meta[name="theme-color"]').setAttribute("content", css("--fondo"));
+
+  /* ---------- Avisos breves y copiar al portapapeles ---------- */
+  let avisoReloj;
+  function aviso(texto) {
+    const a = $("#aviso");
+    a.textContent = texto;
+    a.classList.add("ver");
+    clearTimeout(avisoReloj);
+    avisoReloj = setTimeout(() => a.classList.remove("ver"), 2400);
+  }
+  async function copiar(texto, mensaje) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(texto); ok = true; } catch {}
+    if (!ok) {
+      const t = document.createElement("textarea");
+      t.value = texto; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      t.remove();
+    }
+    aviso(ok ? mensaje : "No se pudo copiar");
+  }
+  // Botón con forma de píldora (mapas, hoteles, listas de regalos…)
+  // Solo enlaces http(s), tel: o rutas del proyecto (nunca «javascript:»)
+  const seguro = (u) => {
+    const s = String(u || "").trim();
+    return /^(https?:|tel:)/i.test(s) || !/^[a-z][a-z0-9+.-]*:/i.test(s) ? s : "";
+  };
+  function enlace(href, texto, icono) {
+    const a = document.createElement("a");
+    a.className = "btn-mapa"; a.href = seguro(href) || "#";
+    if (!href.startsWith("tel:")) { a.target = "_blank"; a.rel = "noopener"; }
+    if (icono) a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${icono}"/></svg>`;
+    const s = document.createElement("span");
+    s.textContent = texto;
+    a.appendChild(s);
+    return a;
+  }
 
   /* ---------- Fecha ---------- */
   const [d, t = "00:00"] = C.fecha.split("T");
@@ -52,6 +98,16 @@ function iniciarInvitacion(CONFIG) {
     if (v !== undefined && v !== "") el.textContent = v;
     else if (v === "") el.hidden = true;
   });
+
+  /* ---------- Textos: los del estilo y, encima, los de config.js ---------- */
+  const T = Object.assign({}, E.textos, C.textos);
+  $$("[data-texto]").forEach((el) => {
+    const v = T[el.dataset.texto];
+    if (v === undefined || v === null) return;
+    el.textContent = v;
+    el.hidden = String(v) === "";
+  });
+
   $$(".sello-letra").forEach((el) => (el.textContent = datos.inicial));
   document.title = `${C.titulo} · ${C.nombre}`;
 
@@ -60,12 +116,12 @@ function iniciarInvitacion(CONFIG) {
   const icono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="${css("--banda")}" stroke="${css("--metal-2")}" stroke-width="4"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="${css("--metal-1")}">${letra}</text></svg>`;
   $('link[rel="icon"]').href = "data:image/svg+xml," + encodeURIComponent(icono);
 
-  /* ---------- Invitación personalizada: ?invitado=Familia%20Pérez&pases=4 ---------- */
+  /* ---------- Invitación personalizada: ?invitado=Familia%20Pérez&pases=4&folio=XV-001 ---------- */
   const invitado = (params.get("invitado") || "").trim().slice(0, 80);
   const pases = Math.max(0, Math.min(30, parseInt(params.get("pases"), 10) || 0));
+  const folio = (params.get("folio") || "").trim().slice(0, 24);
   if (invitado) {
-    $("#cartaPara span").textContent = invitado;
-    $("#cartaPara").hidden = false;
+    $$(".para").forEach((p) => { $("span", p).textContent = invitado; p.hidden = false; });
     $("#paseNombre").textContent = invitado;
     $("#pase").hidden = false;
   }
@@ -73,11 +129,16 @@ function iniciarInvitacion(CONFIG) {
     $("#paseNum").textContent = pases === 1 ? "1 pase" : `${pases} pases`;
     $("#pase").hidden = false;
   }
+  if (folio) {
+    $("#paseFolio").textContent = `Pase N.º ${folio}`;
+    $("#paseFolio").hidden = false;
+    $("#pase").hidden = false;
+  }
 
   /* ---------- Agregar al calendario ---------- */
   const fin = new Date(fecha.getTime() + C.duracionHoras * 3600e3);
   const sello = (f) => `${f.getFullYear()}${pad(f.getMonth() + 1)}${pad(f.getDate())}T${pad(f.getHours())}${pad(f.getMinutes())}00`;
-  const lugar = (C.eventos[0] && C.eventos[0].lugar) || "";
+  const lugar = (C.eventos[0] && (C.eventos[0].direccion || C.eventos[0].lugar)) || "";
   const tituloCal = `${C.titulo} · ${C.nombre}`;
   $("#calGoogle").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     `&text=${encodeURIComponent(tituloCal)}&dates=${sello(fecha)}/${sello(fin)}` +
@@ -98,19 +159,38 @@ function iniciarInvitacion(CONFIG) {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
 
-  // Nombres con «&» entre cada uno
+  /* ---------- Padres y padrinos ---------- */
   $$("[data-nombres]").forEach((el) => {
     String(C[el.dataset.nombres] || "").split("\n").filter(Boolean).forEach((n, i) => {
       if (i) { const a = document.createElement("span"); a.className = "amp"; a.textContent = "&"; el.appendChild(a); }
       el.appendChild(document.createTextNode(n));
     });
   });
+  const tiene = (k) => !!String(C[k] || "").trim();
+  $('[data-nombres="padres"]').closest(".familia-bloque").hidden = !tiene("padres");
+  $('[data-nombres="padrinos"]').closest(".familia-bloque").hidden = !tiene("padrinos");
+  $(".familia-sep").hidden = !(tiene("padres") && tiene("padrinos"));
+  $(".familia").hidden = !(tiene("padres") || tiene("padrinos"));
+
+  // Padrinos de honor: [{ rol: "Padrinos de anillo", nombres: "…" }]
+  const padrinos = (C.padrinosLista || []).filter((p) => p && (p.nombres || p.rol));
+  if (padrinos.length) {
+    $("#padrinosSec").hidden = false;
+    padrinos.forEach((p) => {
+      const li = document.createElement("li");
+      li.className = "padrino r";
+      li.innerHTML = '<p class="padrino-rol"></p><p class="padrino-nombres"></p>';
+      $(".padrino-rol", li).textContent = p.rol || "";
+      $(".padrino-nombres", li).textContent = p.nombres || "";
+      $("#padrinosLista").appendChild(li);
+    });
+  }
 
   /* ---------- Fotos ---------- */
   if (C.fotoPrincipal) {
     const img = $("#fotoPrincipal");
     img.src = C.fotoPrincipal; img.hidden = false;
-    $("#silueta").hidden = true;
+    $("#silueta").setAttribute("hidden", "");
   }
   if (C.fotoCierre) {
     $("#fotoCierre").src = C.fotoCierre;
@@ -124,6 +204,10 @@ function iniciarInvitacion(CONFIG) {
     const li = document.createElement("li");
     li.className = "evento r";
     const icono = ICONOS.includes(ev.icono) ? ev.icono : "salon";
+    // Con «direccion» se arman solos los enlaces de Google Maps y Waze
+    const dir = String(ev.direccion || "").trim();
+    const mapa = ev.mapa || (dir ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dir)}` : "");
+    const waze = ev.waze || (dir ? `https://waze.com/ul?q=${encodeURIComponent(dir)}&navigate=yes` : "");
     li.innerHTML = `
       <div class="cartela">
         <svg viewBox="0 0 300 210" aria-hidden="true"><use href="#cartela"/></svg>
@@ -131,14 +215,17 @@ function iniciarInvitacion(CONFIG) {
           <h3 class="evento-titulo"></h3>
           <p class="evento-hora"></p>
           <p class="evento-lugar"></p>
-          <a class="btn-mapa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>Ver ubicación</span></a>
+          <div class="evento-botones"></div>
         </div>
       </div>
       <svg class="evento-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${icono}"/></svg>`;
     $(".evento-titulo", li).textContent = ev.titulo;
     $(".evento-hora", li).textContent = ev.hora || "";
     if (ev.lugar) $(".evento-lugar", li).textContent = ev.lugar; else $(".evento-lugar", li).remove();
-    if (ev.mapa) $(".btn-mapa", li).href = ev.mapa; else $(".btn-mapa", li).remove();
+    const botones = $(".evento-botones", li);
+    if (mapa) botones.appendChild(enlace(mapa, waze ? "Ubicación" : "Ver ubicación", "i-pin"));
+    if (waze) botones.appendChild(enlace(waze, "Waze", "i-ruta"));
+    if (!mapa && !waze) botones.remove();
     listaEventos.appendChild(li);
   });
 
@@ -191,6 +278,28 @@ function iniciarInvitacion(CONFIG) {
   tick();
   reloj = setInterval(tick, 1000);
 
+  /* ---------- Vestimenta: detalle y colores reservados ---------- */
+  if (C.vestimentaEllas || C.vestimentaEllos) {
+    $("#vestTipos").hidden = false;
+    [["#vestEllas", C.vestimentaEllas], ["#vestEllos", C.vestimentaEllos]].forEach(([sel, txt]) => {
+      if (txt) $(`${sel} p`).textContent = txt; else $(sel).hidden = true;
+    });
+  }
+  // Acepta "#c4142a" o { nombre: "Rojo", color: "#c4142a" }
+  const colores = (C.coloresReservados || []).map((c) => (typeof c === "string" ? { color: c } : c)).filter((c) => c && c.color);
+  if (colores.length) {
+    $("#colores").hidden = false;
+    colores.forEach((c) => {
+      const li = document.createElement("li");
+      li.className = "color";
+      li.title = c.nombre || c.color;
+      li.innerHTML = "<i></i><small></small>";
+      $("i", li).style.setProperty("--c", c.color);
+      if (c.nombre) $("small", li).textContent = c.nombre; else $("small", li).remove();
+      $("#coloresLista").appendChild(li);
+    });
+  }
+
   /* ---------- Galería ---------- */
   const pista = $("#galeria");
   const fotos = C.galeria.filter(Boolean);
@@ -236,43 +345,169 @@ function iniciarInvitacion(CONFIG) {
   pista.addEventListener("pointerdown", pausaAuto, { passive: true });
   pista.addEventListener("touchstart", pausaAuto, { passive: true });
   new IntersectionObserver(([e]) => (galVisible = e.isIntersecting), { threshold: .5 }).observe(pista);
-  if (!reducido && slides.length > 1) setInterval(() => { if (galVisible && Date.now() > pausaHasta && !document.hidden) ir(actual + 1); }, 4500);
+  if (!reducido && slides.length > 1) setInterval(() => { if (galVisible && $("#visor").hidden && Date.now() > pausaHasta && !document.hidden) ir(actual + 1); }, 4500);
+
+  // Visor: tocar una foto la muestra en grande
+  const visor = $("#visor"), vFoto = $("#vFoto");
+  let vIdx = 0, focoPrevio = null;
+  function verFoto(i) {
+    vIdx = (i + slides.length) % slides.length;
+    vFoto.replaceChildren($(".foto-marco", slides[vIdx]).firstElementChild.cloneNode(true));
+    $("#vCuenta").textContent = `${vIdx + 1} / ${slides.length}`;
+  }
+  function abrirVisor(i) {
+    focoPrevio = document.activeElement;
+    verFoto(i);
+    visor.hidden = false;
+    raiz.classList.add("visor-abierto");
+    $("#vCerrar").focus({ preventScroll: true });
+    pausaAuto();
+  }
+  function cerrarVisor() {
+    visor.hidden = true;
+    raiz.classList.remove("visor-abierto");
+    if (focoPrevio && focoPrevio.focus) focoPrevio.focus({ preventScroll: true });
+    pausaAuto();
+  }
+  slides.forEach((s, i) => {
+    const m = $(".foto-marco", s);
+    m.tabIndex = 0;
+    m.setAttribute("role", "button");
+    m.setAttribute("aria-label", `Ampliar recuerdo ${i + 1}`);
+    m.addEventListener("click", () => abrirVisor(i));
+    m.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirVisor(i); } });
+  });
+  $("#vCerrar").onclick = cerrarVisor;
+  $("#vPrev").onclick = () => verFoto(vIdx - 1);
+  $("#vNext").onclick = () => verFoto(vIdx + 1);
+  visor.addEventListener("click", (e) => { if (e.target === visor || e.target === vFoto) cerrarVisor(); });
+  addEventListener("keydown", (e) => {
+    if (visor.hidden) return;
+    if (e.key === "Escape") cerrarVisor();
+    else if (e.key === "ArrowLeft") verFoto(vIdx - 1);
+    else if (e.key === "ArrowRight") verFoto(vIdx + 1);
+  });
+  let toqueX = null;
+  visor.addEventListener("touchstart", (e) => (toqueX = e.touches[0].clientX), { passive: true });
+  visor.addEventListener("touchend", (e) => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(dx) > 50) verFoto(vIdx + (dx < 0 ? 1 : -1));
+  });
+  if (slides.length < 2) $("#vPrev").hidden = $("#vNext").hidden = $("#vCuenta").hidden = true;
+  if (!slides.length) $(".carrusel-pista-txt").hidden = true;
+
+  /* ---------- Hashtag y álbum compartido ---------- */
+  if (C.hashtag || C.albumLink) {
+    $("#hashtagSec").hidden = false;
+    if (C.hashtag) {
+      $("#hashtagTxt").textContent = C.hashtag;
+      $("#hashtag").onclick = () => copiar(C.hashtag, "Hashtag copiado");
+    } else {
+      $("#hashtag").hidden = true;
+      if (T.hashtagNota === undefined) $('[data-texto="hashtagNota"]').textContent = "Sube tus fotos al álbum para que juntos guardemos cada momento de este día.";
+    }
+    if (seguro(C.albumLink)) { $("#albumLink").href = seguro(C.albumLink); $("#albumLink").hidden = false; }
+  }
+
+  /* ---------- Hospedaje ---------- */
+  const hoteles = (C.hospedaje || []).filter((x) => x && x.nombre);
+  if (hoteles.length) {
+    $("#hospedajeSec").hidden = false;
+    hoteles.forEach((ho) => {
+      const li = document.createElement("li");
+      li.className = "hotel r";
+      li.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-hotel"/></svg><div><p class="hotel-nombre"></p><p class="hotel-nota"></p><div class="hotel-botones"></div></div>';
+      $(".hotel-nombre", li).textContent = ho.nombre;
+      if (ho.nota) $(".hotel-nota", li).textContent = ho.nota; else $(".hotel-nota", li).remove();
+      const bot = $(".hotel-botones", li);
+      if (ho.link) bot.appendChild(enlace(ho.link, ho.boton || "Ver hotel", "i-pin"));
+      if (ho.telefono) bot.appendChild(enlace(`tel:${String(ho.telefono).replace(/[^\d+]/g, "")}`, "Llamar", null));
+      if (!bot.children.length) bot.remove();
+      $("#hoteles").appendChild(li);
+    });
+  }
 
   /* ---------- Regalos ---------- */
   const listaRegalos = $("#regalos");
+  const ICONOS_REGALO = { sobres: "i-sobre", regalo: "i-regalo", mesa: "i-mesa", transferencia: "i-banco" };
   C.regalos.forEach((rg) => {
     const li = document.createElement("li");
     li.className = "regalo r";
-    const tipo = ["sobres", "regalo", "mesa"].includes(rg.tipo) ? rg.tipo : "regalo";
-    const ico = tipo === "sobres" ? "i-sobre" : tipo === "mesa" ? "i-mesa" : "i-regalo";
-    li.innerHTML = `<svg class="regalo-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#${ico}"/>${tipo === "sobres" ? `<text x="32" y="36.5"></text>` : ""}</svg><div><p class="regalo-texto"></p></div>`;
+    const tipo = ICONOS_REGALO[rg.tipo] ? rg.tipo : "regalo";
+    li.innerHTML = `<svg class="regalo-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#${ICONOS_REGALO[tipo]}"/>${tipo === "sobres" ? `<text x="32" y="36.5"></text>` : ""}</svg><div><p class="regalo-texto"></p></div>`;
+    const caja = $("div", li);
     $(".regalo-texto", li).textContent = rg.texto || "";
     const txt = $("text", li);
     if (txt) txt.textContent = datos.inicial;
-    if (rg.link) {
-      const a = document.createElement("a");
-      a.className = "btn-mapa"; a.href = rg.link; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = rg.boton || "Ver lista";
-      $("div", li).appendChild(a);
+    if (tipo === "transferencia") {
+      const datosBanco = document.createElement("div");
+      datosBanco.className = "regalo-datos";
+      [["Banco", rg.banco], ["Titular", rg.titular], ["Cuenta", rg.cuenta]].forEach(([k, v]) => {
+        if (!v) return;
+        const p = document.createElement("p");
+        const b = document.createElement("b");
+        b.textContent = k;
+        p.append(b, document.createTextNode(v));
+        if (k === "Cuenta") p.classList.add("cuenta-num");
+        datosBanco.appendChild(p);
+      });
+      caja.appendChild(datosBanco);
+      if (rg.cuenta) {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn-mapa";
+        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar cuenta</span>';
+        btn.onclick = () => copiar(String(rg.cuenta).replace(/\s+/g, ""), "Número de cuenta copiado");
+        caja.appendChild(btn);
+      }
     }
+    if (rg.link) caja.appendChild(enlace(rg.link, rg.boton || "Ver lista", null));
     listaRegalos.appendChild(li);
   });
+
+  /* ---------- Preguntas frecuentes ---------- */
+  const faq = (C.preguntas || []).filter((q) => q && q.p);
+  if (faq.length) {
+    $("#preguntasSec").hidden = false;
+    faq.forEach((q) => {
+      const det = document.createElement("details");
+      det.className = "pregunta r";
+      det.setAttribute("name", "preguntas"); // se abre una a la vez
+      det.innerHTML = "<summary></summary><p></p>";
+      $("summary", det).textContent = q.p;
+      $("p", det).textContent = q.r || "";
+      $("#preguntas").appendChild(det);
+    });
+  }
 
   /* ---------- Confirmación por WhatsApp ---------- */
   const numero = String(C.whatsapp || "").replace(/\D/g, "");
   const enlaceWa = (texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  const conFolio = (texto) => (folio ? `${texto}\nPase N.º ${folio}` : texto);
+  const form = $("#rsvpForm");
   if (!C.formulario) {
-    $("#rsvpForm").hidden = true;
+    form.hidden = true;
     $("#btnConfirm").hidden = false;
-    $("#btnConfirm").href = enlaceWa(C.mensajeWhatsapp || `¡Hola! Confirmo mi asistencia a los XV años de ${C.nombre}.`);
+    $("#btnConfirm").href = enlaceWa(conFolio(C.mensajeWhatsapp || `¡Hola! Confirmo mi asistencia a los XV años de ${C.nombre}.`));
   } else {
     const sel = $("#rPersonas");
     const tope = pases || C.maxPersonas;
     for (let i = 1; i <= tope; i++) sel.add(new Option(i === 1 ? "1 persona" : `${i} personas`, i));
     if (pases) sel.value = pases;
     if (invitado) $("#rNombre").value = invitado;
-    const form = $("#rsvpForm");
-    form.addEventListener("change", () => ($("#campoPersonas").hidden = form.asiste.value === "no"));
+    // La respuesta se guarda en el teléfono del invitado para que pueda verla o cambiarla
+    const clave = `invitacion-xv-rsvp:${C.nombre}|${C.fecha}|${invitado}`;
+    const sincronizar = () => ($("#campoPersonas").hidden = form.asiste.value === "no");
+    function mostrarRespuesta(r) {
+      $("#rsvpResumen").textContent = r.asiste === "si"
+        ? `${r.nombre}, confirmaste tu asistencia${r.personas > 1 ? ` para ${r.personas} personas` : ""}.`
+        : `${r.nombre}, nos avisaste que no podrás asistir. ¡Te vamos a extrañar!`;
+      $("#rsvpReenviar").href = enlaceWa(r.texto);
+      form.hidden = true;
+      $("#rsvpGuardado").hidden = false;
+    }
+    form.addEventListener("change", sincronizar);
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const nombre = $("#rNombre").value.trim();
@@ -280,11 +515,33 @@ function iniciarInvitacion(CONFIG) {
       if (!nombre) { $("#rNombre").focus(); return; }
       const personas = Number(sel.value);
       const mensaje = $("#rMensaje").value.trim();
-      const texto = form.asiste.value === "si"
+      const asiste = form.asiste.value;
+      let texto = asiste === "si"
         ? `¡Hola! Soy ${nombre}. Confirmo mi asistencia a los XV años de ${C.nombre}${personas > 1 ? ` (seremos ${personas} personas)` : ""}.`
         : `¡Hola! Soy ${nombre}. Lamentablemente no podré asistir a los XV años de ${C.nombre}.`;
-      window.open(enlaceWa(mensaje ? `${texto}\n\n${mensaje}` : texto), "_blank", "noopener");
+      texto = conFolio(texto);
+      if (mensaje) texto += `\n\n${mensaje}`;
+      const r = { nombre, asiste, personas, mensaje, texto };
+      if (!enMarco) { try { localStorage.setItem(clave, JSON.stringify(r)); } catch {} }
+      window.open(enlaceWa(texto), "_blank", "noopener");
+      mostrarRespuesta(r);
     });
+    $("#rsvpCambiar").onclick = () => {
+      $("#rsvpGuardado").hidden = true;
+      form.hidden = false;
+      form.classList.add("visible");
+      $("#rNombre").focus();
+    };
+    let previa = null;
+    if (!enMarco) { try { previa = JSON.parse(localStorage.getItem(clave)); } catch {} }
+    if (previa && previa.nombre && previa.texto) {
+      $("#rNombre").value = previa.nombre;
+      form.asiste.value = previa.asiste === "no" ? "no" : "si";
+      if ([...sel.options].some((o) => Number(o.value) === previa.personas)) sel.value = previa.personas;
+      $("#rMensaje").value = previa.mensaje || "";
+      sincronizar();
+      mostrarRespuesta(previa);
+    }
   }
 
   /* ---------- Música ---------- */
@@ -292,7 +549,8 @@ function iniciarInvitacion(CONFIG) {
   const player = $("#player");
   const fab = $("#fab");
   const barra = $("#barra");
-  audio.src = C.musica;
+  if (C.musica) audio.src = C.musica;
+  else { player.hidden = true; $(".dale-play").hidden = true; fab.hidden = true; $("#escenaMusica").hidden = true; }
   const mmss = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}` : "0:00");
   const estado = (on) => { player.classList.toggle("sonando", on); fab.classList.toggle("sonando", on); };
   const alternar = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
@@ -341,12 +599,35 @@ function iniciarInvitacion(CONFIG) {
     const id = setInterval(() => { v = Math.min(1, v + 0.04); audio.volume = v; if (v >= 1) clearInterval(id); }, 90);
   }
 
-  /* ---------- Abrir el sobre ---------- */
+  /* ---------- Compartir (siempre el enlace general, sin los datos del invitado) ---------- */
+  const btnCompartir = $("#btnCompartir");
+  if (C.compartir === false) btnCompartir.hidden = true;
+  btnCompartir.onclick = async () => {
+    // Se conserva ?id= (invitación de la nube) pero no los datos del invitado
+    const u = new URL(location.href.split("#")[0]);
+    const id = u.searchParams.get("id");
+    u.search = id ? `?id=${encodeURIComponent(id)}` : "";
+    const url = u.href;
+    const info = { title: `${C.titulo} · ${C.nombre}`, text: `¡Estás invitado a los XV años de ${C.nombre}!`, url };
+    if (navigator.share) { try { await navigator.share(info); } catch {} return; }
+    copiar(url, "Enlace copiado");
+  };
+
+  /* ---------- Abrir: sobre o libro de cuentos ---------- */
   const escena = $("#escena");
   const bokeh = $("#bokeh");
+  const conLibro = E.apertura === "libro";
+  if (conLibro) {
+    $("#sobre").hidden = true;
+    $("#libro").hidden = false;
+    $("#libroTapa").appendChild($("#sello")); // el sello queda al centro de la tapa
+    $("#libroTapa").addEventListener("click", abrir);
+  }
   const pasos = reducido
     ? [["rompe", 0], ["abre", 0], ["saca", 0], ["sale", 0], ["fin", 300]]
-    : [["rompe", 0], ["abre", 420], ["saca", 1350], ["sale", 2600], ["fin", 3300]];
+    : conLibro
+      ? [["rompe", 0], ["abre", 450], ["saca", 1500], ["sale", 3700], ["fin", 4400]]
+      : [["rompe", 0], ["abre", 420], ["saca", 1350], ["sale", 2600], ["fin", 3300]];
   const finMs = pasos[pasos.length - 1][1];
   let abierto = false;
   function mostrarInvitacion() {
@@ -359,10 +640,9 @@ function iniciarInvitacion(CONFIG) {
   function abrir() {
     if (abierto) return;
     abierto = true;
-    fundido();
-    audio.play().catch(() => {});
+    if (C.musica) { fundido(); audio.play().catch(() => {}); }
     pasos.forEach(([clase, ms]) => setTimeout(() => escena.classList.add(clase), ms));
-    setTimeout(() => $("#solapa").classList.add("atras"), reducido ? 0 : 1000);
+    if (!conLibro) setTimeout(() => $("#solapa").classList.add("atras"), reducido ? 0 : 1000);
     if (!reducido) {
       setTimeout(() => bokeh.classList.add("activo"), finMs - 500);
       setTimeout(() => bokeh.classList.remove("activo"), finMs + 2200);
@@ -373,6 +653,14 @@ function iniciarInvitacion(CONFIG) {
   $("#sello").addEventListener("click", abrir);
   $("#carta").addEventListener("click", abrir);
   $("#btnAbrir").addEventListener("click", abrir);
+
+  /* ---------- Ilustración al final (bosque, París…) ---------- */
+  if (E.ilustracion) {
+    const il = $("#ilustracion");
+    il.innerHTML = `<svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#ilu-${E.ilustracion}"/></svg>`;
+    il.hidden = false;
+    $(".cierre").classList.add("con-ilu");
+  }
 
   /* ---------- Destellos: puntos dorados al azar ---------- */
   function chispear(el, forma) {
@@ -554,6 +842,22 @@ function iniciarInvitacion(CONFIG) {
         estrella4(p.x, p.y, p.r * 1.8);
       },
     },
+    confeti: {
+      cantidad: movil ? 36 : 60,
+      n: (y) => ({ x: azar(0, W), y: y ?? azar(0, H), w: azar(5, 9) * DPR, h: azar(2.4, 4) * DPR, v: azar(.5, 1.2) * DPR, rot: azar(0, 6.3), vr: azar(-.06, .06), f: azar(0, 6.3), c: [col1, col2, "#ffffff"][Math.floor(Math.random() * 3)], redondo: Math.random() < .3 }),
+      dibuja(p) {
+        p.y += p.v; p.rot += p.vr;
+        p.x += Math.sin(tiempo * 1.8 + p.f) * .6 * DPR;
+        if (p.y > H + 12) Object.assign(p, this.n(-12));
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.scale(1, Math.cos(tiempo * 3 + p.f)); // da vueltas en el aire
+        ctx.globalAlpha = .85; ctx.fillStyle = p.c;
+        if (p.redondo) { ctx.beginPath(); ctx.arc(0, 0, p.h, 0, 6.283); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      },
+    },
   };
   const tipo = TIPOS[E.particulas] || TIPOS.nieve;
   medir();
@@ -580,7 +884,7 @@ function iniciarInvitacion(CONFIG) {
   }
   addEventListener("scroll", () => requestAnimationFrame(alScroll), { passive: true });
 
-  // ?abierta=1 salta el sobre (útil para vistas previas)
+  // ?abierta=1 salta la portada (útil para vistas previas)
   if (params.get("abierta") === "1") {
     abierto = true;
     escena.hidden = true;
@@ -588,11 +892,35 @@ function iniciarInvitacion(CONFIG) {
   }
 }
 
-/* Arranque. Con ?preview=1 dentro de crear.html, la página espera los datos del editor. */
+/* Arranque.
+   · Con ?preview=1 dentro de crear.html, la página espera los datos del editor.
+   · Si firebase-config.js tiene «config», lee la invitación de la nube (?id=…);
+     si tarda o falla, usa config.js. */
 (() => {
+  const raiz = document.documentElement;
+  const params = new URLSearchParams(location.search);
   // Dentro de una vista previa (estilos.html / crear.html) se oculta la barra de desplazamiento, como en un teléfono
-  if (window.parent !== window) document.documentElement.classList.add("en-marco");
-  const vistaPrevia = new URLSearchParams(location.search).get("preview") === "1" && window.parent !== window;
+  if (window.parent !== window) raiz.classList.add("en-marco");
+  const vistaPrevia = params.get("preview") === "1" && window.parent !== window;
+  const F = window.FIREBASE || {};
+  if (!vistaPrevia && F.config && params.get("vista") !== "1") {
+    const id = (params.get("id") || F.invitacion || "").toLowerCase();
+    raiz.classList.add("cargando-nube"); // la página no se pinta hasta tener los datos
+    let listo = false;
+    const arrancar = (datos) => {
+      if (listo) return;
+      listo = true;
+      raiz.classList.remove("cargando-nube");
+      iniciarInvitacion(datos ? Object.assign({}, CONFIG, datos) : CONFIG);
+    };
+    setTimeout(() => { if (!listo) console.warn("La nube tardó demasiado; se usa config.js."); arrancar(null); }, F.espera || 5000);
+    if (!/^[a-z0-9-]{2,40}$/.test(id)) return arrancar(null);
+    import("./nube.js")
+      .then((m) => m.leerInvitacion(id))
+      .then((datos) => { if (!datos) console.warn(`No hay una invitación «${id}» en la nube; se usa config.js.`); arrancar(datos); })
+      .catch((e) => { console.error("No se pudo leer la nube; se usa config.js.", e); arrancar(null); });
+    return;
+  }
   if (!vistaPrevia) return iniciarInvitacion(CONFIG);
   // Se comprueba la ventana de origen (no el dominio) para que también funcione abriendo los archivos sin servidor.
   addEventListener("message", function recibir(e) {

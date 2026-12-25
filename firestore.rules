@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────
+//  Reglas de Firestore para las invitaciones.
+//  Pégalas en: Firebase Console → Firestore Database → Reglas → Publicar.
+//
+//  Si reutilizas un proyecto que ya tiene reglas (por ejemplo Wordtex),
+//  NO borres las suyas: copia solo la función «editorInvitaciones» y los
+//  dos bloques «match» de abajo dentro de
+//  «match /databases/{database}/documents { … }».
+//
+//  · Cualquiera puede ABRIR una invitación si conoce su id (no se pueden listar).
+//  · Solo los correos de  config/invitaciones → editores  pueden crear y editar.
+//    Ese documento se crea a mano en la consola; nadie puede cambiarlo desde la web.
+// ─────────────────────────────────────────────────────────────
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function editorInvitaciones() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/config/invitaciones)
+        && request.auth.token.email.lower()
+             in get(/databases/$(database)/documents/config/invitaciones).data.editores;
+    }
+
+    // Lista de editores (solo lectura para quien inició sesión)
+    match /config/invitaciones {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    match /invitaciones/{id} {
+      allow get: if true;                       // los invitados abren su invitación
+      allow list: if editorInvitaciones();      // solo los editores ven la lista
+      allow create, update: if editorInvitaciones()
+        && id.matches('^[a-z0-9-]{2,40}$')
+        && request.resource.data.keys().hasOnly(['datos', 'actualizado', 'editadoPor'])
+        && request.resource.data.datos is map
+        && request.resource.data.datos.nombre is string
+        && request.resource.data.editadoPor == request.auth.token.email.lower();
+      allow delete: if editorInvitaciones();
+    }
+  }
+}

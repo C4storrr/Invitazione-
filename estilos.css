@@ -166,3 +166,130 @@
   --luz-escena: rgba(255, 255, 255, .55);
   --luz-portada: rgba(255, 255, 255, .6);
 }
+
+/* 7 · Blancanieves — ébano, rojo manzana, nieve y oro (se abre como un libro de cuentos) */
+[data-estilo="blancanieves"] {
+  --esquema: dark;
+  --fondo: #17100f; --fondo-2: #060303;
+  --fondo-luz: rgba(170, 25, 40, .2); --fondo-luz-2: rgba(40, 90, 55, .2);
+  --patron: rgba(255, 245, 230, .05);
+  --metal-1: #fff3c9; --metal-2: #d8b05a; --metal-3: #8a6320;
+  --banda: #8c0f1f; --banda-2: #520611; --banda-texto: #fbf2e4;
+  --texto: #f8f0e6; --texto-suave: rgba(248, 240, 230, .74);
+  --papel: #fbf5ea; --papel-2: #dcc9a6; --papel-tinta: #3b2418;
+  --sobre-1: #2e211d; --sobre-2: #0c0706; --forro: #9a1222; --forro-2: #4a0610;
+  --carta: #fffaf2; --carta-tinta: #8c0f1f;
+  --cera-1: #e03a4e; --cera-2: #a3141f; --cera-3: #5a0710;
+  --motivo-1: #ff5a6b; --motivo-2: #c4142a; --motivo-3: #5e0710;
+  --hoja-1: #7fb069; --hoja-2: #2f5a2a;
+  --lazo-1: #e2394f; --lazo-2: #a3142a; --lazo-3: #5c0710;
+  --vivo: #d3172f;
+  --cristal-1: #5d6275; --cristal-2: #0b0c12;
+  --espejo-mf1: url(#gMotivo); --espejo-mf2: url(#gHoja); --espejo-mf3: #3b2a1e; --espejo-brillo: 1;
+  --silueta: #0b0606;
+  --particula-1: #ffffff; --particula-2: #f6d77e;
+  --bokeh: rgba(255, 236, 200, .75);
+  --luz-portada: rgba(255, 230, 190, .12);
+  --ilu-1: #040705; --ilu-2: #0b1a11; --ilu-3: #16301f; --ilu-casa: #3a2416; --ilu-luz: #ffd27a; --ilu-nieve: #dde3ec;
+}
+
+/* 8 · Noche en París — negro, rosa y plata */
+[data-estilo="paris"] {
+  --esquema: dark;
+  --fondo: #1a1219; --fondo-2: #080508;
+  --fondo-luz: rgba(240, 140, 170, .2); --fondo-luz-2: rgba(200, 200, 220, .08);
+  --patron: rgba(255, 190, 210, .07);
+  --metal-1: #ffffff; --metal-2: #cfd0da; --metal-3: #747786;
+  --banda: #b25a77; --banda-2: #7a3450; --banda-texto: #fff6f8;
+  --texto: #fbeef2; --texto-suave: rgba(251, 238, 242, .74);
+  --papel: #fff7f9; --papel-2: #ecd0d8; --papel-tinta: #4a2232;
+  --sobre-1: #2a1d27; --sobre-2: #120b10; --forro: #e8a7b9; --forro-2: #b25a77;
+  --carta: #fffafb; --carta-tinta: #a2486b;
+  --cera-1: #f2a5bb; --cera-2: #c86686; --cera-3: #7a3450; --cera-letra: #fff6f8;
+  --motivo-1: #ffd0dc; --motivo-2: #e27a98; --motivo-3: #8e2f4f;
+  --hoja-1: #9fb59a; --hoja-2: #4c6648;
+  --lazo-1: #f6b3c6; --lazo-2: #d77593; --lazo-3: #8e3a58;
+  --vivo: #e2648a;
+  --cristal-1: #4a2f42; --cristal-2: #140b12;
+  --silueta: #160d14;
+  --particula-1: #f29bb4; --particula-2: #ffffff;
+  --bokeh: rgba(255, 210, 225, .7);
+  --luz-portada: rgba(255, 190, 210, .14);
+  --ilu-1: #0c070b; --ilu-2: #22151f; --ilu-3: #3a2636; --ilu-luz: #ffd9a0;
+}
+
+/* 9 · Baile de Máscaras — púrpura y oro */
+[data-estilo="mascarada"] {
+  --esquema: dark;
+  --fondo: #1d0c2c; --fondo-2: #09030f;
+  --fondo-luz: rgba(160, 70, 220, .24); --fondo-luz-2: rgba(230, 180, 80, .08);
+  --patron: rgba(220, 170, 255, .06);
+  --metal-1: #fff0bd; --metal-2: #d6aa48; --metal-3: #84591a;
+  --banda: #4b1a6e; --banda-2: #2a0b42; --banda-texto: #f8ecd2;
+  --texto: #f3e9f6; --texto-suave: rgba(243, 233, 246, .74);
+  --papel: #f8efdc; --papel-2: #dac39a; --papel-tinta: #3a1f4a;
+  --sobre-1: #3d1559; --sobre-2: #1d0730; --forro: #c9a24a; --forro-2: #7a5518;
+  --carta: #fdf8ee; --carta-tinta: #4b1a6e;
+  --cera-1: #e8c56c; --cera-2: #b48a2e; --cera-3: #5e4210; --cera-letra: #3a1752;
+  --motivo-1: #fff2c2; --motivo-2: #d9ad4c; --motivo-3: #7d5318;
+  --hoja-1: #c9a0e6; --hoja-2: #6e3a96;
+  --lazo-1: #8a4fc0; --lazo-2: #5b2591; --lazo-3: #2e0d52;
+  --vivo: #a24fe0;
+  --cristal-1: #6a2a96; --cristal-2: #1d0730;
+  --silueta: #12051d;
+  --particula-1: #e7c262; --particula-2: #b77ce8;
+  --bokeh: rgba(240, 210, 255, .7);
+  --luz-portada: rgba(220, 170, 255, .14);
+}
+
+/* 10 · Gala Esmeralda — verde esmeralda y oro, art déco */
+[data-estilo="esmeralda"] {
+  --esquema: dark;
+  --fondo: #08362b; --fondo-2: #021410;
+  --fondo-luz: rgba(60, 200, 150, .18); --fondo-luz-2: rgba(230, 190, 90, .08);
+  --patron: rgba(230, 200, 120, .07);
+  --metal-1: #fff2c4; --metal-2: #d6b057; --metal-3: #7d5a1c;
+  --banda: #0c5a45; --banda-2: #053427; --banda-texto: #f6efdc;
+  --texto: #eef6ef; --texto-suave: rgba(238, 246, 239, .74);
+  --papel: #f7f0de; --papel-2: #d9c497; --papel-tinta: #12382c;
+  --sobre-1: #0f5c47; --sobre-2: #063326; --forro: #d1ad56; --forro-2: #7d5a1c;
+  --carta: #fdf9ef; --carta-tinta: #0c5a45;
+  --cera-1: #ecca72; --cera-2: #b68f33; --cera-3: #5e4512; --cera-letra: #0a4636;
+  --motivo-1: #fff3c4; --motivo-2: #d8b25a; --motivo-3: #7a5718;
+  --hoja-1: #6fd1a8; --hoja-2: #12684d;
+  --lazo-1: #1d9a75; --lazo-2: #0c6a50; --lazo-3: #053a2b;
+  --vivo: #1fb386;
+  --cristal-1: #137a5d; --cristal-2: #042a20;
+  --silueta: #03201a;
+  --particula-1: #f2d48a; --particula-2: #fff6d8;
+  --bokeh: rgba(255, 240, 200, .7);
+  --luz-portada: rgba(255, 230, 160, .12);
+  --f-titulo: var(--f-caps); --titulo-escala: .6; --titulo-trans: uppercase; --titulo-esp: .12em;
+}
+[data-estilo="esmeralda"] .titulo-script.grande { white-space: normal; }
+
+/* 11 · Talavera — azul cobalto sobre blanco, fondo claro */
+[data-estilo="talavera"] {
+  --esquema: light;
+  --fondo: #fbfaf5; --fondo-2: #e7ecf6;
+  --fondo-luz: rgba(255, 255, 255, .95); --fondo-luz-2: rgba(70, 110, 200, .14);
+  --patron: rgba(36, 73, 168, .09);
+  --metal-1: #6688da; --metal-2: #2449a8; --metal-3: #10265f;
+  --banda: #1f45a0; --banda-2: #112a6b; --banda-texto: #f7f9ff;
+  --texto: #14214a; --texto-suave: rgba(20, 33, 74, .76);
+  --papel: #ffffff; --papel-2: #dfe6f5; --papel-tinta: #14214a;
+  --sobre-1: #f7f8fc; --sobre-2: #d3dbef; --forro: #1f45a0; --forro-2: #112a6b;
+  --carta: #ffffff; --carta-tinta: #1f45a0;
+  --cera-1: #4f74d0; --cera-2: #1f45a0; --cera-3: #0d225c; --cera-letra: #f7f9ff;
+  --motivo-1: #8fb0f2; --motivo-2: #2a52b6; --motivo-3: #0f2462;
+  --hoja-1: #8cc07a; --hoja-2: #3f7a34;
+  --lazo-1: #5d82dc; --lazo-2: #2449a8; --lazo-3: #10265f;
+  --vivo: #f0ad2a;
+  --cristal-1: #3a63c4; --cristal-2: #10265f;
+  --silueta: #112a6b;
+  --particula-1: #2a52b6; --particula-2: #f0ad2a;
+  --sombra-texto: rgba(20, 40, 110, .16);
+  --bokeh: rgba(210, 225, 255, .8);
+  --luz-escena: rgba(255, 255, 255, .6);
+  --luz-portada: rgba(255, 255, 255, .7);
+}

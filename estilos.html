@@ -58,12 +58,12 @@
   <header>
     <p>Invitación digital · XV años</p>
     <h1>Elige tu estilo</h1>
-    <span>Cada estilo cambia colores, adornos, el sello del sobre, la forma del marco y la animación que cae sobre la página. El contenido es el mismo: se edita en <code>config.js</code>.</span>
+    <span>Cada estilo cambia colores, adornos, la portada (sobre o libro de cuentos), la forma del marco y la animación que cae sobre la página. El contenido es el mismo: se edita en <code>config.js</code>.</span>
   </header>
 
   <main class="rejilla" id="rejilla"></main>
 
-  <p class="ayuda"><a href="crear.html" style="color:#cdb88f">Abre el creador</a> para llenar tus datos con vista previa y descargar tu <code>config.js</code>. O, a mano: cambia la línea <code>estilo: "cuento"</code> en <code>config.js</code> por el que elijas. Para probarlo sin editar nada, abre la invitación con <code>?estilo=nombre</code> al final de la dirección.</p>
+  <p class="ayuda"><a href="crear.html" style="color:#cdb88f">Abre el creador</a> para llenar tus datos con vista previa y descargar tu <code>config.js</code>. O, a mano: cambia la línea <code>estilo: "blancanieves"</code> en <code>config.js</code> por el que elijas. Para probarlo sin editar nada, abre la invitación con <code>?estilo=nombre</code> al final de la dirección.</p>
   <div class="aviso" id="aviso" role="status"></div>
 
   <script src="config.js"></script>
@@ -81,7 +81,7 @@
         <div class="paleta" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="acciones">
           <a target="_blank">Ver invitación</a>
-          <a target="_blank">Sin sobre</a>
+          <a target="_blank">Ya abierta</a>
           <button type="button">Copiar línea</button>
         </div>`;
       t.querySelector("iframe").src = `index.html?estilo=${id}&vista=1`;

@@ -2,11 +2,31 @@
    CATÁLOGO DE ESTILOS
    Cada estilo combina una paleta (en estilos.css) con:
    - motivo: el dibujo que se repite (sello, marcos, adornos)
-   - particulas: la animación que cae o flota sobre la página
-   - marco: la forma del marco de la foto principal
+   - adorno: (opcional) el dibujo de las enredaderas laterales; si falta, se usa el motivo
+   - particulas: la animación que cae o flota (nieve, petalos, mariposas, burbujas, estrellas, brillos, confeti)
+   - marco: la forma del marco de la foto (oval, circulo, arco, espejo, deco)
    - patron: el dibujo tenue del fondo
+   - apertura: (opcional) "sobre" (por defecto) o "libro"
+   - ilustracion: (opcional) paisaje al final de la página ("bosque", "paris")
+   - lazo: (opcional) false quita los moños
+   - textos: (opcional) frases propias del estilo; config.js puede cambiarlas
    ========================================================= */
 const ESTILOS = {
+  blancanieves: {
+    nombre: "Blancanieves",
+    descripcion: "Ébano, rojo manzana y nieve. Un libro de cuentos, el espejo mágico y la casita del bosque.",
+    motivo: "manzana-encantada", adorno: "manzana", particulas: "nieve", marco: "espejo", patron: "bosque",
+    apertura: "libro", ilustracion: "bosque", lazo: false,
+    textos: {
+      pista: "Toca el sello para abrir el cuento",
+      abrir: "Abrir el cuento",
+      libroArriba: "Érase una vez",
+      libroPregunta: "Espejito, espejito… ¿quién cumple quince años en todo el reino?",
+      galeriaTitulo: "Páginas de mi cuento",
+      calendarioTitulo: "El gran día del cuento…",
+      cierreFrase: "…y vivieron felices para siempre.",
+    },
+  },
   cuento: {
     nombre: "Cuento Encantado",
     descripcion: "Azul noche, oro y vino. Manzanas, espejo mágico y nieve.",
@@ -36,5 +56,27 @@ const ESTILOS = {
     nombre: "Rosa Palo",
     descripcion: "Marfil, rosa palo y oro rosa. Tiara y destellos suaves.",
     motivo: "corona", particulas: "brillos", marco: "arco", patron: "floral",
+  },
+  paris: {
+    nombre: "Noche en París",
+    descripcion: "Negro, rosa y plata. La torre Eiffel, rosas y las luces de la ciudad.",
+    motivo: "eiffel", adorno: "rosa", particulas: "petalos", marco: "arco", patron: "lunares",
+    ilustracion: "paris",
+  },
+  mascarada: {
+    nombre: "Baile de Máscaras",
+    descripcion: "Púrpura y oro. Antifaz veneciano, rombos de arlequín y confeti.",
+    motivo: "mascara", adorno: "rombo", particulas: "confeti", marco: "oval", patron: "rombos",
+    textos: { cierreFrase: "Que empiece el baile." },
+  },
+  esmeralda: {
+    nombre: "Gala Esmeralda",
+    descripcion: "Verde esmeralda y oro al estilo art déco. Abanicos, líneas rectas y destellos.",
+    motivo: "abanico", particulas: "brillos", marco: "deco", patron: "deco", lazo: false,
+  },
+  talavera: {
+    nombre: "Talavera",
+    descripcion: "Azul cobalto sobre blanco, como los azulejos poblanos. Flores y pétalos.",
+    motivo: "talavera", particulas: "petalos", marco: "circulo", patron: "talavera",
   },
 };
