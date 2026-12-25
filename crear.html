@@ -51,6 +51,7 @@
     select option { color: #222; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--oro); }
     input[type="checkbox"] { width: auto; accent-color: var(--oro); }
+    input[type="color"] { height: 2.45rem; padding: .2rem; cursor: pointer; }
     .check { display: flex; align-items: center; gap: .55rem; }
     .check span { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 1rem; color: #f1ece4; }
 
@@ -91,6 +92,11 @@
     .pasos { margin: .4rem 0 0; padding-left: 1.2rem; color: var(--tenue); }
     .pasos li + li { margin-top: .3rem; }
 
+    .nube { border-color: var(--oro); }
+    .nube-usuario { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .8rem; }
+    .nube-usuario em { font-family: "Cinzel", serif; font-style: normal; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--linea); color: var(--oro); }
+    .nube-estado { display: block; margin-top: .6rem; }
+    .nube-estado.pendiente { color: #f3c98b; }
     .aviso { position: fixed; left: 50%; bottom: 1.4rem; z-index: 10; visibility: hidden; transform: translate(-50%, calc(100% + 2rem)); padding: .7rem 1.2rem; border-radius: 999px; background: var(--claro); color: #1a1518; font-family: "Cinzel", serif; font-size: .68rem; letter-spacing: .1em; transition: transform .4s ease, visibility 0s .4s; text-align: center; max-width: 92vw; }
     .aviso.ver { visibility: visible; transform: translate(-50%, 0); transition: transform .4s ease; }
 
@@ -112,6 +118,29 @@
 
   <div class="app">
     <form id="form" autocomplete="off">
+      <fieldset class="nube" id="nube" hidden>
+        <legend>Invitaciones en la nube</legend>
+        <div id="nubeSinSesion">
+          <small>Inicia sesión con una cuenta de Google autorizada para abrir y guardar invitaciones.</small>
+          <div class="acciones"><button class="btn lleno" type="button" id="nubeEntrar">Iniciar sesión con Google</button></div>
+        </div>
+        <div id="nubeConSesion" hidden>
+          <p class="nube-usuario"><span id="nubeCorreo"></span> <em id="nubeRol"></em> <button class="btn peq" type="button" id="nubeSalir">Cerrar sesión</button></p>
+          <div id="nubeEditor" hidden>
+            <div class="fila">
+              <label><span>Invitación</span><select id="nubeLista"></select></label>
+              <label><span>Id (va en el enlace: index.html?id=…)</span><input id="nubeId" maxlength="40" placeholder="alisson" spellcheck="false" /></label>
+            </div>
+            <div class="acciones">
+              <button class="btn" type="button" id="nubeAbrir">Abrir</button>
+              <button class="btn lleno" type="button" id="nubeGuardar">Guardar en la nube</button>
+              <a class="btn" id="nubeVer" target="_blank" rel="noopener">Ver publicada</a>
+            </div>
+            <small id="nubeEstado" class="nube-estado"></small>
+          </div>
+        </div>
+      </fieldset>
+
       <fieldset>
         <legend>Estilo</legend>
         <div class="estilos" id="estilos"></div>
@@ -121,7 +150,7 @@
         <legend>Quinceañera</legend>
         <div class="fila">
           <label><span>Nombre completo</span><input name="nombre" maxlength="60" /></label>
-          <label><span>Nombre corto (sobre)</span><input name="nombreCorto" maxlength="30" /></label>
+          <label><span>Nombre corto (portada)</span><input name="nombreCorto" maxlength="30" /></label>
         </div>
         <div class="fila">
           <label><span>Encabezado</span><input name="titulo" maxlength="40" /></label>
@@ -149,6 +178,9 @@
           <label><span>Mensaje a los padres</span><textarea name="mensajePadres" rows="2"></textarea></label>
           <label><span>Mensaje a los padrinos</span><textarea name="mensajePadrinos" rows="2"></textarea></label>
         </div>
+        <small style="display:block;margin-top:.8rem">Padrinos de honor (opcional): anillo, corona, pastel, brindis…</small>
+        <div class="lista" id="padrinosLista" style="margin-top:.5rem"></div>
+        <div class="acciones"><button class="btn peq" type="button" id="addPadrino">+ Agregar padrinos de honor</button></div>
       </fieldset>
 
       <fieldset>
@@ -164,9 +196,31 @@
           <label><span>Título de regalos</span><input name="regaloTitulo" maxlength="60" /></label>
         </div>
         <label><span>Nota de vestimenta</span><textarea name="vestimentaNota" rows="2"></textarea></label>
-        <label><span>Nota de regalos</span><textarea name="regaloNota" rows="2"></textarea></label>
+        <div class="fila">
+          <label><span>Ellas (opcional)</span><input name="vestimentaEllas" maxlength="60" placeholder="Vestido largo" /></label>
+          <label><span>Ellos (opcional)</span><input name="vestimentaEllos" maxlength="60" placeholder="Traje oscuro" /></label>
+        </div>
+        <small style="display:block;margin-top:.8rem">Colores reservados para la quinceañera (opcional)</small>
+        <div class="lista" id="colores" style="margin-top:.5rem"></div>
+        <div class="acciones"><button class="btn peq" type="button" id="addColor">+ Agregar color</button></div>
+        <label style="margin-top:.8rem"><span>Nota de regalos</span><textarea name="regaloNota" rows="2"></textarea></label>
         <div class="lista" id="regalos" style="margin-top:.8rem"></div>
         <div class="acciones"><button class="btn peq" type="button" id="addRegalo">+ Agregar opción de regalo</button></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fotos, hospedaje y preguntas</legend>
+        <small>Todo es opcional: lo que dejes vacío no aparece en la invitación.</small>
+        <div class="fila" style="margin-top:.8rem">
+          <label><span>Hashtag para fotos</span><input name="hashtag" maxlength="40" placeholder="#MisXVAlisson" /></label>
+          <label><span>Enlace al álbum compartido</span><input name="albumLink" inputmode="url" placeholder="https://..." /></label>
+        </div>
+        <label><span>Nota de hospedaje</span><input name="hospedajeNota" maxlength="160" placeholder="Para invitados que vienen de fuera" /></label>
+        <div class="lista" id="hospedaje" style="margin-top:.6rem"></div>
+        <div class="acciones"><button class="btn peq" type="button" id="addHotel">+ Agregar hotel</button></div>
+        <small style="display:block;margin-top:1rem">Preguntas frecuentes</small>
+        <div class="lista" id="preguntas" style="margin-top:.5rem"></div>
+        <div class="acciones"><button class="btn peq" type="button" id="addPregunta">+ Agregar pregunta</button></div>
       </fieldset>
 
       <fieldset>
@@ -180,6 +234,7 @@
           <label><span>Máximo de personas</span><input type="number" name="maxPersonas" min="1" max="30" /></label>
         </div>
         <label><span>Mensaje (si no hay formulario)</span><input name="mensajeWhatsapp" maxlength="200" /></label>
+        <label class="check" style="margin-top:.8rem"><input type="checkbox" name="compartir" /><span>Mostrar botón «Compartir invitación» al final</span></label>
       </fieldset>
 
       <fieldset>
@@ -216,6 +271,7 @@
         <small>Cada invitado recibe su propio enlace: su nombre aparece en el sobre y en la confirmación, y el formulario limita las personas a sus pases.</small>
         <label style="margin-top:.8rem"><span>Dirección publicada de la invitación</span><input id="baseUrl" inputmode="url" placeholder="https://usuario.github.io/Invitazione-/" /></label>
         <label><span>Invitados (uno por línea: Nombre | pases)</span><textarea id="listaInvitados" rows="4" placeholder="Familia Pérez | 4&#10;Tía Carmen | 2&#10;Andrea López"></textarea></label>
+        <label class="check" style="margin-top:.6rem"><input type="checkbox" id="conFolio" /><span>Numerar los pases (XV-001, XV-002…): el número sale en la invitación y en la confirmación</span></label>
         <div class="invitados" id="invitados"></div>
       </fieldset>
     </form>
@@ -232,6 +288,7 @@
   </div>
   <div class="aviso" id="aviso" role="status"></div>
 
+  <script src="firebase-config.js"></script>
   <script src="config.js"></script>
   <script src="estilos.js"></script>
   <script>
@@ -240,8 +297,12 @@
     const form = $("#form");
     const CLAVE = "invitacion-xv-borrador";
     const ICONOS = ["iglesia", "salon", "copas", "vals", "pastel", "cena"];
-    const TIPOS = { sobres: "Lluvia de sobres", regalo: "Regalo físico", mesa: "Mesa de regalos" };
-    const BASE = Object.assign({ formulario: true, maxPersonas: 6, duracionHoras: 6, inicial: "", titulo: "Mis XV Años", eventos: [], regalos: [], galeria: [] }, CONFIG);
+    const TIPOS = { sobres: "Lluvia de sobres", regalo: "Regalo físico", mesa: "Mesa de regalos", transferencia: "Transferencia" };
+    const BASE = Object.assign({
+      formulario: true, maxPersonas: 6, duracionHoras: 6, inicial: "", titulo: "Mis XV Años", eventos: [], regalos: [], galeria: [],
+      padrinosLista: [], vestimentaEllas: "", vestimentaEllos: "", coloresReservados: [], hashtag: "", albumLink: "",
+      hospedaje: [], hospedajeNota: "", preguntas: [], compartir: true, textos: {},
+    }, CONFIG);
     let datos;
     try { datos = Object.assign({}, BASE, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch { datos = Object.assign({}, BASE); }
 
@@ -270,10 +331,40 @@
           <label><span>Lugar</span><input data-k="lugar" maxlength="80"></label>
           <label><span>Icono</span><select data-k="icono">${ICONOS.map((i) => `<option>${i}</option>`).join("")}</select></label>
         </div>
-        <label><span>Enlace de Google Maps (opcional)</span><input data-k="mapa" inputmode="url"></label>
+        <label><span>Dirección (crea los botones de Google Maps y Waze)</span><input data-k="direccion" maxlength="140" placeholder="Calle 10 #20-30, Ciudad"></label>
+        <label><span>Enlace propio de Google Maps (opcional)</span><input data-k="mapa" inputmode="url"></label>
         <button class="quitar" type="button" aria-label="Quitar evento">×</button>`;
       d.querySelectorAll("[data-k]").forEach((el) => (el.value = ev[el.dataset.k] || (el.tagName === "SELECT" ? "iglesia" : "")));
       $("#eventos").appendChild(d);
+    }
+    // Filas sencillas: [clave, etiqueta, atributos extra]
+    function filaSimple(caja, campos, valores = {}, quitar = "Quitar") {
+      const d = document.createElement("div");
+      d.className = "item";
+      d.innerHTML = `<div class="fila">${campos.map(([k, t, extra = ""]) => `<label><span>${t}</span><input data-k="${k}" ${extra}></label>`).join("")}</div>
+        <button class="quitar" type="button" aria-label="${quitar}">×</button>`;
+      d.querySelectorAll("[data-k]").forEach((el) => { if (valores[el.dataset.k] !== undefined) el.value = valores[el.dataset.k]; });
+      $(caja).appendChild(d);
+    }
+    const filaPadrino = (p) => filaSimple("#padrinosLista", [["rol", "Padrinos de…", 'maxlength="40" placeholder="Padrinos de anillo"'], ["nombres", "Nombres", 'maxlength="80"']], p, "Quitar padrinos");
+    const filaColor = (c) => filaSimple("#colores", [["nombre", "Nombre del color", 'maxlength="30" placeholder="Rojo"'], ["color", "Color", 'type="color" value="#c4142a"']], typeof c === "string" ? { color: c } : c, "Quitar color");
+    function filaHotel(h = {}) {
+      filaSimple("#hospedaje", [["nombre", "Hotel", 'maxlength="60"'], ["nota", "Nota", 'maxlength="100" placeholder="A 5 minutos del salón"']], h, "Quitar hotel");
+      const ult = $("#hospedaje").lastElementChild;
+      const f = document.createElement("div");
+      f.className = "fila";
+      f.innerHTML = '<label><span>Enlace (web o mapa)</span><input data-k="link" inputmode="url"></label><label><span>Teléfono</span><input data-k="telefono" inputmode="tel"></label>';
+      f.querySelectorAll("[data-k]").forEach((el) => (el.value = h[el.dataset.k] || ""));
+      ult.insertBefore(f, ult.querySelector(".quitar"));
+    }
+    function filaPregunta(q = {}) {
+      const d = document.createElement("div");
+      d.className = "item";
+      d.innerHTML = `<label><span>Pregunta</span><input data-k="p" maxlength="100"></label>
+        <label><span>Respuesta</span><textarea data-k="r" rows="2" maxlength="400"></textarea></label>
+        <button class="quitar" type="button" aria-label="Quitar pregunta">×</button>`;
+      d.querySelectorAll("[data-k]").forEach((el) => (el.value = q[el.dataset.k] || ""));
+      $("#preguntas").appendChild(d);
     }
     function filaRegalo(r = {}) {
       const d = document.createElement("div");
@@ -284,21 +375,35 @@
           <label><span>Texto</span><input data-k="texto" maxlength="80"></label>
         </div>
         <label class="solo-mesa"><span>Enlace de la mesa de regalos</span><input data-k="link" inputmode="url"></label>
+        <div class="fila solo-banco">
+          <label><span>Banco</span><input data-k="banco" maxlength="40"></label>
+          <label><span>Titular</span><input data-k="titular" maxlength="60"></label>
+        </div>
+        <label class="solo-banco"><span>Número de cuenta</span><input data-k="cuenta" maxlength="40" inputmode="numeric"></label>
         <button class="quitar" type="button" aria-label="Quitar opción">×</button>`;
       d.querySelectorAll("[data-k]").forEach((el) => (el.value = r[el.dataset.k] || (el.tagName === "SELECT" ? "sobres" : "")));
-      const sync = () => (d.querySelector(".solo-mesa").hidden = d.querySelector('[data-k="tipo"]').value !== "mesa");
+      const sync = () => {
+        const t = d.querySelector('[data-k="tipo"]').value;
+        d.querySelector(".solo-mesa").hidden = t !== "mesa";
+        d.querySelectorAll(".solo-banco").forEach((el) => (el.hidden = t !== "transferencia"));
+      };
       d.querySelector('[data-k="tipo"]').addEventListener("change", sync);
       sync();
       $("#regalos").appendChild(d);
     }
-    const leerLista = (sel) => [...document.querySelectorAll(`${sel} .item`)].map((it) => {
+    // Lee una lista; se queda con las filas que tengan al menos uno de los campos «clave»
+    const leerLista = (sel, claves) => [...document.querySelectorAll(`${sel} .item`)].map((it) => {
       const o = {};
       it.querySelectorAll("[data-k]").forEach((el) => { if (el.value.trim() && !el.closest("[hidden]")) o[el.dataset.k] = el.value.trim(); });
       return o;
-    }).filter((o) => Object.keys(o).length > 1 || o.titulo || o.texto);
+    }).filter((o) => claves.some((k) => o[k]));
 
     $("#addEvento").onclick = () => { filaEvento({ icono: "copas" }); cambio(); };
     $("#addRegalo").onclick = () => { filaRegalo({ tipo: "regalo" }); cambio(); };
+    $("#addPadrino").onclick = () => { filaPadrino({}); cambio(); };
+    $("#addColor").onclick = () => { filaColor({}); cambio(); };
+    $("#addHotel").onclick = () => { filaHotel({}); cambio(); };
+    $("#addPregunta").onclick = () => { filaPregunta({}); cambio(); };
     form.addEventListener("click", (e) => { if (e.target.classList.contains("quitar")) { e.target.closest(".item").remove(); cambio(); } });
 
     /* ---------- Formulario ⇄ datos ---------- */
@@ -312,9 +417,14 @@
       });
       $("#eventos").innerHTML = ""; (c.eventos || []).forEach(filaEvento);
       $("#regalos").innerHTML = ""; (c.regalos || []).forEach(filaRegalo);
+      $("#padrinosLista").innerHTML = ""; (c.padrinosLista || []).forEach(filaPadrino);
+      $("#colores").innerHTML = ""; (c.coloresReservados || []).forEach(filaColor);
+      $("#hospedaje").innerHTML = ""; (c.hospedaje || []).forEach(filaHotel);
+      $("#preguntas").innerHTML = ""; (c.preguntas || []).forEach(filaPregunta);
     }
+    let extra = {}; // datos abiertos desde la nube que el formulario no muestra (p. ej. textos)
     function leer() {
-      const c = Object.assign({}, BASE);
+      const c = Object.assign({}, BASE, extra);
       [...form.elements].forEach((el) => {
         if (!el.name) return;
         if (el.type === "radio") { if (el.checked) c[el.name] = el.value; }
@@ -325,8 +435,12 @@
       });
       c.whatsapp = String(c.whatsapp).replace(/\D/g, "");
       if (!c.fecha) c.fecha = BASE.fecha;
-      c.eventos = leerLista("#eventos");
-      c.regalos = leerLista("#regalos");
+      c.eventos = leerLista("#eventos", ["titulo"]);
+      c.regalos = leerLista("#regalos", ["texto", "link", "cuenta"]);
+      c.padrinosLista = leerLista("#padrinosLista", ["nombres", "rol"]);
+      c.coloresReservados = leerLista("#colores", ["color"]);
+      c.hospedaje = leerLista("#hospedaje", ["nombre"]);
+      c.preguntas = leerLista("#preguntas", ["p"]);
       return c;
     }
 
@@ -351,6 +465,7 @@
       clearTimeout(espera);
       espera = setTimeout(recargar, 700);
       pintarInvitados();
+      document.dispatchEvent(new Event("editor-cambio"));
     }
     form.addEventListener("input", (e) => { if (!e.target.closest("#baseUrl, #listaInvitados")) cambio(); });
     form.addEventListener("change", (e) => { if (!e.target.closest("#baseUrl, #listaInvitados")) cambio(); });
@@ -359,7 +474,6 @@
     /* ---------- Generar config.js ---------- */
     const js = (v) => JSON.stringify(v);
     function generar(c) {
-      const obj = (o) => "{ " + Object.entries(o).map(([k, v]) => `${k}: ${js(v)}`).join(", ") + " }";
       return `/* =========================================================
    CONFIGURACIÓN DE LA INVITACIÓN
    Generado con crear.html. Puedes seguir editándolo a mano.
@@ -384,21 +498,29 @@ const CONFIG = {
   mensajePadres: ${js(c.mensajePadres)},
   padrinos: ${js(c.padrinos)},
   mensajePadrinos: ${js(c.mensajePadrinos)},
+  // Padrinos de honor ([] = no se muestra)
+  padrinosLista: ${lista(c.padrinosLista)},
 
-  // icono: ${ICONOS.map((i) => `"${i}"`).join(", ")}
-  eventos: [
-${c.eventos.map((e) => `    ${obj(e)},`).join("\n")}
-  ],
+  // icono: ${ICONOS.map((i) => `"${i}"`).join(", ")}. "direccion" crea los botones de Google Maps y Waze.
+  eventos: ${lista(c.eventos)},
 
   vestimenta: ${js(c.vestimenta)},
   vestimentaNota: ${js(c.vestimentaNota)},
+  vestimentaEllas: ${js(c.vestimentaEllas)},
+  vestimentaEllos: ${js(c.vestimentaEllos)},
+  coloresReservados: ${lista(c.coloresReservados)},
 
-  // tipo: "sobres", "regalo" o "mesa" (con link)
+  // tipo: "sobres", "regalo", "mesa" (con link) o "transferencia" (con banco, titular y cuenta)
   regaloTitulo: ${js(c.regaloTitulo)},
   regaloNota: ${js(c.regaloNota)},
-  regalos: [
-${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
-  ],
+  regalos: ${lista(c.regalos)},
+
+  // Opcionales: lo vacío no se muestra
+  hashtag: ${js(c.hashtag)},
+  albumLink: ${js(c.albumLink)},
+  hospedajeNota: ${js(c.hospedajeNota)},
+  hospedaje: ${lista(c.hospedaje)},
+  preguntas: ${lista(c.preguntas)},
 
   // WhatsApp: código de país + número, sin + ni espacios
   whatsapp: ${js(c.whatsapp)},
@@ -407,6 +529,7 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
   maxPersonas: ${js(c.maxPersonas)},
   mensajeWhatsapp: ${js(c.mensajeWhatsapp)},
   duracionHoras: ${js(c.duracionHoras)},
+  compartir: ${js(c.compartir)},
 
   musica: ${js(c.musica)},
   tituloCancion: ${js(c.tituloCancion)},
@@ -415,8 +538,15 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
   fotoPrincipal: ${js(c.fotoPrincipal)},
   fotoCierre: ${js(c.fotoCierre)},
   galeria: ${js(c.galeria)},
+
+  // Textos propios (opcional): cambian las frases del estilo. Ver la lista de claves en el README.
+  textos: ${js(c.textos || {})},
 };
 `;
+    }
+    function lista(arr) {
+      const obj = (o) => "{ " + Object.entries(o).map(([k, v]) => `${k}: ${js(v)}`).join(", ") + " }";
+      return arr && arr.length ? "[\n" + arr.map((o) => `    ${obj(o)},`).join("\n") + "\n  ]" : "[]";
     }
     $("#descargar").onclick = () => {
       const a = document.createElement("a");
@@ -433,7 +563,7 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
     $("#restablecer").onclick = () => {
       if (!confirm("¿Descartar los cambios de este navegador y volver a los datos de config.js?")) return;
       try { localStorage.removeItem(CLAVE); } catch {}
-      llenar(BASE); cambio();
+      extra = {}; llenar(BASE); cambio();
       aviso("Datos de config.js restaurados");
     };
 
@@ -450,13 +580,18 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
       try { localStorage.setItem(CLAVE + "-url", base); localStorage.setItem(CLAVE + "-lista", $("#listaInvitados").value); } catch {}
       if (!lineas.length) return;
       if (!/^https?:\/\//i.test(base)) { caja.innerHTML = "<small>Escribe la dirección publicada (empieza con https://) para generar los enlaces.</small>"; return; }
+      const folios = $("#conFolio").checked;
+      let num = 0;
       lineas.forEach((l) => {
         const [nombre, p] = l.split("|").map((s) => s.trim());
         if (!nombre) return;
         const u = new URL(base);
+        if (window.idNube) u.searchParams.set("id", window.idNube); // invitación guardada en la nube
         u.searchParams.set("invitado", nombre);
         const n = parseInt(p, 10);
         if (n > 0) u.searchParams.set("pases", n);
+        const folio = folios ? `XV-${String(++num).padStart(3, "0")}` : "";
+        if (folio) u.searchParams.set("folio", folio);
         const texto = `¡Hola, ${nombre}! Te comparto mi invitación a mis XV años ✨\n${u.href}`;
         const fila = document.createElement("div");
         fila.className = "invitado";
@@ -464,7 +599,7 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
           <button class="btn peq" type="button">Copiar enlace</button>
           <a class="btn peq" target="_blank" rel="noopener">Enviar por WhatsApp</a>`;
         fila.querySelector("strong").textContent = nombre;
-        fila.querySelector("em").textContent = n > 0 ? (n === 1 ? "1 pase" : `${n} pases`) : "";
+        fila.querySelector("em").textContent = [folio, n > 0 ? (n === 1 ? "1 pase" : `${n} pases`) : ""].filter(Boolean).join(" · ");
         fila.querySelector("button").onclick = async () => {
           try { await navigator.clipboard.writeText(u.href); aviso(`Enlace de ${nombre} copiado`); }
           catch { prompt("Copia el enlace:", u.href); }
@@ -475,12 +610,26 @@ ${c.regalos.map((r) => `    ${obj(r)},`).join("\n")}
     }
     baseUrl.addEventListener("input", pintarInvitados);
     $("#listaInvitados").addEventListener("input", pintarInvitados);
+    $("#conFolio").checked = localStorage.getItem(CLAVE + "-folio") === "1";
+    $("#conFolio").addEventListener("change", () => {
+      try { localStorage.setItem(CLAVE + "-folio", $("#conFolio").checked ? "1" : "0"); } catch {}
+      pintarInvitados();
+    });
 
     llenar(datos);
     actual = leer();
     pintarInvitados();
     recargar();
+
+    // Para el panel de la nube (script de abajo)
+    window.editor = {
+      leer,
+      cargar(c) { extra = Object.assign({}, c); llenar(Object.assign({}, BASE, c)); cambio(); },
+      pintarInvitados,
+      aviso,
+    };
   })();
   </script>
+  <script type="module" src="crear-nube.js"></script>
 </body>
 </html>
