@@ -1025,3 +1025,211 @@ html.cargando-nube body { display: none; }
 .btn-cresta.arriba { top: -19px; }
 .btn-cresta.abajo { bottom: -19px; }
 .libro .real-cintas { display: none !important; }
+
+/* =========================================================
+   INTERIOR «REAL» (como el diseño de Canva de Blancanieves)
+   ========================================================= */
+.solo-real-b { display: none; }
+[data-portada="real"] .solo-real-b { display: block; }
+
+/* Fondo azul rey con damasco oscuro al abrir */
+[data-portada="real"] body.abierto { --patron: rgba(3, 12, 44, .42); }
+[data-portada="real"] body.abierto .fondo {
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 30%, rgba(60, 100, 200, .35), transparent 70%),
+    linear-gradient(180deg, #17377a 0%, #10295f 60%, #0c2152 100%);
+}
+[data-portada="real"] .cuerpo > .borde { width: calc(var(--borde-ancho) + 4px); }
+
+/* Orden de las secciones como en el Canva */
+[data-portada="real"] .cuerpo { display: flex; flex-direction: column; }
+[data-portada="real"] .cuerpo > * { order: 20; }
+[data-portada="real"] .cuerpo > .borde { order: 0; }
+[data-portada="real"] .portada { order: 1; }
+[data-portada="real"] .cuerpo > .brillo-linea { order: 2; display: none; }
+[data-portada="real"] .xv { order: 3; }
+[data-portada="real"] .familia { order: 4; }
+[data-portada="real"] .padrinos { order: 5; }
+[data-portada="real"] .banda-cuenta { order: 6; }
+[data-portada="real"] .calendario-sec { order: 7; }
+[data-portada="real"] .itinerario { order: 8; }
+[data-portada="real"] .vestimenta { order: 9; }
+[data-portada="real"] .banda-galeria { order: 10; }
+[data-portada="real"] .fotos-sec { order: 11; }
+[data-portada="real"] .hospedaje { order: 12; }
+[data-portada="real"] .regalos { order: 13; }
+[data-portada="real"] .preguntas-sec { order: 14; }
+[data-portada="real"] .asistencia { order: 15; }
+[data-portada="real"] .banda-rsvp { order: 16; }
+[data-portada="real"] .cierre { order: 17; }
+[data-portada="real"] .banda-fecha { display: none; }
+
+/* Sin bandas de color: todo sobre el damasco */
+[data-portada="real"] .banda { background: none; box-shadow: none; color: var(--texto); margin-top: clamp(1.6rem, 6vw, 2.6rem); padding-top: 1rem; padding-bottom: 1rem; }
+[data-portada="real"] .banda-rsvp .banda-orn { display: none; }
+[data-portada="real"] .titulo-script { font-family: var(--f-serif); font-style: normal; font-weight: 600; font-size: clamp(1.55rem, 6.6vw, 1.95rem); text-transform: none; letter-spacing: .01em; }
+[data-portada="real"] .seccion { margin-top: clamp(1.8rem, 7vw, 2.8rem); }
+.divisor { width: min(80%, 260px); height: auto; aspect-ratio: 240 / 24; margin: 0 auto 1.1rem; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+[data-portada="real"] .banda-orn { overflow: visible; }
+
+/* Portada interior: esquinas barrocas, camafeo, nombre blanco */
+[data-portada="real"] .portada { padding-top: clamp(1rem, 6vw, 2rem); }
+.portada-barroco { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 1; pointer-events: none; }
+.portada-barroco svg { position: absolute; top: 0; width: clamp(120px, 36vw, 210px); height: auto; aspect-ratio: 200 / 300; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+.portada-barroco .izq { left: 0; }
+.portada-barroco .der { right: 0; transform: scaleX(-1); }
+[data-portada="real"] .espejo { width: min(60vw, 250px); }
+.espejo[data-marco="camafeo"] .espejo-cristal {
+  left: 12%; top: 12.82%; width: 76%; height: 76.92%; border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 200, 205, .7) 0 .7px, transparent 1.2px) 0 0 / 5px 5px,
+    radial-gradient(circle, rgba(255, 255, 255, .45) 0 .6px, transparent 1.1px) 2px 3px / 7px 7px,
+    radial-gradient(ellipse at 42% 35%, #d01a36, #8a0a1d 55%, #4e0410 100%);
+}
+.espejo-camafeo { position: absolute; left: 8%; bottom: 0; width: 84%; height: 82%; filter: drop-shadow(0 3px 6px rgba(60, 0, 10, .55)); }
+[data-portada="real"] .espejo-brillo { opacity: .35; }
+[data-portada="real"] .espejo-lazo { width: 54%; transform: translate(-50%, 30%); }
+[data-portada="real"] .nombre {
+  background: none; -webkit-text-fill-color: #fff; color: #fff; animation: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55));
+}
+[data-portada="real"] .nombre-orn, [data-portada="real"] .dale-play { display: none; }
+
+/* Reproductor sencillo en blanco */
+[data-portada="real"] .reproductor { background: none; border: 0; box-shadow: none; padding: .4rem 0 0; width: min(78%, 300px); }
+[data-portada="real"] .reproductor::before, [data-portada="real"] .reproductor::after { display: none; }
+[data-portada="real"] .reproductor-motivo, [data-portada="real"] .reproductor-titulo, [data-portada="real"] .reproductor-tiempos { display: none; }
+[data-portada="real"] .reproductor-barra { height: 2px; background: rgba(255, 255, 255, .55); }
+[data-portada="real"] .reproductor-barra i { background: #fff; }
+[data-portada="real"] .reproductor-barra i::after { background: #fff; box-shadow: none; width: 10px; height: 10px; right: -5px; }
+[data-portada="real"] .reproductor-ctrl { margin-top: .6rem; }
+[data-portada="real"] .reproductor-ctrl button { color: #fff; }
+[data-portada="real"] .reproductor-play.reproductor-play { background: #fff; color: #10295f; box-shadow: none; width: 38px; height: 38px; }
+[data-portada="real"] #btnLike { color: #ff4f8b; }
+
+/* XV y pergamino */
+[data-portada="real"] .xv-num { font-size: clamp(4.4rem, 22vw, 6.2rem); }
+[data-portada="real"] .pergamino-texto { font-family: var(--f-script); font-style: normal; font-size: clamp(1.45rem, 6vw, 1.75rem); line-height: 1.35; color: #4a2a14; }
+
+/* Cuenta regresiva «Faltan» */
+[data-portada="real"] .banda-cuenta .titulo-script { font-family: var(--f-script); font-weight: 400; font-size: clamp(3.4rem, 16vw, 4.6rem); line-height: 1.1; }
+[data-portada="real"] .dig { color: #fff; font-weight: 400; font-size: clamp(2.6rem, 12.5vw, 3.6rem); }
+[data-portada="real"] .cuenta b { color: #fff; }
+[data-portada="real"] .cuenta small { color: #fff; opacity: 1; font-family: var(--f-serif); font-size: .72rem; letter-spacing: .04em; }
+
+/* Fecha y lugar */
+.cal-fecha { display: none; }
+[data-portada="real"] .cal-fecha { display: block; margin-top: .3rem; font-weight: 600; font-size: 1.05rem; color: #fff; }
+[data-portada="real"] .cal-cabeza { display: none; }
+[data-portada="real"] .calendario { width: min(100%, 250px); margin-top: 1rem; }
+[data-portada="real"] .cal-grid { font-family: var(--f-serif); font-weight: 600; }
+[data-portada="real"] .cal-grid .dow { color: #fff; font-size: .62rem; }
+[data-portada="real"] .cal-grid .d { color: #fff; font-size: .7rem; height: 1.75rem; }
+[data-portada="real"] .cal-grid .d.gran { color: #fff; }
+[data-portada="real"] .cal-grid .d.gran svg { display: none; }
+[data-portada="real"] .cal-grid .d.gran::before { content: ""; position: absolute; z-index: -1; inset: 2px 3px; background: #c4142a; border-radius: 2px; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); }
+[data-portada="real"] .calendario-sec .brillo-linea { display: none; }
+.ver-ubicacion { margin-top: 1rem; }
+[data-portada="real"] .btn-mapa.ver-ubicacion, [data-portada="real"] #btnConfirm {
+  display: inline-flex; min-width: 0; padding: .55rem 2.6rem;
+  font-family: var(--f-serif); font-weight: 600; font-size: 1.05rem; letter-spacing: .01em; text-transform: none;
+  color: #fbeedc; border: 1.5px solid #e2b65a; border-radius: 999px;
+  background: linear-gradient(180deg, #a3152c, #6c0a1a); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .6);
+}
+[data-portada="real"] #btnConfirm::before, [data-portada="real"] #btnConfirm::after { display: none; }
+[data-portada="real"] #btnConfirm span { font-family: var(--f-serif); font-style: normal; font-weight: 600; font-size: 1.05rem; color: #fbeedc; text-shadow: none; }
+
+/* Vestimenta con figuras doradas */
+[data-portada="real"] .vestimenta { --silueta: url(#rlOro); }
+[data-portada="real"] .pincel-trazo { display: none; }
+[data-portada="real"] .vestimenta .etiqueta-grande { font-family: var(--f-serif); font-weight: 600; letter-spacing: .01em; text-transform: none; font-size: 1.15rem; color: #f3e3c0; }
+[data-portada="real"] .vestimenta .nota { color: #fff; }
+
+/* Foto destacada */
+[data-portada="real"] .banda-galeria .carrusel { width: min(72%, 260px); margin: 0 auto; }
+[data-portada="real"] .foto-marco { border-radius: 14px; overflow: hidden; }
+
+/* Regalos */
+[data-portada="real"] .regalos .etiqueta-grande { font-family: var(--f-serif); font-weight: 600; font-size: clamp(1.15rem, 5vw, 1.35rem); letter-spacing: .02em; color: #fff; }
+[data-portada="real"] .regalos .nota { color: #fff; }
+[data-portada="real"] .regalo { grid-template-columns: 130px 1fr; }
+[data-portada="real"] .regalo-ico { width: 130px; height: 96px; }
+[data-portada="real"] .regalo-texto { font-family: var(--f-serif); font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: #fff; text-align: center; }
+
+/* Confirmación */
+[data-portada="real"] .asistencia .titulo-script { font-size: clamp(1.4rem, 6vw, 1.7rem); }
+[data-portada="real"] .rsvp-ico { display: none; }
+[data-portada="real"] .banda-rsvp { margin-top: .4rem; padding-top: .4rem; }
+
+/* Canastas en las esquinas del final */
+[data-portada="real"] .cierre { padding-bottom: 7rem; }
+.real-canastas { position: absolute; inset: auto 0 0 0; height: 0; pointer-events: none; }
+.real-canastas svg { position: absolute; bottom: 0; width: clamp(96px, 28vw, 150px); height: auto; aspect-ratio: 120 / 90; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+.real-canastas .izq { left: 0; }
+.real-canastas .der { right: 0; transform: scaleX(-1); }
+[data-portada="real"] .portada { min-height: 0; padding-bottom: .5rem; overflow: visible; }
+[data-portada="real"] .reproductor { margin-top: 1rem; }
+[data-portada="real"] .xv { margin-top: 1.2rem; }
+[data-portada="real"] .calendario-sec { margin-top: .4rem; }
+[data-portada="real"] .banda-cuenta { padding-bottom: .2rem; }
+[data-portada="real"] .seccion { margin-top: clamp(1.2rem, 5vw, 1.8rem); }
+[data-portada="real"] .calendario-sec { margin-top: 0; }
+[data-portada="real"] .carrusel-pista-txt { display: none; }
+[data-portada="real"] .regalos-lista { margin-top: 1.2rem; }
+[data-portada="real"] .banda-galeria { margin-top: 1.4rem; }
+[data-portada="real"] .cierre { padding-bottom: 0; }
+.real-canastas { z-index: 2; }
+.real-canastas svg { bottom: 4px; }
+
+/* ---- Ajustes para copiar el Canva más de cerca ---- */
+/* Página compacta */
+[data-portada="real"] .seccion { margin-top: .9rem; }
+[data-portada="real"] .banda { margin-top: .6rem; padding-top: .4rem; padding-bottom: .4rem; }
+[data-portada="real"] .divisor { margin-bottom: .5rem; }
+[data-portada="real"] .xv { margin-top: .6rem; }
+[data-portada="real"] .banda-cuenta .titulo-script { margin-top: -.2rem; }
+[data-portada="real"] .cuenta { margin-top: 0; }
+[data-portada="real"] .calendario { margin-top: .5rem; }
+[data-portada="real"] .cal-grid .d { height: 1.5rem; }
+[data-portada="real"] .ver-ubicacion { margin-top: .6rem; }
+[data-portada="real"] .vestimenta .etiqueta-grande { margin-top: .3rem; }
+[data-portada="real"] .regalos-lista { margin-top: .8rem; }
+[data-portada="real"] .regalos .nota { margin-top: .3rem; }
+[data-portada="real"] .banda-galeria { margin-top: .6rem; }
+[data-portada="real"] .banda-galeria .titulo-script:empty { display: none; }
+[data-portada="real"] .asistencia { margin-top: 1rem; }
+[data-portada="real"] .cuerpo > .brillo-linea, [data-portada="real"] .seccion > .brillo-linea { display: none; }
+
+/* «XV» entrelazado */
+[data-portada="real"] .xv-num { letter-spacing: -.16em; padding-right: .16em; font-size: clamp(5rem, 26vw, 7rem); line-height: .95; }
+
+/* Vestimenta: vestido de gala y traje dorados */
+[data-portada="real"] .vestimenta .pincel { display: none; }
+.vest-real { width: min(68%, 250px); height: auto; aspect-ratio: 250 / 180; margin: .2rem auto 0; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+[data-portada="real"] .vestimenta .etiqueta-grande { color: #f2d48a; font-weight: 700; }
+
+/* Foto destacada sin marco dorado, esquinas redondeadas y botón de ampliar */
+[data-portada="real"] .foto-marco { padding: 0; background: none; border-radius: 16px; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .7); }
+[data-portada="real"] .foto-marco::after {
+  inset: auto 10px 10px auto; width: 34px; height: 34px; border: 0; border-radius: 8px;
+  background: rgba(0, 0, 0, .45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10V4h6M20 14v6h-6M4 4l6 6M20 20l-6-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+[data-portada="real"] .banda-galeria .carrusel { width: min(76%, 280px); }
+
+/* Reproductor: corazón rosa arriba a la derecha, saltos rellenos */
+[data-portada="real"] .reproductor { position: relative; }
+[data-portada="real"] #btnLike { position: absolute; right: -4px; top: -2.1rem; width: 30px; height: 30px; color: #ff3d7f; }
+[data-portada="real"] #btnLike svg { width: 18px; height: 18px; fill: #ff3d7f; stroke: #ff3d7f; }
+[data-portada="real"] .reproductor-ctrl { justify-content: center; gap: clamp(.6rem, 4vw, 1.4rem); }
+
+/* Final como el Canva: solo confirmar, compartir y las canastas */
+[data-portada="real"] .cierre { padding-top: 1.2rem; min-height: 0; }
+[data-portada="real"] .cierre > .titulo-script, [data-portada="real"] .cierre .chispas, [data-portada="real"] .cierre-motivo,
+[data-portada="real"] .cierre-personaje, [data-portada="real"] .cierre-firma, [data-portada="real"] .cierre .ilustracion,
+[data-portada="real"] .cierre-foto, [data-portada="real"] .cierre-frase { display: none !important; }
+[data-portada="real"] .cierre .btn-mapa.compartir { margin-top: 0; }
+[data-portada="real"] .cierre .creditos { margin-bottom: 0; padding-bottom: clamp(90px, 26vw, 140px); }
+[data-portada="real"] .seccion { padding-top: .6rem; }
+[data-portada="real"] .xv-num { letter-spacing: -.3em; padding-right: .3em; }
+[data-portada="real"] .regalos .etiqueta-grande { margin-top: .2rem; }
+[data-portada="real"] .divisor { display: block; }

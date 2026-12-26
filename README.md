@@ -104,6 +104,16 @@ Sube tus fotos a `assets/` y escribe sus rutas en `config.js`
 **verticales 3:4** en `.jpg` o `.webp`. Mientras no haya fotos se muestran
 recuadros de ejemplo con los colores del estilo.
 
+### Interior de Blancanieves (como el diseño de Canva)
+Al abrir el sobre, Blancanieves muestra el interior del diseño de Canva:
+- camafeo dorado con brillo rojo, busto de princesa y moño; si pones `fotoPrincipal`, la foto va dentro;
+- nombre en blanco, reproductor sencillo, «XV» y pergamino;
+- «Faltan», «Fecha y lugar» con el calendario y el botón «Ver ubicación» (`ubicacion`);
+- código de vestimenta con vestido de gala y traje dorados, foto destacada (`galeria` con una sola foto), lluvia de sobres y el botón «Confirma asistencia»;
+- al final, como en el Canva, solo confirmar, compartir y las canastas de manzanas.
+En el camafeo va, en este orden: tu `fotoPrincipal`, tu PNG (`personajeImagen`) o el busto dorado incluido.
+Las secciones vacías (padres, itinerario, preguntas…) no aparecen; si las llenas, salen en su lugar con el mismo estilo.
+
 ### Personaje (Blancanieves)
 El estilo Blancanieves trae un dibujo original de Blancanieves que aparece dentro del
 espejo (si no hay foto principal) y en el cierre. Para usar **tu propia imagen**, sube

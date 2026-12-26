@@ -24,60 +24,54 @@ const CONFIG = {
 
   // Fecha y hora de inicio (AAAA-MM-DDTHH:MM, hora local).
   // La cuenta regresiva y el calendario usan esta fecha.
-  fecha: "2027-03-20T17:00",
+  fecha: "2027-01-23T19:00",
+
+  // Ubicación del evento: enlace de Google Maps o una dirección. Crea el botón «Ver ubicación»
+  // junto al calendario. "" = no se muestra.
+  ubicacion: "https://maps.app.goo.gl/nawo5Tb5gAUSzWvk8?g_st=aw",
 
   // Frase corta bajo el nombre
-  lema: "Érase una vez una niña que soñaba con este día… hoy su cuento cumple quince años.",
+  lema: "",
 
   // Mensaje principal (aparece en el pergamino)
   frase:
-    "En un reino no muy lejano, entre bosques nevados y espejos encantados, comienza el capítulo más especial de mi historia. Quiero que seas parte de este cuento y celebres conmigo mis quince años.",
+    "Hay momentos inolvidables que se atesoran en el corazón para siempre, por esta razón quiero que compartas conmigo este día tan especial.",
 
   // Agradecimientos (un nombre por línea, separados con \n). Vacío = no se muestra.
-  padres: "Nombre de la Mamá\nNombre del Papá",
+  padres: "",
   mensajePadres: "Por cuidarme como a una princesa y enseñarme que los sueños se cumplen.",
-  padrinos: "Nombre de la Madrina\nNombre del Padrino",
+  padrinos: "",
   mensajePadrinos: "Por guiar mis pasos con cariño en este cuento.",
 
   // Padrinos de honor (opcional): [] para ocultar la sección
-  padrinosLista: [
-    { rol: "Padrinos de anillo", nombres: "Nombre y Nombre Apellido" },
-    { rol: "Padrinos de corona", nombres: "Nombre y Nombre Apellido" },
-    { rol: "Padrinos de pastel", nombres: "Nombre y Nombre Apellido" },
-  ],
+  padrinosLista: [],
 
   // Itinerario: agrega o quita eventos.
   // icono: "iglesia", "salon", "copas", "vals", "pastel" o "cena".
   // "direccion" (opcional) crea solos los botones de Google Maps y Waze.
   // "mapa" (opcional) usa tu propio enlace de Google Maps.
-  eventos: [
-    { titulo: "Ceremonia", hora: "5:00 PM", lugar: "Parroquia San José", direccion: "Parroquia San José", icono: "iglesia" },
-    { titulo: "Recepción", hora: "7:00 PM", lugar: "Salón de eventos Los Rosales", direccion: "Salón de eventos Los Rosales", icono: "salon" },
-    { titulo: "Brindis", hora: "9:00 PM", lugar: "Salón principal", icono: "copas" },
-    { titulo: "Vals", hora: "9:30 PM", lugar: "Pista de baile", icono: "vals" },
-  ],
+  // Ejemplo: { titulo: "Recepción", hora: "7:00 PM", lugar: "Salón", direccion: "Salón Los Rosales", icono: "salon" }
+  // [] = sin itinerario.
+  eventos: [],
 
   // Código de vestimenta
-  vestimenta: "Formal",
-  vestimentaNota: "Te pedimos evitar el color rojo, reservado para la quinceañera.",
+  vestimenta: "Etiqueta formal",
+  vestimentaNota: "¡Azul reservado en todas sus tonalidades para la quinceañera!",
   // Detalle opcional bajo cada silueta ("" = no se muestra)
-  vestimentaEllas: "Vestido largo o de cóctel",
-  vestimentaEllos: "Traje oscuro",
+  vestimentaEllas: "",
+  vestimentaEllos: "",
   // Colores reservados (opcional): "#c4142a" o { nombre: "Rojo", color: "#c4142a" }. [] = no se muestra.
-  coloresReservados: [{ nombre: "Rojo manzana", color: "#c4142a" }],
+  coloresReservados: [],
 
   // Regalos. tipo: "sobres", "regalo", "mesa" (con link: "https://...")
   // o "transferencia" (con banco, titular y cuenta; aparece un botón para copiar la cuenta). Ejemplo:
   // { tipo: "transferencia", texto: "Transferencia bancaria", banco: "Mi Banco", titular: "Nombre Apellido", cuenta: "0000 0000 0000" },
-  regaloTitulo: "Tu presencia es mi mejor regalo",
-  regaloNota: "Pero si deseas tener un detalle conmigo, te lo agradeceré de corazón.",
-  regalos: [
-    { tipo: "sobres", texto: "Puede ser lluvia de sobres" },
-    { tipo: "regalo", texto: "O un regalo físico de tu preferencia" },
-  ],
+  regaloTitulo: "Tu presencia es mi mejor regalo.",
+  regaloNota: "Pero si deseas tener un detalle conmigo te lo agradezco.",
+  regalos: [{ tipo: "sobres", texto: "Lluvia de sobres" }],
 
   // Fotos de los invitados (opcional): hashtag para redes y/o enlace a un álbum compartido
-  hashtag: "#MisXVAlisson",
+  hashtag: "",
   albumLink: "",
 
   // Hospedaje para invitados de fuera (opcional). Ejemplo:
@@ -86,18 +80,15 @@ const CONFIG = {
   hospedaje: [],
 
   // Preguntas frecuentes (opcional): [] para ocultar la sección
-  preguntas: [
-    { p: "¿Hasta cuándo puedo confirmar?", r: "Te agradeceremos confirmar antes del 1 de marzo desde la sección de Asistencia." },
-    { p: "¿Puedo llevar acompañante?", r: "Tu invitación indica los pases asignados. Si tienes alguna duda, escríbenos por WhatsApp." },
-    { p: "¿Puedo tomar fotos?", r: "¡Claro! Compártelas con el hashtag #MisXVAlisson para que todos podamos verlas." },
-  ],
+  preguntas: [],
 
   // WhatsApp para confirmar: código de país + número, sin + ni espacios
-  whatsapp: "573001234567",
-  fechaLimite: "1 de marzo",
+  whatsapp: "573108645307",
+  // Fecha límite para confirmar ("" = no se muestra)
+  fechaLimite: "",
   // formulario: true muestra un formulario (nombre, si asiste, cuántas personas, mensaje)
   // que arma el mensaje de WhatsApp. false muestra solo un botón con mensajeWhatsapp.
-  formulario: true,
+  formulario: false,
   maxPersonas: 6,
   mensajeWhatsapp: "¡Hola! Confirmo mi asistencia a los XV años de Alisson Camila.",
   // Invitaciones personalizadas: agrega ?invitado=Familia%20Pérez&pases=4&folio=XV-001 al enlace
@@ -126,13 +117,22 @@ const CONFIG = {
   // y escribe su ruta, por ejemplo "assets/blancanieves.png". "" = usar el dibujo incluido.
   // En el espejo se ve de la cabeza al pecho; en el cierre, completa.
   personajeImagen: "",
-  galeria: ["demo", "demo", "demo", "demo"],
+  // Con una sola foto se muestra como foto destacada (sin flechas). Ejemplo: ["assets/foto-bebe.jpg"]
+  galeria: ["demo"],
 
   // Textos (opcional): cambia cualquier frase de la página. Cada estilo trae los suyos
   // (Blancanieves dice «Érase una vez», «Espejito, espejito…»); lo que pongas aquí manda.
   // Claves: pista, abrir, libroArriba, libroPregunta, dalePlay, padresTitulo, padrinosEtiqueta,
   // padrinosTitulo, itinerarioTitulo, cuentaTitulo, vestimentaTitulo, coloresTitulo, galeriaTitulo,
   // hashtagTitulo, hashtagNota, calendarioTitulo, hospedajeTitulo, preguntasTitulo, asistenciaTitulo,
-  // rsvpTexto, cierreFrase, cierreTitulo. "" oculta ese texto.
-  textos: {},
+  // rsvpTexto, confirmarBoton, cierreFrase, cierreTitulo. "" oculta ese texto.
+  textos: {
+    cuentaTitulo: "Faltan",
+    calendarioTitulo: "Fecha y lugar",
+    galeriaTitulo: "",
+    asistenciaTitulo: "Te esperamos para celebrar juntos.",
+    rsvpTexto: "",
+    confirmarBoton: "Confirma asistencia",
+    cierreTitulo: "",
+  },
 };
