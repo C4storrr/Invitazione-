@@ -348,6 +348,11 @@ body.abierto .espejo-cristal img { transform: scale(1); }
   animation: silueta 7s ease-in-out infinite;
 }
 @keyframes silueta { 50% { transform: translateY(-4px) scale(1.02); } }
+/* Personaje dibujado (Blancanieves) dentro del espejo */
+.espejo-personaje { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 100%; animation: respira 6s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.015); } }
+/* PNG propio del personaje: llena el espejo desde arriba (cabeza y torso) */
+.espejo-cristal img.espejo-personaje-img { object-fit: cover; object-position: 50% 6%; transform: none; transition: none; }
 .espejo-brillo {
   position: absolute; inset: -20%;
   background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .3) 47%, rgba(255, 255, 255, .06) 52%, transparent 60%);
@@ -619,6 +624,10 @@ body.abierto .espejo-cristal img { transform: scale(1); }
 .cierre-motivo { width: 110px; margin: 0 auto; }
 .cierre-motivo svg { display: block; width: 110px; height: 110px; animation: flota-motivo 5s ease-in-out infinite; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .4)); }
 @keyframes flota-motivo { 50% { transform: translateY(-8px) rotate(5deg); } }
+.cierre-personaje { width: clamp(130px, 38vw, 170px); margin: 0 auto -.4rem; }
+.cierre-personaje svg { display: block; width: 100%; height: auto; aspect-ratio: 200 / 420; overflow: visible; transform-origin: 50% 100%; animation: mece-personaje 6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+.cierre-personaje-img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; transform-origin: 50% 100%; animation: mece-personaje 6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+@keyframes mece-personaje { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
 .cierre-firma { display: inline-block; margin-top: 1rem; font-family: var(--f-nombre); font-size: calc(2.6rem * var(--nombre-escala)); text-transform: var(--nombre-trans); letter-spacing: var(--nombre-esp); padding: .05em .3em .15em; }
 .creditos { margin-top: 2rem; font-family: var(--f-caps); font-size: .58rem; letter-spacing: .32em; text-transform: uppercase; color: var(--texto-suave); opacity: .7; }
 
@@ -965,3 +974,54 @@ html.cargando-nube body { display: none; }
   transition: transform .4s var(--suave), visibility 0s .4s;
 }
 .aviso.ver { visibility: visible; transform: translate(-50%, 0); transition: transform .4s var(--suave); }
+
+/* =========================================================
+   PORTADA «REAL» (estilos con portada: "real", p. ej. Blancanieves)
+   Marco de enredaderas con manzanas y princesas, título con corona
+   y moño, sobre de terciopelo con camafeo, cintas y botón cápsula.
+   ========================================================= */
+.solo-real, .real-marco { display: none; }
+[data-portada="real"] .solo-real { display: inline; }
+[data-portada="real"] .no-real { display: none; }
+[data-portada="real"] .escena > .borde { display: none; }
+
+[data-portada="real"] .real-marco { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; --u: calc(clamp(118px, 33vw, 190px) / 170); }
+.real-esq, .real-lado { position: absolute; display: block; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+.real-esq.sup { top: 0; width: calc(var(--u) * 170); height: calc(var(--u) * 270); }
+.real-esq.inf { bottom: 0; width: calc(var(--u) * 190); height: calc(var(--u) * 300); }
+.real-lado { top: calc(var(--u) * 268); bottom: calc(var(--u) * 298); width: calc(var(--u) * 40); }
+.real-esq.izq, .real-lado.izq { left: 0; }
+.real-esq.der, .real-lado.der { right: 0; transform: scaleX(-1); }
+
+[data-portada="real"] .escena-motivo { --mf1: url(#rlOro); --mf2: #c4142a; width: 58px; height: 44px; margin-bottom: -1.1rem; }
+[data-portada="real"] .titulo-xv {
+  display: flex; flex-direction: column; align-items: center;
+  font-size: clamp(2.9rem, 14.5vw, 4.8rem); line-height: .95; padding-bottom: .05em;
+  -webkit-text-stroke: .028em rgba(240, 200, 110, .75);
+  filter: drop-shadow(0 2px 0 #6b4512) drop-shadow(0 6px 10px rgba(0, 0, 0, .55));
+}
+.titulo-mis { font-size: .55em; margin: 0 0 -.32em .5em; }
+[data-portada="real"] .real-mono { display: block; }
+.real-mono { width: min(86vw, 330px); height: auto; aspect-ratio: 300 / 64; margin-top: -.55rem; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5)); }
+[data-portada="real"] .escena-pista > span { display: none; }
+
+/* Sobre */
+[data-portada="real"] .sobre { width: min(84vw, 420px, 54vh); }
+[data-portada="real"] .sobre-trasera { border-radius: 6px; box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .75), 0 0 40px rgba(170, 20, 40, .25); }
+.real-cintas { position: absolute; z-index: -1; left: 50%; top: 32%; width: 110%; height: auto; aspect-ratio: 100 / 130; transform: translateX(-50%); transition: opacity .5s ease; }
+.escena.rompe .real-cintas { opacity: 0; }
+.sello-mitad svg .solo-real { transform: scale(1); }
+
+/* Botón cápsula con crestas */
+[data-portada="real"] .btn-orn {
+  min-width: 250px; padding: .5rem 2.6rem .6rem;
+  background:
+    linear-gradient(180deg, rgba(110, 12, 28, .72), rgba(58, 5, 14, .72)) padding-box,
+    linear-gradient(100deg, #8a6320, #fff3c9 30%, #d8b05a 50%, #fff3c9 70%, #8a6320) border-box;
+  box-shadow: inset 0 0 0 3px rgba(40, 4, 10, .55), inset 0 0 0 4px rgba(216, 176, 90, .45), 0 0 26px rgba(170, 20, 40, .35);
+}
+[data-portada="real"] .btn-orn span { color: #e9c77a; text-shadow: 0 1px 0 #3a0410, 0 0 12px rgba(255, 210, 120, .25); }
+.btn-cresta { position: absolute; left: 50%; width: 112px; height: auto; aspect-ratio: 120 / 22; transform: translateX(-50%); pointer-events: none; }
+.btn-cresta.arriba { top: -19px; }
+.btn-cresta.abajo { bottom: -19px; }
+.libro .real-cintas { display: none !important; }

@@ -22,6 +22,7 @@ function iniciarInvitacion(CONFIG) {
   const E = ESTILOS[idEstilo];
   const raiz = document.documentElement;
   raiz.dataset.estilo = idEstilo;
+  raiz.dataset.portada = E.portada || "";
   const css = (v) => getComputedStyle(raiz).getPropertyValue(v).trim();
   $$("use[data-motivo]").forEach((u) => u.setAttribute("href", `#m-${E.motivo}`));
   $$("use[data-adorno]").forEach((u) => u.setAttribute("href", `#m-${E.adorno || E.motivo}`));
@@ -31,6 +32,7 @@ function iniciarInvitacion(CONFIG) {
   // (en elementos <svg> la propiedad .hidden no existe: se usa el atributo)
   if (E.lazo === false) $$(".escena-lazo, .espejo-lazo").forEach((el) => el.setAttribute("hidden", ""));
   $('meta[name="theme-color"]').setAttribute("content", css("--fondo"));
+  if (E.portada === "real") $(".escena-motivo use").setAttribute("href", "#m-corona");
 
   /* ---------- Avisos breves y copiar al portapapeles ---------- */
   let avisoReloj;
@@ -98,6 +100,16 @@ function iniciarInvitacion(CONFIG) {
     if (v !== undefined && v !== "") el.textContent = v;
     else if (v === "") el.hidden = true;
   });
+  // Portada «real»: «Mis» pequeño encima del resto del título (como el video)
+  const tituloEsc = $(".escena-titulo .titulo-xv");
+  const partes = String(C.titulo).match(/^(mis)\s+(.+)$/i);
+  if (E.portada === "real" && partes) {
+    const mis = document.createElement("span");
+    mis.className = "titulo-mis"; mis.textContent = partes[1];
+    const resto = document.createElement("span");
+    resto.textContent = partes[2];
+    tituloEsc.replaceChildren(mis, resto);
+  }
 
   /* ---------- Textos: los del estilo y, encima, los de config.js ---------- */
   const T = Object.assign({}, E.textos, C.textos);
@@ -191,6 +203,26 @@ function iniciarInvitacion(CONFIG) {
     const img = $("#fotoPrincipal");
     img.src = C.fotoPrincipal; img.hidden = false;
     $("#silueta").setAttribute("hidden", "");
+  }
+  // Personaje del estilo (p. ej. Blancanieves): en el espejo si no hay foto, y en el cierre.
+  // Con «personajeImagen» se usa tu propio PNG en lugar del dibujo incluido (en cualquier estilo).
+  const imgPersonaje = seguro(C.personajeImagen);
+  const personaje = C.personaje !== false && (imgPersonaje || E.personaje);
+  if (personaje) {
+    if (imgPersonaje) {
+      const img = (clase) => {
+        const i = document.createElement("img");
+        i.className = clase; i.src = imgPersonaje; i.alt = ""; i.decoding = "async";
+        return i;
+      };
+      $("#personajeEspejo").replaceWith(Object.assign(img("espejo-personaje espejo-personaje-img"), { id: "personajeEspejo", hidden: true }));
+      $("#cierrePersonaje svg").replaceWith(img("cierre-personaje-img"));
+    } else {
+      $$("use[data-personaje]").forEach((u) => u.setAttribute("href", `#personaje-${E.personaje}`));
+    }
+    if (!C.fotoPrincipal) { $("#personajeEspejo").removeAttribute("hidden"); $("#silueta").setAttribute("hidden", ""); }
+    $("#cierrePersonaje").hidden = false;
+    $(".cierre-motivo").hidden = true;
   }
   if (C.fotoCierre) {
     $("#fotoCierre").src = C.fotoCierre;
@@ -616,7 +648,7 @@ function iniciarInvitacion(CONFIG) {
   /* ---------- Abrir: sobre o libro de cuentos ---------- */
   const escena = $("#escena");
   const bokeh = $("#bokeh");
-  const conLibro = E.apertura === "libro";
+  const conLibro = (C.apertura || E.apertura) === "libro"; // config.js puede elegir "sobre" o "libro"
   if (conLibro) {
     $("#sobre").hidden = true;
     $("#libro").hidden = false;

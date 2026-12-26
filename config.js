@@ -12,7 +12,9 @@ const CONFIG = {
   estilo: "blancanieves",
 
   // Encabezado que aparece sobre la portada
-  titulo: "Mis XV Años",
+  titulo: "Mis Quince Años",
+  // Portada: "sobre" o "libro" (vacío = la del estilo)
+  apertura: "",
 
   // Nombre completo (portada y firma), nombre corto (tapa del libro o tarjeta del sobre)
   // e inicial del sello de cera (vacío = primera letra del nombre)
@@ -117,6 +119,13 @@ const CONFIG = {
   // En la galería, "demo" muestra un recuadro de ejemplo con los colores del estilo.
   fotoPrincipal: "",
   fotoCierre: "",
+  // Dibujo de Blancanieves (solo en ese estilo): en el espejo si no hay foto principal y en el cierre.
+  // false = mostrar solo la manzana.
+  personaje: true,
+  // Tu propia imagen en lugar del dibujo: sube un PNG (mejor con fondo transparente) a assets/
+  // y escribe su ruta, por ejemplo "assets/blancanieves.png". "" = usar el dibujo incluido.
+  // En el espejo se ve de la cabeza al pecho; en el cierre, completa.
+  personajeImagen: "",
   galeria: ["demo", "demo", "demo", "demo"],
 
   // Textos (opcional): cambia cualquier frase de la página. Cada estilo trae los suyos

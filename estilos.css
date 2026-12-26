@@ -167,17 +167,17 @@
   --luz-portada: rgba(255, 255, 255, .6);
 }
 
-/* 7 · Blancanieves — ébano, rojo manzana, nieve y oro (se abre como un libro de cuentos) */
+/* 7 · Blancanieves — azul noche con damasco, terciopelo rojo y oro (como el video) */
 [data-estilo="blancanieves"] {
   --esquema: dark;
-  --fondo: #17100f; --fondo-2: #060303;
-  --fondo-luz: rgba(170, 25, 40, .2); --fondo-luz-2: rgba(40, 90, 55, .2);
-  --patron: rgba(255, 245, 230, .05);
+  --fondo: #0d1a40; --fondo-2: #050b22;
+  --fondo-luz: rgba(70, 100, 190, .26); --fondo-luz-2: rgba(120, 15, 35, .16);
+  --patron: rgba(120, 150, 235, .1);
   --metal-1: #fff3c9; --metal-2: #d8b05a; --metal-3: #8a6320;
   --banda: #8c0f1f; --banda-2: #520611; --banda-texto: #fbf2e4;
   --texto: #f8f0e6; --texto-suave: rgba(248, 240, 230, .74);
   --papel: #fbf5ea; --papel-2: #dcc9a6; --papel-tinta: #3b2418;
-  --sobre-1: #2e211d; --sobre-2: #0c0706; --forro: #9a1222; --forro-2: #4a0610;
+  --sobre-1: #8e1426; --sobre-2: #4a0610; --forro: #14244f; --forro-2: #070d22;
   --carta: #fffaf2; --carta-tinta: #8c0f1f;
   --cera-1: #e03a4e; --cera-2: #a3141f; --cera-3: #5a0710;
   --motivo-1: #ff5a6b; --motivo-2: #c4142a; --motivo-3: #5e0710;
@@ -187,10 +187,11 @@
   --cristal-1: #5d6275; --cristal-2: #0b0c12;
   --espejo-mf1: url(#gMotivo); --espejo-mf2: url(#gHoja); --espejo-mf3: #3b2a1e; --espejo-brillo: 1;
   --silueta: #0b0606;
-  --particula-1: #ffffff; --particula-2: #f6d77e;
+  --particula-1: #f6d77e; --particula-2: #fff3c9;
   --bokeh: rgba(255, 236, 200, .75);
   --luz-portada: rgba(255, 230, 190, .12);
-  --ilu-1: #040705; --ilu-2: #0b1a11; --ilu-3: #16301f; --ilu-casa: #3a2416; --ilu-luz: #ffd27a; --ilu-nieve: #dde3ec;
+  --luz-escena: rgba(120, 150, 255, .1);
+  --ilu-1: #040916; --ilu-2: #0a1530; --ilu-3: #132652; --ilu-casa: #3a2416; --ilu-luz: #ffd27a; --ilu-nieve: #dde3ec;
 }
 
 /* 8 · Noche en París — negro, rosa y plata */

@@ -248,6 +248,8 @@
           <label><span>Foto principal (vacía = silueta)</span><input name="fotoPrincipal" /></label>
           <label><span>Foto del cierre (vacía = sin foto)</span><input name="fotoCierre" /></label>
         </div>
+        <label class="check" style="margin-top:.8rem"><input type="checkbox" name="personaje" /><span>Mostrar el dibujo del personaje (Blancanieves) en el espejo y en el cierre</span></label>
+        <label><span>Imagen propia del personaje (PNG en assets/; vacío = dibujo incluido)</span><input name="personajeImagen" placeholder="assets/blancanieves.png" /></label>
         <label><span>Galería (una ruta por línea; «demo» = recuadro de ejemplo)</span><textarea name="galeria" rows="4"></textarea></label>
       </fieldset>
 
@@ -301,7 +303,7 @@
     const BASE = Object.assign({
       formulario: true, maxPersonas: 6, duracionHoras: 6, inicial: "", titulo: "Mis XV Años", eventos: [], regalos: [], galeria: [],
       padrinosLista: [], vestimentaEllas: "", vestimentaEllos: "", coloresReservados: [], hashtag: "", albumLink: "",
-      hospedaje: [], hospedajeNota: "", preguntas: [], compartir: true, textos: {},
+      hospedaje: [], hospedajeNota: "", preguntas: [], compartir: true, personaje: true, personajeImagen: "", textos: {},
     }, CONFIG);
     let datos;
     try { datos = Object.assign({}, BASE, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch { datos = Object.assign({}, BASE); }
@@ -537,6 +539,10 @@ const CONFIG = {
   // Vacía = silueta del estilo / sin foto. "demo" = recuadro de ejemplo.
   fotoPrincipal: ${js(c.fotoPrincipal)},
   fotoCierre: ${js(c.fotoCierre)},
+  // Dibujo del personaje del estilo (Blancanieves). false = solo la manzana.
+  personaje: ${js(c.personaje)},
+  // Tu propio PNG en lugar del dibujo ("" = dibujo incluido)
+  personajeImagen: ${js(c.personajeImagen)},
   galeria: ${js(c.galeria)},
 
   // Textos propios (opcional): cambian las frases del estilo. Ver la lista de claves en el README.
