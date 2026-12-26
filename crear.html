@@ -166,6 +166,7 @@
           <label><span>Día y hora de inicio</span><input type="datetime-local" name="fecha" /></label>
           <label><span>Duración de la fiesta (horas)</span><input type="number" name="duracionHoras" min="1" max="24" /></label>
         </div>
+        <label><span>Ubicación (enlace de Google Maps o dirección; crea el botón «Ver ubicación»)</span><input name="ubicacion" placeholder="https://maps.app.goo.gl/..." /></label>
       </fieldset>
 
       <fieldset>
@@ -303,7 +304,7 @@
     const BASE = Object.assign({
       formulario: true, maxPersonas: 6, duracionHoras: 6, inicial: "", titulo: "Mis XV Años", eventos: [], regalos: [], galeria: [],
       padrinosLista: [], vestimentaEllas: "", vestimentaEllos: "", coloresReservados: [], hashtag: "", albumLink: "",
-      hospedaje: [], hospedajeNota: "", preguntas: [], compartir: true, personaje: true, personajeImagen: "", textos: {},
+      hospedaje: [], hospedajeNota: "", preguntas: [], compartir: true, personaje: true, personajeImagen: "", ubicacion: "", apertura: "", textos: {},
     }, CONFIG);
     let datos;
     try { datos = Object.assign({}, BASE, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch { datos = Object.assign({}, BASE); }
@@ -491,6 +492,8 @@ const CONFIG = {
 
   // Fecha y hora de inicio (AAAA-MM-DDTHH:MM, hora local)
   fecha: ${js(c.fecha)},
+  // Ubicación: enlace de Google Maps o dirección ("" = sin botón «Ver ubicación»)
+  ubicacion: ${js(c.ubicacion)},
 
   lema: ${js(c.lema)},
   frase: ${js(c.frase)},

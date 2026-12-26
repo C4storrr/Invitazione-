@@ -30,7 +30,14 @@ function iniciarInvitacion(CONFIG) {
   $("#espejo").dataset.marco = E.marco;
   $("#marcoUse").setAttribute("href", `#marco-${E.marco}`);
   // (en elementos <svg> la propiedad .hidden no existe: se usa el atributo)
-  if (E.lazo === false) $$(".escena-lazo, .espejo-lazo").forEach((el) => el.setAttribute("hidden", ""));
+  if (E.lazo === false) $$(E.portada === "real" ? ".escena-lazo" : ".escena-lazo, .espejo-lazo").forEach((el) => el.setAttribute("hidden", ""));
+  if (E.portada === "real") {
+    // Interior como el diseño de Canva: marco de camafeo, separadores con manzana y enredaderas con manzanas
+    $("#espejo").dataset.marco = "camafeo";
+    $("#marcoUse").setAttribute("href", "#marco-camafeo");
+    $$('use[href="#orn-linea"]').forEach((u) => u.setAttribute("href", "#orn-real"));
+    $$(".cuerpo > .borde rect").forEach((r) => r.setAttribute("fill", "url(#pBordeReal)"));
+  }
   $('meta[name="theme-color"]').setAttribute("content", css("--fondo"));
   if (E.portada === "real") $(".escena-motivo use").setAttribute("href", "#m-corona");
 
@@ -94,6 +101,7 @@ function iniciarInvitacion(CONFIG) {
     diaNum: pad(D),
     anio: Y,
     horaTxt: `${DIAS[fecha.getDay()]} · ${h12}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`,
+    fechaLarga: `${DIAS[fecha.getDay()].charAt(0).toUpperCase() + DIAS[fecha.getDay()].slice(1)} ${D} de ${mes} de ${Y} · ${h12}:${pad(mi)} ${h < 12 ? "a. m." : "p. m."}`,
   };
   $$("[data-bind]").forEach((el) => {
     const v = datos[el.dataset.bind];
@@ -220,7 +228,7 @@ function iniciarInvitacion(CONFIG) {
     } else {
       $$("use[data-personaje]").forEach((u) => u.setAttribute("href", `#personaje-${E.personaje}`));
     }
-    if (!C.fotoPrincipal) { $("#personajeEspejo").removeAttribute("hidden"); $("#silueta").setAttribute("hidden", ""); }
+    if (!C.fotoPrincipal && E.portada !== "real") { $("#personajeEspejo").removeAttribute("hidden"); $("#silueta").setAttribute("hidden", ""); }
     $("#cierrePersonaje").hidden = false;
     $(".cierre-motivo").hidden = true;
   }
@@ -229,9 +237,30 @@ function iniciarInvitacion(CONFIG) {
     $("#cierreFoto").hidden = false;
   }
 
+  if (E.portada === "real") {
+    // Camafeo: tu foto principal, o tu PNG (personajeImagen), o el busto dorado incluido
+    $("#silueta").setAttribute("hidden", "");
+    if (C.fotoPrincipal) $("#camafeoDama").setAttribute("hidden", "");
+    else if (personaje && imgPersonaje) { $("#camafeoDama").setAttribute("hidden", ""); $("#personajeEspejo").removeAttribute("hidden"); }
+    // Reproductor como en el diseño de Canva
+    $("#btnAtras use").setAttribute("href", "#i-salto-atras");
+    $("#btnAdelante use").setAttribute("href", "#i-salto-adelante");
+  }
+
+  /* ---------- Ubicación ---------- */
+  const ubicacion = String(C.ubicacion || "").trim();
+  if (ubicacion) {
+    $("#verUbicacion").href = /^https?:/i.test(ubicacion)
+      ? seguro(ubicacion)
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ubicacion)}`;
+    $("#verUbicacion").hidden = false;
+  }
+  $(".rsvp-limite").hidden = !C.fechaLimite;
+
   /* ---------- Itinerario ---------- */
   const ICONOS = ["iglesia", "salon", "copas", "vals", "pastel", "cena"];
   const listaEventos = $("#eventos");
+  $("#itinerario").hidden = !C.eventos.length;
   C.eventos.forEach((ev) => {
     const li = document.createElement("li");
     li.className = "evento r";
@@ -268,11 +297,12 @@ function iniciarInvitacion(CONFIG) {
     <div class="cal-grid"></div>`;
   $(".cal-mes", cal).textContent = mes.charAt(0).toUpperCase() + mes.slice(1);
   const grid = $(".cal-grid", cal);
-  ["D","L","M","M","J","V","S"].forEach((l) => {
+  const desdeLunes = E.portada === "real";
+  (desdeLunes ? ["L","M","M","J","V","S","D"] : ["D","L","M","M","J","V","S"]).forEach((l) => {
     const c = document.createElement("div");
     c.className = "dow"; c.textContent = l; grid.appendChild(c);
   });
-  const primero = new Date(Y, M - 1, 1).getDay();
+  const primero = (new Date(Y, M - 1, 1).getDay() + (desdeLunes ? 6 : 0)) % 7;
   const total = new Date(Y, M, 0).getDate();
   for (let i = 0; i < primero; i++) grid.appendChild(document.createElement("div"));
   for (let n = 1; n <= total; n++) {
@@ -468,7 +498,8 @@ function iniciarInvitacion(CONFIG) {
     const li = document.createElement("li");
     li.className = "regalo r";
     const tipo = ICONOS_REGALO[rg.tipo] ? rg.tipo : "regalo";
-    li.innerHTML = `<svg class="regalo-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#${ICONOS_REGALO[tipo]}"/>${tipo === "sobres" ? `<text x="32" y="36.5"></text>` : ""}</svg><div><p class="regalo-texto"></p></div>`;
+    const sobreReal = tipo === "sobres" && E.portada === "real";
+    li.innerHTML = `<svg class="regalo-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#${sobreReal ? "real-sobre" : ICONOS_REGALO[tipo]}"/>${tipo === "sobres" && !sobreReal ? `<text x="32" y="36.5"></text>` : ""}</svg><div><p class="regalo-texto"></p></div>`;
     const caja = $("div", li);
     $(".regalo-texto", li).textContent = rg.texto || "";
     const txt = $("text", li);
