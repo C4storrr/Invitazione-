@@ -1,8 +1,9 @@
 # Invitación digital · Mis XV Años
 
 Página estática (HTML + CSS + JS, sin dependencias) lista para **GitHub Pages**,
-con **11 estilos** intercambiables (entre ellos uno de **Blancanieves** con portada de
-libro de cuentos) y un **creador visual** para llenar los datos sin tocar código.
+con **11 estilos** intercambiables (entre ellos uno de **Blancanieves** con una portada
+adornada de sobre de terciopelo, enredaderas doradas y camafeo) y un **creador visual**
+para llenar los datos sin tocar código.
 
 | Página | Para qué sirve |
 |---|---|
@@ -15,7 +16,7 @@ libro de cuentos) y un **creador visual** para llenar los datos sin tocar códig
 
 | Clave | Nombre | Motivo | Animación | Marco | Portada |
 |---|---|---|---|---|---|
-| `blancanieves` | Blancanieves | Manzana encantada | Nieve | Espejo mágico | Libro de cuentos + bosque al final |
+| `blancanieves` | Blancanieves | Manzana encantada | Brillos dorados | Espejo mágico | Portada adornada (sobre de terciopelo, corona, princesas) + bosque al final |
 | `cuento` | Cuento Encantado | Manzana | Nieve | Óvalo | Sobre |
 | `rosa` | Rosa Eterna | Rosa | Pétalos | Óvalo | Sobre |
 | `mariposa` | Jardín de Mariposas | Mariposa | Mariposas | Círculo | Sobre |
@@ -43,9 +44,12 @@ están explicadas al inicio de `estilos.js`.
 
 ## Recorrido de la invitación
 
-1. **Portada**: título y un sobre con sello de cera (o un libro de cuentos en
-   Blancanieves). Al tocar el sello se rompe, el sobre o el libro se abre y la
-   música empieza con un fundido. Un aviso invita a subir el volumen.
+1. **Portada**: título y un sobre con sello de cera. Al tocar el sello se rompe,
+   el sobre se abre y la música empieza con un fundido. Un aviso invita a subir el
+   volumen. Blancanieves trae una portada más adornada: enredaderas doradas con
+   manzanas, princesas doradas en las esquinas, «Mis Quince Años» con corona y moño,
+   y un sobre de terciopelo con camafeo, castillo, flores y cintas bajo el sello.
+   Con `apertura: "libro"` en `config.js` la portada se abre como un libro de cuentos.
 2. **Portada interior**: foto en marco (o el dibujo del estilo si no hay foto),
    nombre en caligrafía, frase y reproductor de música.
 3. **XV** y mensaje en un pergamino que se desenrolla.
@@ -99,6 +103,15 @@ Sube tus fotos a `assets/` y escribe sus rutas en `config.js`
 (`fotoPrincipal`, `fotoCierre` y la lista `galeria`). Lo ideal son fotos
 **verticales 3:4** en `.jpg` o `.webp`. Mientras no haya fotos se muestran
 recuadros de ejemplo con los colores del estilo.
+
+### Personaje (Blancanieves)
+El estilo Blancanieves trae un dibujo original de Blancanieves que aparece dentro del
+espejo (si no hay foto principal) y en el cierre. Para usar **tu propia imagen**, sube
+un PNG a `assets/` (mejor con fondo transparente y la figura de cuerpo entero) y escribe
+su ruta en `personajeImagen` de `config.js` (o en `crear.html`), por ejemplo
+`personajeImagen: "assets/blancanieves.png"`. Funciona en cualquier estilo. Para
+cambiarla después, reemplaza el archivo con el mismo nombre o cambia la ruta.
+`personaje: false` oculta el personaje.
 
 ### Música
 `assets/musica.mp3` es un vals de ejemplo. Sube tu canción con ese nombre o cambia

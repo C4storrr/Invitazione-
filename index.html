@@ -50,11 +50,30 @@
     <svg class="borde izq" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pBorde)"/></svg>
     <svg class="borde der" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pBorde)"/></svg>
     <div class="escena-luz" aria-hidden="true"></div>
+    <!-- Marco «real» (solo estilos con portada: "real") -->
+    <div class="real-marco" aria-hidden="true">
+      <svg class="real-lado izq" viewBox="0 0 40 3000" preserveAspectRatio="xMinYMin slice"><rect width="40" height="3000" fill="url(#pRealLado)"/></svg>
+      <svg class="real-lado der" viewBox="0 0 40 3000" preserveAspectRatio="xMinYMin slice"><rect width="40" height="3000" fill="url(#pRealLado)"/></svg>
+      <svg class="real-esq sup izq" viewBox="0 0 170 270"><use href="#real-esq-sup" width="170" height="270"/></svg>
+      <svg class="real-esq sup der" viewBox="0 0 170 270"><use href="#real-esq-sup" width="170" height="270"/></svg>
+      <svg class="real-esq inf izq" viewBox="0 0 190 300"><use href="#real-esq-inf" width="190" height="300"/></svg>
+      <svg class="real-esq inf der" viewBox="0 0 190 300"><use href="#real-esq-inf" width="190" height="300"/></svg>
+    </div>
 
     <div class="escena-titulo">
       <svg class="escena-motivo" aria-hidden="true"><use data-motivo href="#m-manzana"/></svg>
       <h1 class="titulo-xv metal" data-bind="titulo">Mis XV Años</h1>
       <svg class="escena-lazo" aria-hidden="true"><use href="#lazo"/></svg>
+      <svg class="real-mono solo-real" viewBox="0 0 300 64" aria-hidden="true">
+        <g transform="translate(150 30)">
+          <g fill="none" stroke="url(#rlOro)" stroke-linecap="round"><path d="M-12 4C-40 13-72 11-98 3-114-2-128 1-134 9" stroke-width="2.2"/><path d="M-134 9C-138 15-132 21-126 17-122 13-126 9-130 11" stroke-width="1.6"/><path d="M-18-3C-44-13-78-11-100-4" stroke-width="1.5"/><path d="M-62 9C-64 17-56 21-52 15" stroke-width="1.4"/><path d="M-92 4C-96 12-90 16-86 12" stroke-width="1.2"/><g transform="scale(-1 1)"><path d="M-12 4C-40 13-72 11-98 3-114-2-128 1-134 9" stroke-width="2.2"/><path d="M-134 9C-138 15-132 21-126 17-122 13-126 9-130 11" stroke-width="1.6"/><path d="M-18-3C-44-13-78-11-100-4" stroke-width="1.5"/><path d="M-62 9C-64 17-56 21-52 15" stroke-width="1.4"/><path d="M-92 4C-96 12-90 16-86 12" stroke-width="1.2"/></g></g>
+          <g fill="url(#rlOro)"><use href="#rl-hoja" transform="translate(-70 10) rotate(160) scale(0.55)"/><use href="#rl-hoja" transform="translate(-104 -5) rotate(190) scale(0.5)"/><use href="#rl-hoja" transform="translate(70 10) rotate(20) scale(0.55)"/><use href="#rl-hoja" transform="translate(104 -5) rotate(-10) scale(0.5)"/></g>
+          <path d="M-148 9L-141 3-134 9-141 15Z M148 9L141 3 134 9 141 15Z" fill="#c4142a" stroke="#f3d38a" stroke-width="1"/>
+          <use href="#lazo" x="-42" y="-24" width="84" height="50"/>
+          <circle r="6" fill="#c4142a" stroke="url(#rlOro)" stroke-width="2.2"/>
+          <circle cx="-1.6" cy="-1.8" r="1.6" fill="#fff" opacity=".6"/>
+        </g>
+      </svg>
     </div>
 
     <div class="sobre" id="sobre">
@@ -81,6 +100,7 @@
           <path d="M0 0 L150 112 L0 200 Z" fill="url(#fIzq)"/>
           <path d="M300 0 L150 112 L300 200 Z" fill="url(#fDer)"/>
           <path d="M0 200 L150 96 L300 200 Z" fill="url(#fAba)"/>
+          <g class="no-real">
           <path d="M0 200 L150 96 L300 200" fill="none" style="stroke:var(--metal-2)" stroke-width="1.4"/>
           <g fill="none" style="stroke:var(--metal-2)" stroke-width="1" stroke-linecap="round" opacity=".9">
             <path d="M10 190c16-2 26-12 26-26 0-9-7-14-13-10-5 3-3 10 2 9M10 190c12 1 22 5 30 1"/>
@@ -92,11 +112,39 @@
           <path d="M12 200 L150 104 L288 200" fill="none" style="stroke:var(--metal-2)" stroke-width=".6" opacity=".7"/>
           <path d="M0 0 L150 112 M300 0 L150 112" fill="none" style="stroke:var(--metal-2)" stroke-width=".7" opacity=".55"/>
           <rect x="3" y="3" width="294" height="194" fill="none" style="stroke:var(--metal-2)" stroke-width=".8" opacity=".6"/>
+          </g>
+          <g class="solo-real">
+            <rect width="300" height="200" fill="url(#rlTerciopelo)"/>
+            <path d="M0 200L150 96 300 200" fill="none" stroke="url(#rlOro)" stroke-width="2.6"/>
+            <path d="M14 200L150 105 286 200" fill="none" stroke="url(#rlOro)" stroke-width=".7" opacity=".7"/>
+            <path d="M0 0L150 112M300 0L150 112" fill="none" stroke="#2a0207" stroke-width="1.2" opacity=".5"/>
+            <rect x="2" y="2" width="296" height="196" rx="4" fill="none" stroke="url(#rlOro)" stroke-width="2.6"/>
+            <rect x="7" y="7" width="286" height="186" rx="2" fill="none" stroke="#f3d38a" stroke-width=".6" opacity=".6"/>
+            <g fill="none" stroke="url(#rlOro)" stroke-width="1.3" stroke-linecap="round"><path d="M10 190C30 186 44 174 46 160 48 148 40 140 32 144 26 148 28 156 34 154"/><path d="M12 192C38 194 62 190 78 180 88 174 94 166 90 160 86 156 80 160 82 164"/><path d="M14 150C20 138 32 132 46 134"/><path d="M12 120C16 132 14 142 10 150"/><path d="M46 134C54 128 60 120 58 112 56 106 50 108 52 114"/><g transform="translate(300 0) scale(-1 1)"><path d="M10 190C30 186 44 174 46 160 48 148 40 140 32 144 26 148 28 156 34 154"/><path d="M12 192C38 194 62 190 78 180 88 174 94 166 90 160 86 156 80 160 82 164"/><path d="M14 150C20 138 32 132 46 134"/><path d="M12 120C16 132 14 142 10 150"/><path d="M46 134C54 128 60 120 58 112 56 106 50 108 52 114"/></g></g>
+            <g fill="url(#rlOro)"><use href="#rl-hoja" transform="translate(26 150) rotate(-120) scale(0.5)"/><use href="#rl-hoja" transform="translate(60 186) rotate(-30) scale(0.5)"/><use href="#rl-hoja" transform="translate(14 132) rotate(-70) scale(0.45)"/><use href="#rl-hoja" transform="translate(274 150) rotate(-60) scale(0.5)"/><use href="#rl-hoja" transform="translate(240 186) rotate(-150) scale(0.5)"/><use href="#rl-hoja" transform="translate(286 132) rotate(-110) scale(0.45)"/></g>
+            <use href="#rl-flor" transform="translate(40 176)"/><use href="#rl-flor" transform="translate(60 186) scale(.75)"/><use href="#rl-flor" transform="translate(24 160) scale(.7)"/>
+            <use href="#rl-flor-azul" transform="translate(30 182)"/><use href="#rl-flor-azul" transform="translate(74 176)"/><use href="#rl-flor-azul" transform="translate(52 166)"/>
+            <use href="#rl-flor" transform="translate(236 184) scale(.75)"/><use href="#rl-flor-azul" transform="translate(226 176)"/><use href="#rl-flor-azul" transform="translate(280 168)"/>
+            <use href="#rl-pajaro" fill="url(#rlOro)" transform="translate(40 124) scale(.9)"/>
+            <!-- canasta de manzanas -->
+            <g transform="translate(258 170)">
+              <path d="M-14 -2C-12 -20 12 -20 14 -2" fill="none" stroke="url(#rlOro)" stroke-width="1.6"/>
+              <use href="#m-manzana" x="-14" y="-14" width="13" height="13" style="--mf1:url(#pbManzana)"/>
+              <use href="#m-manzana" x="-5" y="-17" width="13" height="13" style="--mf1:url(#pbManzana)"/>
+              <use href="#m-manzana" x="3" y="-13" width="12" height="12" style="--mf1:url(#pbManzana)"/>
+              <path d="M-17-3h34l-5 18h-24Z" fill="url(#rlOro)"/>
+              <path d="M-15 3h30M-13 9h26M-8-3l2 18M0-3v18M8-3l-2 18" stroke="#7a5418" stroke-width=".7" fill="none"/>
+            </g>
+            <g fill="#fff3c4">
+              <circle cx="120" cy="188" r="1"/><circle cx="134" cy="192" r=".7"/><circle cx="160" cy="190" r="1.1"/><circle cx="176" cy="194" r=".7"/><circle cx="146" cy="196" r=".9"/><circle cx="190" cy="186" r=".6"/><circle cx="108" cy="194" r=".6"/>
+            </g>
+          </g>
         </svg>
 
         <div class="solapa" id="solapa">
           <div class="solapa-cara solapa-fuera">
             <svg class="solapa-orn" viewBox="0 0 300 116" preserveAspectRatio="none" aria-hidden="true">
+              <g class="no-real">
               <g fill="none" style="stroke:var(--metal-2)" stroke-width="1" stroke-linecap="round">
                 <path d="M22 7L150 98 278 7" opacity=".55"/>
                 <path d="M120 30c-8-10-22-12-30-4M180 30c8-10 22-12 30-4M118 40c-12 2-20 10-22 18M182 40c12 2 20 10 22 18"/>
@@ -105,6 +153,31 @@
               <circle cx="150" cy="36" r="19" fill="url(#gBanda)" stroke="url(#gMetal)" stroke-width="1.8"/>
               <circle cx="150" cy="36" r="15" fill="none" style="stroke:var(--metal-2)" stroke-width=".6"/>
               <use data-motivo href="#m-manzana" x="137" y="23" width="26" height="26"/>
+              </g>
+              <g class="solo-real">
+                <rect width="300" height="116" fill="url(#rlCielo)"/>
+                <path d="M0 40L8 30 12 36 20 16 26 32 32 24 38 36 46 10 52 30 58 22 64 36 72 14 78 32 84 24 90 40 98 20 104 36 110 30 116 46 122 38 128 56 0 70Z" fill="#3a0410" opacity=".55"/>
+                <path d="M186 48V30h6V22l3-8 3 8v8h6V22l4-11 4 11v6h8V14l5-13 5 13v14h6V24l3-8 3 8v24Z" fill="#3a0410" opacity=".62"/>
+                <path d="M244 48l6-16 4 8 6-18 5 14 4-6 6 18Z" fill="#3a0410" opacity=".5"/>
+                <g fill="#ffd27a" opacity=".8"><rect x="200" y="32" width="2" height="3"/><rect x="213" y="26" width="2" height="3"/><rect x="220" y="34" width="2" height="3"/></g>
+                <path d="M0 1.6L150 114.4 300 1.6" fill="none" stroke="url(#rlOro)" stroke-width="3.2"/>
+                <path d="M12 1.6L150 105 288 1.6" fill="none" stroke="url(#rlOro)" stroke-width=".8" opacity=".75"/>
+                <g fill="none" stroke="url(#rlOro)" stroke-width="1.3" stroke-linecap="round"><path d="M120 60C106 52 94 54 88 62 84 68 90 74 96 70"/><path d="M122 70C102 72 84 66 70 54 62 48 52 48 48 56 46 62 52 64 56 60"/><path d="M126 78C110 84 96 84 84 78"/><path d="M132 30C124 24 116 26 116 34 116 40 124 40 124 34"/><g transform="translate(300 0) scale(-1 1)"><path d="M120 60C106 52 94 54 88 62 84 68 90 74 96 70"/><path d="M122 70C102 72 84 66 70 54 62 48 52 48 48 56 46 62 52 64 56 60"/><path d="M126 78C110 84 96 84 84 78"/><path d="M132 30C124 24 116 26 116 34 116 40 124 40 124 34"/></g></g>
+                <g fill="url(#rlOro)"><use href="#rl-hoja" transform="translate(92 58) rotate(200) scale(0.5)"/><use href="#rl-hoja" transform="translate(66 50) rotate(210) scale(0.45)"/><use href="#rl-hoja" transform="translate(208 58) rotate(-20) scale(0.5)"/><use href="#rl-hoja" transform="translate(234 50) rotate(-30) scale(0.45)"/></g>
+                <use href="#rl-flor" transform="translate(102 76) scale(.95)"/><use href="#rl-flor" transform="translate(198 76) scale(.95)"/>
+                <use href="#rl-flor" transform="translate(78 58) scale(.7)"/><use href="#rl-flor" transform="translate(222 58) scale(.7)"/>
+                <use href="#rl-flor-azul" transform="translate(90 70)"/><use href="#rl-flor-azul" transform="translate(210 70)"/>
+                <use href="#rl-pajaro" fill="url(#rlOro)" transform="translate(48 42)"/>
+                <use href="#rl-pajaro" fill="url(#rlOro)" transform="translate(252 42) scale(-1 1)"/>
+                <!-- camafeo -->
+                <path d="M150 12l-4 6 4 4 4-4Z" fill="url(#rlOro)"/>
+                <path d="M142 22C136 16 128 18 130 24M158 22C164 16 172 18 170 24M134 44C126 46 124 54 130 56M166 44C174 46 176 54 170 56" fill="none" stroke="url(#rlOro)" stroke-width="1.4" stroke-linecap="round"/>
+                <ellipse cx="150" cy="44" rx="17" ry="21" fill="#5c0814" stroke="url(#rlOro)" stroke-width="3.4"/>
+                <ellipse cx="150" cy="44" rx="13" ry="17" fill="none" stroke="#f3d38a" stroke-width=".6" opacity=".8"/>
+                <use href="#m-manzana" x="137" y="30" width="26" height="26" style="--mf1:url(#pbManzana)"/>
+                <path d="M150 66c-3 5-3 10 0 14 3-4 3-9 0-14z" fill="url(#rlOro)"/>
+                <g fill="#fff6d6"><circle cx="60" cy="14" r=".9"/><circle cx="118" cy="10" r=".7"/><circle cx="176" cy="8" r=".8"/><circle cx="262" cy="18" r=".9"/></g>
+              </g>
             </svg>
           </div>
           <div class="solapa-cara solapa-dentro"></div>
@@ -112,8 +185,17 @@
       </div>
 
       <button class="sello" id="sello" aria-label="Romper el sello y abrir la invitación">
-        <span class="sello-mitad izq"><svg viewBox="-50 -50 100 100"><use href="#cera" x="-50" y="-50" width="100" height="100"/><text class="sello-letra" x="0" y="2">I</text></svg></span>
-        <span class="sello-mitad der"><svg viewBox="-50 -50 100 100"><use href="#cera" x="-50" y="-50" width="100" height="100"/><text class="sello-letra" x="0" y="2">I</text></svg></span>
+        <svg class="real-cintas solo-real" viewBox="0 0 100 130" aria-hidden="true">
+          <path d="M43 28L23 116 31 109 36 124 57 34Z" fill="#14234f" stroke="url(#rlOro)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M57 28L77 116 69 109 64 124 43 34Z" fill="#1a2b5c" stroke="url(#rlOro)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M46 40L30 108M54 40L70 108" stroke="#f3d38a" stroke-width=".8" opacity=".7"/>
+          <path d="M50 58V82" stroke="url(#rlOro)" stroke-width="1.6"/>
+          <path d="M50 80l-4 4h8z" fill="url(#rlOro)"/>
+          <ellipse cx="50" cy="95" rx="7" ry="10" fill="url(#pbManzana)" stroke="url(#rlOro)" stroke-width="2.2"/>
+          <ellipse cx="48" cy="91" rx="2" ry="3" fill="#fff" opacity=".45"/>
+        </svg>
+        <span class="sello-mitad izq"><svg viewBox="-50 -50 100 100"><use href="#cera" x="-50" y="-50" width="100" height="100"/><use class="solo-real" href="#rl-laurel"/><text class="sello-letra" x="0" y="2">I</text></svg></span>
+        <span class="sello-mitad der"><svg viewBox="-50 -50 100 100"><use href="#cera" x="-50" y="-50" width="100" height="100"/><use class="solo-real" href="#rl-laurel"/><text class="sello-letra" x="0" y="2">I</text></svg></span>
       </button>
     </div>
 
@@ -162,7 +244,11 @@
       </div>
     </div>
 
-    <button class="btn-orn" id="btnAbrir"><span data-texto="abrir">Abrir invitación</span></button>
+    <button class="btn-orn" id="btnAbrir">
+      <svg class="btn-cresta arriba solo-real" viewBox="0 0 120 22" aria-hidden="true"><g fill="none" stroke="url(#rlOro)" stroke-width="1.4" stroke-linecap="round"><path d="M60 20C52 8 40 6 30 12 24 16 18 14 16 10M60 20C68 8 80 6 90 12 96 16 102 14 104 10M44 16C40 10 34 10 34 15M76 16C80 10 86 10 86 15"/></g><path d="M60 2l-5 7 5 7 5-7z" fill="#a3142a" stroke="url(#rlOro)" stroke-width="1.2"/></svg>
+      <span data-texto="abrir">Abrir invitación</span>
+      <svg class="btn-cresta abajo solo-real" viewBox="0 0 120 22" aria-hidden="true"><g fill="none" stroke="url(#rlOro)" stroke-width="1.4" stroke-linecap="round"><path d="M60 2C52 14 40 16 30 10 24 6 18 8 16 12M60 2C68 14 80 16 90 10 96 6 102 8 104 12"/></g><path d="M60 8l-4 5 4 5 4-5z" fill="url(#rlOro)"/></svg>
+    </button>
     <p class="escena-pista">
       <span data-texto="pista">Toca el sello o el botón</span>
       <small class="escena-musica" id="escenaMusica"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-musica"/></svg>Sube el volumen: esta invitación tiene música</small>
@@ -185,6 +271,7 @@
           <div class="espejo-cristal">
             <img id="fotoPrincipal" alt="Foto de la quinceañera" hidden />
             <svg class="espejo-silueta" id="silueta" aria-hidden="true"><use data-motivo href="#m-manzana"/></svg>
+            <svg class="espejo-personaje" id="personajeEspejo" viewBox="28 32 144 192" preserveAspectRatio="xMidYMin slice" aria-hidden="true" hidden><use data-personaje href="#personaje-blancanieves" width="200" height="420"/></svg>
             <span class="espejo-brillo" aria-hidden="true"></span>
           </div>
           <svg class="espejo-marco" viewBox="0 0 300 390" aria-hidden="true"><use id="marcoUse" href="#marco-oval"/></svg>
@@ -412,6 +499,7 @@
         <p class="titulo-script grande metal r" data-texto="cierreTitulo">¡Te esperamos!</p>
         <div class="chispas" aria-hidden="true"></div>
         <div class="cierre-motivo r" aria-hidden="true"><svg><use data-motivo href="#m-manzana"/></svg></div>
+        <div class="cierre-personaje r" id="cierrePersonaje" aria-hidden="true" hidden><svg viewBox="0 0 200 420"><use data-personaje href="#personaje-blancanieves" width="200" height="420"/></svg></div>
         <p class="cierre-firma metal r" data-bind="nombre"></p>
         <button class="btn-mapa compartir r" id="btnCompartir" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-compartir"/></svg><span>Compartir invitación</span></button>
         <p class="creditos"><span data-bind="anio"></span> · Con cariño</p>
@@ -847,6 +935,201 @@
       </symbol>
 
       <!-- Siluetas para el código de vestimenta -->
+      <!-- Blancanieves: dibujo original según el cuento de los hermanos Grimm
+           (cabello negro como el ébano, piel blanca como la nieve, labios rojos como la sangre).
+           No se basa en ninguna película. -->
+      <symbol id="personaje-blancanieves" viewBox="0 0 200 420" overflow="visible">
+        <defs>
+          <linearGradient id="pbCapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d21c33"/><stop offset=".55" stop-color="#920c1f"/><stop offset="1" stop-color="#4e0410"/></linearGradient>
+          <linearGradient id="pbVestido" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dcd0bb"/><stop offset=".32" stop-color="#fffaf1"/><stop offset=".62" stop-color="#f8efdf"/><stop offset="1" stop-color="#cfc0a5"/></linearGradient>
+          <radialGradient id="pbPiel" cx=".45" cy=".38" r=".75"><stop offset="0" stop-color="#fff5ef"/><stop offset="1" stop-color="#f0d3c4"/></radialGradient>
+          <radialGradient id="pbManzana" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6a6c"/><stop offset=".5" stop-color="#d0102a"/><stop offset="1" stop-color="#6e0312"/></radialGradient>
+          <linearGradient id="pbOro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".5" stop-color="#d8b05a"/><stop offset="1" stop-color="#8a6320"/></linearGradient>
+          <linearGradient id="pbPelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2534"/><stop offset=".5" stop-color="#130d11"/><stop offset="1" stop-color="#050304"/></linearGradient>
+        </defs>
+        <!-- Capa (detrás) -->
+        <path fill="url(#pbCapa)" d="M68 124C50 150 38 230 30 300C25 345 21 380 23 408Q100 421 177 408C179 380 175 345 170 300C162 230 150 150 132 124C118 134 82 134 68 124Z"/>
+        <path d="M56 200C48 260 40 330 36 404M144 200C152 260 160 330 164 404M64 160C56 230 50 320 52 406M136 160C144 230 150 320 148 406" fill="none" stroke="#5c0614" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+        <!-- Cabello largo (detrás) -->
+        <path fill="url(#pbPelo)" d="M100 42C68 42 57 68 59 100C61 136 51 172 61 206C71 200 80 194 86 186H114C120 194 129 200 139 206C149 172 139 136 141 100C143 68 132 42 100 42Z"/>
+        <!-- Falda -->
+        <path fill="url(#pbVestido)" d="M76 186C68 255 52 335 44 402Q100 416 156 402C148 335 132 255 124 186Z"/>
+        <path d="M89 200C85 270 79 340 74 407M111 200C115 270 121 340 126 407M100 202V412M80 230C74 300 64 360 58 404M120 230C126 300 136 360 142 404" fill="none" stroke="#c9b898" stroke-width="1.3" opacity=".65" stroke-linecap="round"/>
+        <path d="M47 388Q100 401 153 388" fill="none" stroke="url(#pbOro)" stroke-width="3"/>
+        <path d="M50 380Q100 392 150 380" fill="none" stroke="url(#pbOro)" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <g fill="url(#pbOro)"><path d="M62 392l3-4 3 4-3 4Z"/><path d="M81 396l3-4 3 4-3 4Z"/><path d="M97 398l3-4 3 4-3 4Z"/><path d="M113 396l3-4 3 4-3 4Z"/><path d="M132 392l3-4 3 4-3 4Z"/></g>
+        <!-- Cuello -->
+        <path fill="url(#pbPiel)" d="M92 100H108L109 118C104 124 96 124 91 118Z"/>
+        <!-- Corpiño -->
+        <path fill="url(#pbVestido)" d="M72 128C82 119 91 117 100 118C109 117 118 119 128 128C130 150 128 172 126 190C110 196 90 196 74 190C72 172 70 150 72 128Z"/>
+        <path d="M100 141V186" stroke="url(#pbOro)" stroke-width="1.6"/>
+        <g fill="url(#pbOro)"><path d="M100 148l3 4-3 4-3-4Z"/><path d="M100 161l3 4-3 4-3-4Z"/><path d="M100 174l3 4-3 4-3-4Z"/></g>
+        <path fill="url(#pbOro)" d="M74 183Q100 191 126 183V191Q100 199 74 191Z"/>
+        <!-- Escote -->
+        <path fill="url(#pbPiel)" d="M80 124C88 120 94 118 100 119C106 118 112 120 120 124C114 134 106 138 100 138C94 138 86 134 80 124Z"/>
+        <path d="M78 125C86 136 94 140 100 140C106 140 114 136 122 125" fill="none" stroke="url(#pbOro)" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Cuello de la capa y broches -->
+        <path fill="#7a0a1a" d="M65 127C73 112 88 109 93 116C84 120 76 127 72 136ZM135 127C127 112 112 109 107 116C116 120 124 127 128 136Z"/>
+        <path d="M80 128Q100 141 120 128" fill="none" stroke="url(#pbOro)" stroke-width="1.2"/>
+        <circle cx="80" cy="128" r="3" fill="url(#pbOro)"/><circle cx="120" cy="128" r="3" fill="url(#pbOro)"/>
+        <!-- Mangas -->
+        <path fill="url(#pbVestido)" stroke="#bfae8c" stroke-width="1" d="M72 130C61 150 61 183 86 205L96 198C80 182 78 158 82 138Z"/>
+        <path d="M75 146C72 166 76 184 88 198" fill="none" stroke="#d6c8ad" stroke-width="1.2" stroke-linecap="round"/>
+        <path fill="url(#pbVestido)" stroke="#bfae8c" stroke-width="1" d="M128 130C139 150 139 183 114 205L104 198C120 182 122 158 118 138Z"/>
+        <path d="M125 146C128 166 124 184 112 198" fill="none" stroke="#d6c8ad" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M84 196L91 203M116 196L109 203" stroke="url(#pbOro)" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Manzana -->
+        <circle cx="100" cy="204" r="12" fill="url(#pbManzana)"/>
+        <path d="M100 193q1-5 3-7" fill="none" stroke="#5a3a1e" stroke-width="1.6" stroke-linecap="round"/>
+        <path fill="#3f7a32" d="M102 190q7-6 12-2q-6 5-12 2Z"/>
+        <ellipse cx="95" cy="199" rx="2.6" ry="4.2" fill="#fff" opacity=".5" transform="rotate(20 95 199)"/>
+        <!-- Manos -->
+        <path fill="url(#pbPiel)" d="M84 202C88 196 96 198 98 206C96 212 88 213 84 208Z"/>
+        <path fill="url(#pbPiel)" d="M116 202C112 196 104 198 102 206C104 212 112 213 116 208Z"/>
+        <!-- Cara -->
+        <ellipse cx="100" cy="78" rx="23" ry="27" fill="url(#pbPiel)"/>
+        <circle cx="87" cy="89" r="5" fill="#f4a0a8" opacity=".45"/><circle cx="113" cy="89" r="5" fill="#f4a0a8" opacity=".45"/>
+        <path d="M86 80q6 4.5 11 0M103 80q6 4.5 11 0" fill="none" stroke="#2a1812" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M86 80l-2.2 1.4M88.5 82.5l-1.4 2M114 80l2.2 1.4M111.5 82.5l1.4 2" stroke="#2a1812" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M85 71q6-3.5 12-1M103 70q6-2.5 12 1" fill="none" stroke="#1a1012" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M100 82q-1.5 6 1.5 7.5" fill="none" stroke="#d9a998" stroke-width="1.3" stroke-linecap="round"/>
+        <path fill="#c8142e" d="M93 96Q97 93.5 100 95Q103 93.5 107 96Q100 101.5 93 96Z"/>
+        <!-- Flequillo y mechones -->
+        <path fill="url(#pbPelo)" d="M76 84C71 58 86 45 101 45C118 45 130 58 125 86C122 73 116 64 108 59C100 68 88 71 80 73C78 76 77 80 76 84Z"/>
+        <path fill="url(#pbPelo)" d="M78 70C68 88 74 104 68 120C62 136 72 150 64 166C62 172 63 176 66 181C80 169 76 152 80 138C84 122 80 104 84 76Z"/>
+        <path fill="url(#pbPelo)" d="M122 70C132 88 126 104 132 120C138 136 128 150 136 166C138 172 137 176 134 181C120 169 124 152 120 138C116 122 120 104 116 76Z"/>
+        <path d="M92 50C85 54 80 62 79 72M70 112C68 124 67 136 68 146" fill="none" stroke="#5a5068" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+        <!-- Diadema -->
+        <path d="M79 64Q100 50 121 64" fill="none" stroke="url(#pbOro)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="56" r="3.4" fill="#c8142e" stroke="#f3d68a" stroke-width="1.2"/>
+        <circle cx="89" cy="59" r="1.6" fill="#f3d68a"/><circle cx="111" cy="59" r="1.6" fill="#f3d68a"/>
+      </symbol>
+
+      <!-- ============ Portada «real» (estilo Blancanieves, como el video): piezas originales ============ -->
+      <linearGradient id="rlOro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff2bf"/><stop offset=".35" stop-color="#e2b65a"/><stop offset=".6" stop-color="#fbe3a0"/><stop offset="1" stop-color="#9c6b22"/>
+      </linearGradient>
+      <linearGradient id="rlOroV" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbe3a0"/><stop offset=".5" stop-color="#d6a54a"/><stop offset="1" stop-color="#f3d38a"/>
+      </linearGradient>
+      <radialGradient id="rlCielo" cx=".5" cy="0" r=".75">
+        <stop offset="0" stop-color="#d23246" stop-opacity=".85"/><stop offset=".55" stop-color="#8e1424" stop-opacity=".35"/><stop offset="1" stop-color="#8e1424" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rlTerciopelo" cx=".5" cy=".55" r=".6">
+        <stop offset="0" stop-color="#c4243a" stop-opacity=".45"/><stop offset="1" stop-color="#3a040c" stop-opacity="0"/>
+      </radialGradient>
+      <path id="rl-hoja" d="M0 0C4-6 12-9 22-5 18 0 12 4 0 0Z"/>
+      <path id="rl-destello" d="M0-10L1.8-1.8 10 0 1.8 1.8 0 10-1.8 1.8-10 0-1.8-1.8Z"/>
+      <g id="rl-flor">
+        <g fill="#fbf1de" stroke="#b98a3a" stroke-width=".6">
+          <ellipse cy="-4.4" rx="3.3" ry="4.4"/><ellipse cy="-4.4" rx="3.3" ry="4.4" transform="rotate(72)"/><ellipse cy="-4.4" rx="3.3" ry="4.4" transform="rotate(144)"/><ellipse cy="-4.4" rx="3.3" ry="4.4" transform="rotate(216)"/><ellipse cy="-4.4" rx="3.3" ry="4.4" transform="rotate(288)"/>
+        </g>
+        <circle r="2.4" fill="#e3b552"/>
+      </g>
+      <g id="rl-flor-azul">
+        <g fill="#22346e" stroke="#c99a45" stroke-width=".5">
+          <ellipse cy="-3" rx="2.2" ry="3"/><ellipse cy="-3" rx="2.2" ry="3" transform="rotate(72)"/><ellipse cy="-3" rx="2.2" ry="3" transform="rotate(144)"/><ellipse cy="-3" rx="2.2" ry="3" transform="rotate(216)"/><ellipse cy="-3" rx="2.2" ry="3" transform="rotate(288)"/>
+        </g>
+        <circle r="1.4" fill="#e3b552"/>
+      </g>
+      <path id="rl-pajaro" d="M0 0C3-6 9-8 13-5L18-6 14-2.5C14 3 9 6 3 5L-5 8-1 3C-2 2-2 1 0 0Z"/>
+      <g id="rl-laurel" fill="url(#rlOro)">
+        <path d="M-6 25.5C-14 24 -22 18 -25.5 6" fill="none" stroke="url(#rlOro)" stroke-width="1"/>
+        <ellipse cx="-3.5" cy="24.8" rx="4.6" ry="1.9" transform="rotate(160 -3.5 24.8)"/>
+        <ellipse cx="-13.2" cy="21.2" rx="4.6" ry="1.9" transform="rotate(184 -13.2 21.2)"/>
+        <ellipse cx="-20.7" cy="14.0" rx="4.6" ry="1.9" transform="rotate(208 -20.7 14.0)"/>
+        <ellipse cx="-24.6" cy="4.3" rx="4.6" ry="1.9" transform="rotate(232 -24.6 4.3)"/>
+        <ellipse cx="-24.3" cy="-6.0" rx="4.6" ry="1.9" transform="rotate(256 -24.3 -6.0)"/>
+        <ellipse cx="-19.7" cy="-15.4" rx="4.6" ry="1.9" transform="rotate(280 -19.7 -15.4)"/>
+        <path d="M6 25.5C14 24 22 18 25.5 6" fill="none" stroke="url(#rlOro)" stroke-width="1"/>
+        <ellipse cx="3.5" cy="24.8" rx="4.6" ry="1.9" transform="rotate(20 3.5 24.8)"/>
+        <ellipse cx="13.2" cy="21.2" rx="4.6" ry="1.9" transform="rotate(-4 13.2 21.2)"/>
+        <ellipse cx="20.7" cy="14.0" rx="4.6" ry="1.9" transform="rotate(-28 20.7 14.0)"/>
+        <ellipse cx="24.6" cy="4.3" rx="4.6" ry="1.9" transform="rotate(-52 24.6 4.3)"/>
+        <ellipse cx="24.3" cy="-6.0" rx="4.6" ry="1.9" transform="rotate(-76 24.3 -6.0)"/>
+        <ellipse cx="19.7" cy="-15.4" rx="4.6" ry="1.9" transform="rotate(-100 19.7 -15.4)"/>
+      </g>
+
+      <!-- Esquina superior: enredadera dorada con manzana -->
+      <symbol id="real-esq-sup" viewBox="0 0 170 270" overflow="visible">
+        <g fill="none" stroke="url(#rlOroV)" stroke-linecap="round">
+          <path stroke-width="3" d="M16 270C10 236 24 214 17 184C10 154 27 132 21 102C16 76 20 52 34 36C50 18 82 13 112 18C132 21 148 17 158 6"/>
+          <path stroke-width="2" d="M34 36C27 43 18 40 18 31C18 22 30 20 32 29"/>
+          <path stroke-width="2" d="M112 18C124 28 141 32 147 23C152 15 143 9 137 15"/>
+          <path stroke-width="1.8" d="M17 184C31 180 40 168 34 159C29 152 21 158 25 164"/>
+          <path stroke-width="1.8" d="M21 102C35 98 45 86 39 76C34 69 26 74 29 82"/>
+          <path stroke-width="1.6" d="M17 236C30 232 34 222 28 217"/>
+          <path stroke-width="1.5" d="M74 15C70 24 62 30 54 32"/>
+        </g>
+        <g fill="url(#rlOro)">
+<use href="#rl-hoja" transform="translate(16 256) rotate(-55) scale(1)"/>
+<use href="#rl-hoja" transform="translate(13 228) rotate(-150) scale(0.65)"/>
+<use href="#rl-hoja" transform="translate(20 204) rotate(-30) scale(0.9)"/>
+<use href="#rl-hoja" transform="translate(23 142) rotate(-45) scale(1)"/>
+<use href="#rl-hoja" transform="translate(19 122) rotate(-150) scale(0.65)"/>
+<use href="#rl-hoja" transform="translate(22 64) rotate(-70) scale(0.9)"/>
+<use href="#rl-hoja" transform="translate(27 48) rotate(-125) scale(0.65)"/>
+<use href="#rl-hoja" transform="translate(62 16) rotate(-35) scale(0.9)"/>
+<use href="#rl-hoja" transform="translate(86 13) rotate(22) scale(0.85)"/>
+<use href="#rl-hoja" transform="translate(98 15) rotate(-38) scale(0.8)"/>
+<use href="#rl-hoja" transform="translate(128 21) rotate(28) scale(0.8)"/>
+<use href="#rl-hoja" transform="translate(150 12) rotate(-55) scale(0.7)"/>
+        </g>
+        <use href="#m-manzana" x="32" y="30" width="42" height="42" style="--mf1:url(#pbManzana)"/>
+        <use href="#rl-destello" x="42" y="150" fill="#fff6d6"><animate attributeName="opacity" values=".15;1;.15" dur="2.8s" repeatCount="indefinite"/></use>
+        <use href="#rl-destello" x="132" y="44" fill="#fff6d6" transform="translate(132 44) scale(.6) translate(-132 -44)"><animate attributeName="opacity" values="1;.2;1" dur="3.4s" repeatCount="indefinite"/></use>
+      </symbol>
+
+      <!-- Esquina inferior: princesa dorada (original, con diadema; no la de la película) -->
+      <symbol id="real-esq-inf" viewBox="0 0 190 300" overflow="visible">
+        <g fill="none" stroke="url(#rlOroV)" stroke-linecap="round">
+          <path stroke-width="3" d="M16 0C22 30 10 54 15 84C19 108 12 130 17 156C22 190 18 228 36 254C54 280 96 288 132 282C154 278 170 270 178 256"/>
+          <path stroke-width="2" d="M36 254C26 262 14 258 14 248C14 238 27 236 29 246"/>
+          <path stroke-width="2" d="M178 256C182 246 176 238 168 242C162 246 166 254 172 252"/>
+          <path stroke-width="1.8" d="M15 84C29 80 38 68 32 59C27 52 19 58 23 64"/>
+          <path stroke-width="1.6" d="M132 282C126 272 132 262 141 265"/>
+        </g>
+        <g fill="url(#rlOro)">
+<use href="#rl-hoja" transform="translate(15 30) rotate(-40) scale(0.9)"/>
+<use href="#rl-hoja" transform="translate(13 60) rotate(-145) scale(0.65)"/>
+<use href="#rl-hoja" transform="translate(18 122) rotate(-50) scale(0.95)"/>
+<use href="#rl-hoja" transform="translate(16 182) rotate(-140) scale(0.65)"/>
+<use href="#rl-hoja" transform="translate(20 212) rotate(-40) scale(0.9)"/>
+<use href="#rl-hoja" transform="translate(70 279) rotate(-70) scale(0.85)"/>
+<use href="#rl-hoja" transform="translate(98 285) rotate(-115) scale(0.8)"/>
+<use href="#rl-hoja" transform="translate(118 284) rotate(-55) scale(0.75)"/>
+<use href="#rl-hoja" transform="translate(156 276) rotate(-100) scale(0.7)"/>
+        </g>
+        <g transform="translate(40 116)">
+          <!-- falda -->
+          <path d="M42 80C36 100 26 124 14 148L94 148C84 124 74 100 64 80Z" fill="#0d1a42" fill-opacity=".55" stroke="url(#rlOroV)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M50 84C46 106 40 128 33 148M57 84C60 106 65 128 72 148" fill="none" stroke="url(#rlOroV)" stroke-width="1.1" opacity=".8"/>
+          <path d="M16 144C34 140 74 140 92 144" fill="none" stroke="url(#rlOroV)" stroke-width="1.4"/>
+          <!-- cuerpo, cabeza y cabello -->
+          <path d="M44 50C40 56 39 64 41 72L42 81C50 85 58 85 64 81L65 66C66 58 63 51 58 47Z" fill="url(#rlOro)"/>
+          <path d="M47 58L53 64 59 58M47 66L53 72 59 66" fill="none" stroke="#0d1a42" stroke-width=".9" opacity=".7"/>
+          <path d="M50 8C56 2 64 6 65 13C65 17 66 20 68 24L70 28 67 29.5C67.5 31 67 32.5 66 33 66.5 35 65 37 62 38 60 39 58.5 40 58.5 44L50 47C48 60 46 78 41 96 37 102 33 100 33 92 34 76 38 60 40 44 41 30 42 14 50 8Z" fill="url(#rlOro)"/>
+          <path d="M44 15C50 10 58 10 64 14" fill="none" stroke="#0d1a42" stroke-width="1.3"/>
+          <circle cx="62" cy="12.5" r="2.2" fill="#d3203a" stroke="#fbe3a0" stroke-width=".6"/>
+          <!-- brazo que sostiene la manzana -->
+          <path d="M61 52C65 63 67 72 71 74 75 76 79 68 83 62" fill="none" stroke="url(#rlOro)" stroke-width="5.5" stroke-linecap="round"/>
+          <use href="#m-manzana" x="76" y="40" width="20" height="20" style="--mf1:url(#pbManzana)"/>
+        </g>
+        <use href="#rl-destello" x="34" y="186" fill="#fff6d6"><animate attributeName="opacity" values=".2;1;.2" dur="3.1s" repeatCount="indefinite"/></use>
+      </symbol>
+
+      <!-- Tramo de enredadera entre las esquinas -->
+      <pattern id="pRealLado" width="40" height="120" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="url(#rlOroV)" stroke-linecap="round">
+          <path stroke-width="3" d="M16 0C24 30 8 90 16 120"/>
+          <path stroke-width="1.8" d="M15 60C28 56 34 46 29 40C25 35 19 40 22 45"/>
+        </g>
+        <g fill="url(#rlOro)">
+<use href="#rl-hoja" transform="translate(18 22) rotate(-35) scale(0.85)"/>
+<use href="#rl-hoja" transform="translate(12 96) rotate(-150) scale(0.6)"/>
+<use href="#rl-hoja" transform="translate(14 104) rotate(-40) scale(0.75)"/>
+        </g>
+      </pattern>
       <symbol id="silueta-dama" viewBox="0 0 100 160">
         <g style="fill:var(--silueta)">
           <circle cx="44" cy="20" r="11"/>

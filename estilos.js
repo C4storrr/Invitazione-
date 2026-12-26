@@ -8,18 +8,20 @@
    - patron: el dibujo tenue del fondo
    - apertura: (opcional) "sobre" (por defecto) o "libro"
    - ilustracion: (opcional) paisaje al final de la página ("bosque", "paris")
-   - lazo: (opcional) false quita los moños
+   - personaje: (opcional) dibujo de un personaje en el espejo (si no hay foto) y en el cierre ("blancanieves")
+   - portada: (opcional) "real" = portada adornada como el video (enredaderas, corona, camafeo, cintas)
+  - lazo: (opcional) false quita los moños
    - textos: (opcional) frases propias del estilo; config.js puede cambiarlas
    ========================================================= */
 const ESTILOS = {
   blancanieves: {
     nombre: "Blancanieves",
-    descripcion: "Ébano, rojo manzana y nieve. Un libro de cuentos, el espejo mágico y la casita del bosque.",
-    motivo: "manzana-encantada", adorno: "manzana", particulas: "nieve", marco: "espejo", patron: "bosque",
-    apertura: "libro", ilustracion: "bosque", lazo: false,
+    descripcion: "Azul noche, terciopelo rojo y oro. Sobre con camafeo y sello, espejo mágico y la casita del bosque.",
+    motivo: "manzana-encantada", adorno: "manzana", particulas: "brillos", marco: "espejo", patron: "damasco",
+    apertura: "sobre", portada: "real", ilustracion: "bosque", lazo: false, personaje: "blancanieves",
     textos: {
-      pista: "Toca el sello para abrir el cuento",
-      abrir: "Abrir el cuento",
+      pista: "Toca el sello para abrir",
+      abrir: "Abrir Invitación",
       libroArriba: "Érase una vez",
       libroPregunta: "Espejito, espejito… ¿quién cumple quince años en todo el reino?",
       galeriaTitulo: "Páginas de mi cuento",
